@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=3, user-scalable=yes, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>整數四則｜P.102–103 課堂投影</title>
+    <style>
+      :root {
+        --bg: #eef4fb;
+        --surface: #ffffff;
+        --surface-soft: #f8fbff;
+        --border: #c5d7ea;
+        --primary: #1d4ed8;
+        --primary-dark: #1e40af;
+        --primary-soft: #dbeafe;
+        --text: #0f172a;
+        --muted: #64748b;
+        --red: #dc2626;
+        --red-soft: #fee2e2;
+        --ok: #16a34a;
+        --ok-soft: #dcfce7;
+        --warn-bg: #fef3c7;
+        --pink-soft: #fce7f3;
+        --blue-soft: #dbeafe;
+        --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100dvh;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        overflow-x: hidden;
+      }
+
+      #app {
+        min-height: 100dvh;
+        display: grid;
+        grid-template-rows: 54px minmax(0, 1fr);
+      }
+
+      /* 頂部投影導覽列 */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 0 14px;
+        background: var(--surface);
+        border-bottom: 2px solid var(--border);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 17px;
+        font-weight: 900;
+        color: #1e3a8a;
+        white-space: nowrap;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 900;
+      }
+
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 4px 2px;
+      }
+
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-btn {
+        min-height: 38px;
+        border: 2px solid var(--border);
+        background: var(--surface-soft);
+        color: #334155;
+        font-size: 15px;
+        font-weight: 800;
+        padding: 5px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.14s ease;
+      }
+
+      .tab-btn:active {
+        transform: scale(0.96);
+      }
+
+      .tab-btn.active {
+        background: var(--primary);
+        border-color: var(--primary-dark);
+        color: #fff;
+        box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+      }
+
+      .hdr-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .hdr-btn {
+        min-height: 36px;
+        padding: 0 11px;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+        background: var(--surface-soft);
+        color: #1e3a5f;
+        font-size: 13.5px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+
+      .hdr-btn.on {
+        background: var(--primary-soft);
+        border-color: var(--primary);
+        color: var(--primary-dark);
+      }
+
+      /* 教學小抄抽屜（預設收合） */
+      .cheat-drawer {
+        display: none;
+        background: #fffbeb;
+        border-bottom: 2px solid #fcd34d;
+        padding: 12px 18px;
+      }
+
+      .cheat-drawer.open {
+        display: block;
+      }
+
+      .cheat-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 10px;
+      }
+
+      .cheat-box {
+        background: #ffffff;
+        border: 1.5px solid #fde68a;
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+
+      .cheat-box h4 {
+        font-size: 15px;
+        font-weight: 900;
+        color: #92400e;
+        margin-bottom: 6px;
+      }
+
+      .cheat-box ul {
+        padding-left: 18px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #451a03;
+      }
+
+      /* 主投影舞台 */
+      main {
+        width: 100%;
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 14px 18px 44px;
+      }
+
+      .panel {
+        display: none;
+        animation: fadeIn 0.16s ease;
+      }
+
+      .panel.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 20px;
+        padding: 18px 22px;
+        box-shadow: var(--shadow);
+      }
+
+      /* 題目卡（極簡高對比大字） */
+      .q-card {
+        margin-bottom: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .q-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .q-title-wrap {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        flex: 1;
+      }
+
+      .q-num-badge {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--ok);
+        color: #fff;
+        font-size: 22px;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+      }
+
+      .q-text {
+        font-size: clamp(24px, 2.5vw, 32px);
+        font-weight: 800;
+        line-height: 1.5;
+        color: var(--text);
+      }
+
+      .kw {
+        background: var(--warn-bg);
+        padding: 1px 7px;
+        border-radius: 8px;
+        font-weight: 900;
+        border-bottom: 3px solid #f59e0b;
+      }
+
+      .pink-hl {
+        background: var(--pink-soft);
+        color: #9d174d;
+        padding: 1px 8px;
+        border-radius: 8px;
+        font-weight: 900;
+      }
+
+      .blue-hl {
+        background: var(--blue-soft);
+        color: #1e40af;
+        padding: 1px 8px;
+        border-radius: 8px;
+        font-weight: 900;
+      }
+
+      .speak-btn {
+        flex-shrink: 0;
+        min-height: 46px;
+        padding: 6px 14px;
+        border-radius: 12px;
+        border: 2px solid #93c5fd;
+        background: #eff6ff;
+        color: #1e40af;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .speak-btn.is-playing {
+        background: #1d4ed8;
+        color: #fff;
+        border-color: #1e3a8a;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+      }
+
+      .speak-mini {
+        min-height: 54px;
+        min-width: 54px;
+        border-radius: 14px;
+        border: 2px solid #93c5fd;
+        background: #eff6ff;
+        color: #1e40af;
+        font-size: 20px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .speak-mini.is-playing {
+        background: #1d4ed8;
+        color: #fff;
+        border-color: #1e3a8a;
+      }
+
+      .strategy-switch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .strat-btn {
+        min-height: 44px;
+        padding: 6px 16px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #f8fafc;
+        color: #334155;
+        font-size: 17px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .strat-btn.active {
+        background: #1e40af;
+        border-color: #1e3a8a;
+        color: #fff;
+      }
+
+      /* 雙欄算式舞台：左 分兩個算式 ｜ 右 用一個算式記 */
+      .dual-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .formula-card {
+        background: var(--surface);
+        border: 2.5px solid var(--border);
+        border-radius: 20px;
+        padding: 18px 22px;
+        min-height: 270px;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .formula-card.left-card {
+        border-color: #bae6fd;
+        background: #fcfeff;
+      }
+
+      .formula-card.right-card {
+        border-color: #c7d2fe;
+        background: #ffffff;
+      }
+
+      .fc-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e2e8f0;
+      }
+
+      .fc-title {
+        font-size: 20px;
+        font-weight: 900;
+        color: #1e3a8a;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .fc-sub {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+
+      .fc-placeholder {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px dashed #cbd5e1;
+        border-radius: 14px;
+        color: #94a3b8;
+        font-size: 20px;
+        font-weight: 800;
+        min-height: 150px;
+      }
+
+      .split-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: #f1f5f9;
+        animation: fadeIn 0.2s ease;
+      }
+
+      .split-lbl {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 17px;
+        font-weight: 900;
+        color: #334155;
+      }
+
+      .step-tag {
+        background: #0284c7;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 900;
+        padding: 2px 10px;
+        border-radius: 999px;
+      }
+
+      .step-tag.s2 {
+        background: #0d9488;
+      }
+
+      .math-big {
+        font-family: "SF Mono", "Menlo", "PingFang TC", monospace, sans-serif;
+        font-size: clamp(30px, 3.3vw, 44px);
+        font-weight: 900;
+        line-height: 1.38;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .underline-red {
+        color: #b91c1c;
+        background: #fef2f2;
+        padding: 0 8px;
+        border-radius: 10px;
+        border-bottom: 5px solid var(--red);
+      }
+
+      .drop-keep {
+        display: inline-block;
+        padding: 0 7px;
+        border-radius: 10px;
+        background: #e0f2fe;
+        color: #0369a1;
+      }
+
+      .drop-anim {
+        animation: dropDown 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes dropDown {
+        0% {
+          opacity: 0;
+          transform: translateY(-28px);
+          background: #bae6fd;
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .calc-pop {
+        display: inline-block;
+        padding: 0 10px;
+        border-radius: 10px;
+        background: var(--ok-soft);
+        color: #15803d;
+        animation: popIn 0.28s ease;
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.84);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .ans-row {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .ans-pill {
+        display: inline-flex;
+        align-items: center;
+        background: var(--ok);
+        color: #fff;
+        font-size: 24px;
+        font-weight: 900;
+        padding: 7px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        animation: popIn 0.28s ease;
+      }
+
+      .note-chip {
+        font-size: 16px;
+        font-weight: 800;
+        color: #475569;
+        background: #f1f5f9;
+        padding: 6px 12px;
+        border-radius: 10px;
+      }
+
+      /* 底部極簡控制列 */
+      .ctrl-bar {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 16px;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .step-pills {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .step-pill {
+        min-height: 40px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 2px solid var(--border);
+        background: var(--surface-soft);
+        color: #475569;
+        font-size: 15px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .step-pill.active {
+        background: var(--primary);
+        border-color: var(--primary-dark);
+        color: #fff;
+      }
+
+      .step-pill.done {
+        background: var(--ok-soft);
+        border-color: #86efac;
+        color: #166534;
+      }
+
+      .btn-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .act-btn {
+        min-height: 44px;
+        padding: 6px 15px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #fff;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .act-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .act-btn.primary {
+        background: var(--primary);
+        border-color: var(--primary-dark);
+        color: #fff;
+      }
+
+      .act-btn.danger {
+        background: #fff1f2;
+        border-color: #fda4af;
+        color: #be123c;
+      }
+
+      .act-btn.danger.active {
+        background: #dc2626;
+        border-color: #991b1b;
+        color: #fff;
+      }
+
+      .act-btn.amber {
+        background: #fffbeb;
+        border-color: #fcd34d;
+        color: #92400e;
+      }
+
+      .act-btn.amber.active {
+        background: #f59e0b;
+        border-color: #b45309;
+        color: #fff;
+      }
+
+      /* 輕量彈出條（衝突比較 / 重點 / 其他寫法） */
+      .extra-strip {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+
+      .strip-card {
+        border-radius: 16px;
+        padding: 14px 18px;
+        border: 2px solid var(--border);
+        background: #ffffff;
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.5;
+      }
+
+      .strip-card.bad {
+        background: #fff1f2;
+        border-color: #fda4af;
+        color: #9f1239;
+      }
+
+      .strip-card.ok {
+        background: #f0fdf4;
+        border-color: #86efac;
+        color: #14532d;
+      }
+
+      .strip-card.warn {
+        background: #fffbeb;
+        border-color: #fcd34d;
+        color: #78350f;
+      }
+
+      .strip-math {
+        font-family: "SF Mono", "Menlo", monospace, sans-serif;
+        font-size: clamp(22px, 2.4vw, 28px);
+        font-weight: 900;
+        margin-top: 4px;
+      }
+
+      /* 第 8 題比較舞台 */
+      .grp-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .grp-btn {
+        min-height: 44px;
+        padding: 6px 15px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #fff;
+        color: #1e293b;
+        font-size: 17px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .grp-btn.active {
+        background: var(--primary);
+        border-color: var(--primary-dark);
+        color: #fff;
+      }
+
+      .grp-btn.bonus {
+        background: #fffbeb;
+        border-color: #f59e0b;
+        color: #92400e;
+      }
+
+      .grp-btn.bonus.active {
+        background: #d97706;
+        border-color: #92400e;
+        color: #fff;
+      }
+
+      .verdict-banner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 14px;
+        font-size: 24px;
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+
+      .verdict-banner.same {
+        background: var(--ok-soft);
+        border: 2px solid #22c55e;
+        color: #166534;
+      }
+
+      .verdict-banner.diff {
+        background: var(--red-soft);
+        border: 2px solid #f87171;
+        color: #991b1b;
+      }
+
+      /* 挑戰區 */
+      .quiz-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .q-dots {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .q-dot {
+        min-width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #fff;
+        color: #334155;
+        font-size: 17px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .q-dot.cur {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .q-dot.right {
+        border-color: #22c55e;
+        background: var(--ok-soft);
+        color: #166534;
+      }
+
+      .q-dot.wrong {
+        border-color: #f87171;
+        background: var(--red-soft);
+        color: #991b1b;
+      }
+
+      .score-pill {
+        background: #fef3c7;
+        border: 2px solid #fcd34d;
+        color: #92400e;
+        font-size: 17px;
+        font-weight: 900;
+        padding: 6px 14px;
+        border-radius: 999px;
+      }
+
+      .cmp-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 14px 0;
+      }
+
+      .cmp-box {
+        background: #f8fafc;
+        border: 2px solid #cbd5e1;
+        border-radius: 16px;
+        padding: 16px;
+        text-align: center;
+        font-family: "SF Mono", "Menlo", monospace, sans-serif;
+        font-size: clamp(26px, 2.8vw, 34px);
+        font-weight: 900;
+      }
+
+      .options-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .options-list.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .opt-row {
+        display: flex;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .opt-row .opt-btn {
+        flex: 1;
+      }
+
+      .opt-btn {
+        min-height: 60px;
+        padding: 12px 18px;
+        border-radius: 16px;
+        border: 2.5px solid var(--border);
+        background: #f8fbff;
+        color: var(--text);
+        font-size: clamp(21px, 2.2vw, 26px);
+        font-weight: 900;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+      }
+
+      .opt-btn:hover {
+        border-color: var(--primary);
+        background: #eff6ff;
+      }
+
+      .opt-btn.correct {
+        border-color: var(--ok);
+        background: var(--ok-soft);
+        color: #14532d;
+      }
+
+      .opt-btn.wrong {
+        border-color: var(--red);
+        background: var(--red-soft);
+        color: #7f1d1d;
+      }
+
+      .opt-letter {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: #e2e8f0;
+        color: #334155;
+        font-size: 17px;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .opt-btn.correct .opt-letter {
+        background: var(--ok);
+        color: #fff;
+      }
+
+      .opt-btn.wrong .opt-letter {
+        background: var(--red);
+        color: #fff;
+      }
+
+      .feedback-box {
+        margin-top: 14px;
+        border-radius: 14px;
+        padding: 12px 18px;
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.55;
+      }
+
+      .feedback-box.ok {
+        background: var(--ok-soft);
+        border: 2px solid #22c55e;
+        color: #14532d;
+      }
+
+      .feedback-box.bad {
+        background: #fff1f2;
+        border: 2px solid #fda4af;
+        color: #881337;
+      }
+
+      .hint-card {
+        margin-top: 12px;
+        background: #fffbeb;
+        border: 2px solid #fcd34d;
+        border-radius: 14px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 19px;
+        font-weight: 800;
+        color: #78350f;
+      }
+
+      .b-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: clamp(23px, 2.3vw, 28px);
+        font-weight: 800;
+        line-height: 1.65;
+      }
+
+      .quiz-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 2px solid #e2e8f0;
+      }
+
+      /* 極低調角落版本點 */
+      .ver-dot {
+        position: fixed;
+        right: 12px;
+        bottom: 8px;
+        z-index: 30;
+        font-size: 11px;
+        font-weight: 600;
+        color: #94a3b8;
+        background: transparent;
+        border: none;
+        padding: 4px 6px;
+        cursor: pointer;
+        opacity: 0.7;
+      }
+
+      .ver-dot.active {
+        color: #64748b;
+        opacity: 0.95;
+        text-decoration: underline dotted;
+      }
+
+      /* 投影用超大字體重點規則彈窗 */
+      .rule-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(15, 23, 42, 0.58);
+        backdrop-filter: blur(4px);
+      }
+
+      .rule-modal-backdrop.open {
+        display: flex;
+      }
+
+      .rule-modal-card {
+        width: min(1060px, 92vw);
+        background: #fde8ec;
+        border: 3px solid #f472b6;
+        border-radius: 28px;
+        padding: 40px 48px;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+        animation: popIn 0.22s ease;
+      }
+
+      .rule-modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .rule-modal-tag {
+        font-size: 20px;
+        font-weight: 900;
+        color: #9d174d;
+        background: #fbcfe8;
+        padding: 6px 18px;
+        border-radius: 999px;
+      }
+
+      .rule-modal-close {
+        min-height: 44px;
+        padding: 6px 18px;
+        border-radius: 12px;
+        border: 2px solid #f472b6;
+        background: #ffffff;
+        color: #9d174d;
+        font-size: 18px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .rule-modal-text {
+        font-size: clamp(32px, 3.8vw, 48px);
+        line-height: 1.65;
+        font-weight: 900;
+        color: #1e293b;
+      }
+
+      @media (max-width: 920px) {
+        .rule-modal-card {
+          padding: 26px 24px;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .dual-cards,
+        .cmp-pair,
+        .options-list.two-col {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          padding: 6px 10px;
+          flex-wrap: wrap;
+          height: auto;
+        }
+
+        #app {
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="brand">
+          <span class="brand-badge">8</span>
+          <span>整數四則｜P.102–103</span>
+        </div>
+
+        <nav class="tabs" aria-label="教學分頁">
+          <button class="tab-btn active" data-tab="q5">⑤ 買水與熱狗</button>
+          <button class="tab-btn" data-tab="q6">⑥ 壽司找錢</button>
+          <button class="tab-btn" data-tab="q7">⑦ 合唱團人數</button>
+          <button class="tab-btn" data-tab="q8">⑧ 算式比一比</button>
+          <button class="tab-btn" data-tab="quiz">🏆 挑戰 6 題</button>
+        </nav>
+
+        <div class="hdr-actions">
+          <button id="btnSfx" class="hdr-btn on" type="button">🔊 音效</button>
+          <button id="btnCheat" class="hdr-btn" type="button">📋 小抄</button>
+          <button id="btnFs" class="hdr-btn" type="button">⛶ 全螢幕</button>
+        </div>
+      </header>
+
+      <section id="cheatDrawer" class="cheat-drawer" aria-label="教師備忘小抄">
+        <div id="cheatContent" class="cheat-inner"></div>
+      </section>
+
+      <main>
+        <!-- 分頁 ⑤、⑥、⑦ 共用簡潔雙欄投影舞台 -->
+        <section id="panel-q5" class="panel active"></section>
+        <section id="panel-q6" class="panel"></section>
+        <section id="panel-q7" class="panel"></section>
+
+        <!-- 分頁 ⑧：算式比一比 -->
+        <section id="panel-q8" class="panel"></section>
+
+        <!-- 分頁 🏆：挑戰 6 題 -->
+        <section id="panel-quiz" class="panel">
+          <div class="card">
+            <div class="quiz-top">
+              <div id="quizDots" class="q-dots"></div>
+              <div id="quizScorePill" class="score-pill">已答對 0 / 6 題</div>
+            </div>
+            <div id="quizBody"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button id="verDot" class="ver-dot" type="button" title="切換練習組別">・B</button>
+
+    <div id="ruleModal" class="rule-modal-backdrop" role="dialog" aria-modal="true" aria-label="重點規則">
+      <div class="rule-modal-card">
+        <div class="rule-modal-head">
+          <span class="rule-modal-tag">📌 重點整理</span>
+          <button id="btnCloseRule" class="rule-modal-close" type="button">✕ 關閉</button>
+        </div>
+        <p class="rule-modal-text">
+          在加減混合的算式中，如果<span style="color:#86198f;">有括號時，就先算括號</span>的部分；<br />
+          如果<span style="color:#86198f;">沒有括號，就由左而右</span>一步一步算。
+        </p>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        /* =========================================================
+         * 1. 狀態管理（支援 ?s=b 靜默切換至組別 B）
+         * ======================================================= */
+        const params = new URLSearchParams(window.location.search);
+        const state = {
+          tab: "q5",
+          sfxOn: true,
+          cheatOpen: false,
+          modeB: params.get("s") === "b",
+          // 課本 ⑤ ⑥ ⑦：step 0=題目待揭曉, 1=先算, 2=再算, 3=列併式, 4=算完
+          q5Variant: "doudou", // "doudou" | "nini"
+          q5Step: 0,
+          q5Extra: null, // "conflict" | null
+          ruleModalOpen: false,
+          q6Step: 0,
+          q6Extra: false,
+          q7Step: 0,
+          q7Extra: false,
+          // 課本 ⑧
+          q8GroupIdx: 0,
+          q8Underline: false,
+          q8Solved: false,
+          q8Story: false,
+          // 挑戰 6 題 / B 路線 4 題
+          quizIdx: 0,
+          quizSteps: {}, // 挑戰 1–4 題目前揭曉步驟 0..4
+          quizTrapOpen: false,
+          quizCmp: {}, // 挑戰 5–6 題 { underline, solved }
+          bIdx: 0,
+          bHintOpen: false,
+          bAnswers: {},
+        };
+
+        /* =========================================================
+         * 2. Web Audio 回饋音效
+         * ======================================================= */
+        let audioCtx = null;
+        function playSfx(kind) {
+          if (!state.sfxOn) return;
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            if (kind === "click") {
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(520, now);
+              gain.gain.setValueAtTime(0.055, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+              osc.start(now);
+              osc.stop(now + 0.08);
+            } else if (kind === "ok") {
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(523.25, now);
+              osc.frequency.setValueAtTime(659.25, now + 0.08);
+              osc.frequency.setValueAtTime(783.99, now + 0.16);
+              gain.gain.setValueAtTime(0.085, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+              osc.start(now);
+              osc.stop(now + 0.34);
+            } else if (kind === "bad") {
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(300, now);
+              osc.frequency.setValueAtTime(240, now + 0.1);
+              gain.gain.setValueAtTime(0.07, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+              osc.start(now);
+              osc.stop(now + 0.22);
+            }
+          } catch (_) {}
+        }
+
+        /* =========================================================
+         * 3. 點擊報讀播放器 SupportAudio（靜態 MP3 優先，點擊才播）
+         * ======================================================= */
+        const SupportAudio = (() => {
+          const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
+          let currentAudio = null;
+          let currentBtn = null;
+          let currentKey = "";
+
+          function clearBtnState() {
+            if (currentBtn) {
+              currentBtn.classList.remove("is-playing");
+              currentBtn.setAttribute("aria-pressed", "false");
+              currentBtn = null;
+            }
+            currentKey = "";
+          }
+
+          function stop() {
+            if (currentAudio) {
+              currentAudio.onended = null;
+              currentAudio.onerror = null;
+              currentAudio.pause();
+              currentAudio.currentTime = 0;
+              currentAudio = null;
+            }
+            if (synth) synth.cancel();
+            clearBtnState();
+          }
+
+          function fallbackSpeak(text) {
+            if (!synth || !text) {
+              clearBtnState();
+              return;
+            }
+            synth.cancel();
+            const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]*>/g, " ").trim());
+            u.lang = "zh-TW";
+            u.rate = 0.85;
+            u.onend = clearBtnState;
+            u.onerror = clearBtnState;
+            synth.speak(u);
+          }
+
+          function toggle(audioId, fallbackText, btnEl) {
+            const key = audioId || fallbackText;
+            if (!key) return;
+            if (currentKey === key) {
+              stop();
+              return;
+            }
+            stop();
+            currentKey = key;
+            currentBtn = btnEl || null;
+            if (currentBtn) {
+              currentBtn.classList.add("is-playing");
+              currentBtn.setAttribute("aria-pressed", "true");
+            }
+            if (audioId) {
+              const audio = new Audio(`assets/audio/${encodeURIComponent(audioId)}.mp3`);
+              currentAudio = audio;
+              audio.onended = () => {
+                if (currentAudio === audio) stop();
+              };
+              audio.onerror = () => {
+                if (currentAudio === audio) {
+                  currentAudio = null;
+                  fallbackSpeak(fallbackText);
+                }
+              };
+              const p = audio.play();
+              if (p && typeof p.catch === "function") {
+                p.catch(() => {
+                  if (currentAudio === audio) {
+                    currentAudio = null;
+                    fallbackSpeak(fallbackText);
+                  }
+                });
+              }
+            } else {
+              fallbackSpeak(fallbackText);
+            }
+          }
+
+          return { toggle, stop };
+        })();
+
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-audio-id], [data-fallback]");
+          if (!btn) return;
+          const id = btn.getAttribute("data-audio-id") || "";
+          const fb = btn.getAttribute("data-fallback") || "";
+          if (id || fb) {
+            e.stopPropagation();
+            SupportAudio.toggle(id, fb, btn);
+          }
+        });
+
+        /* =========================================================
+         * 4. 教師備忘小抄（收合抽屜，不干擾投影主畫面）
+         * ======================================================= */
+        const CHEAT_SHEETS = {
+          q5: [
+            {
+              title: "🎯 關鍵提問（P.102）",
+              items: [
+                "先講「豆豆」：一個一個扣，80－27－33 由左而右算，不需要括號。",
+                "再講「妮妮」：想先算 27＋33，若寫 80－27＋33 會變成 86 元，引出括號 (　) 表示要先算！",
+              ],
+            },
+            {
+              title: "📌 教學紅線",
+              items: [
+                "豆豆寫 80－27－33 即可，不需要硬加 (80－27)－33。",
+                "本單元不討論「連減二數等於減掉兩數和」。",
+              ],
+            },
+          ],
+          q6: [
+            {
+              title: "🎯 關鍵提問（P.103）",
+              items: [
+                "100 元要減掉「原價 72 元」還是「特價壽司」？",
+                "按「擦掉括號」問：打折怎麼反而少找 15 元？",
+              ],
+            },
+            {
+              title: "⚠️ 常錯抓漏",
+              items: [
+                "常見寫反：72－15－100，或算完 57 後下一行寫成 ＝57－100。",
+                "強調：沒畫底線的「100 －」要直接掉下來照抄在左邊。",
+              ],
+            },
+          ],
+          q7: [
+            {
+              title: "🎯 關鍵提問（P.103）",
+              items: [
+                "題目只有 37 和 14，為什麼算式裡有兩個 37？",
+                "學生寫 (37－14)＋37 或 37－14＋37 都算對，要公開肯定。",
+              ],
+            },
+            {
+              title: "⚠️ 常錯抓漏",
+              items: [
+                "只算出男生 37－14＝23 人就寫答停下來。",
+                "加括號是為了清楚看出一包是「男生人數」。",
+              ],
+            },
+          ],
+          q8: [
+            {
+              title: "🚨 本頁隱藏陷阱",
+              items: [
+                "課本 ① ② 和習作兩題全都是「不相同」，務必補講「★ 反例 ① ②」打破盲猜！",
+                "先按「🔴 畫先算底線」讓學生目測，再按「⚡ 揭曉」。",
+              ],
+            },
+          ],
+          quiz: [
+            {
+              title: "🏆 挑戰題帶班流程",
+              items: [
+                "先請學生在簿子或小白板自己寫算式並計算（預設不揭曉），再用「下一步」或「⚡ 一鍵對答案」核對。",
+                "1–2 題：特價與合買找錢；3–4 題：一數兩用與「牛比羊多」反敘陷阱；5–6 題：算式比對＋反例。",
+              ],
+            },
+          ],
+        };
+
+        function renderCheatDrawer() {
+          const drawer = document.getElementById("cheatDrawer");
+          const content = document.getElementById("cheatContent");
+          const btn = document.getElementById("btnCheat");
+          drawer.classList.toggle("open", state.cheatOpen);
+          btn.classList.toggle("on", state.cheatOpen);
+          const cards = CHEAT_SHEETS[state.tab] || [];
+          content.innerHTML = cards
+            .map(
+              (c) => `
+              <div class="cheat-box">
+                <h4>${c.title}</h4>
+                <ul>${c.items.map((x) => `<li>${x}</li>`).join("")}</ul>
+              </div>`
+            )
+            .join("");
+        }
+
+        /* =========================================================
+         * 5. 共用「分兩個算式 ｜ 用一個算式記」雙欄投影渲染器
+         * ======================================================= */
+        function buildDualCardsHtml({
+          step,
+          split1,
+          split2,
+          combined,
+          ans,
+          unit,
+          noteHtml,
+          placeholderLeft = "點擊「下一步」依序揭曉",
+          placeholderRight = "先用左邊想清楚，再合成一行",
+        }) {
+          const leftHtml =
+            step === 0
+              ? `<div class="fc-placeholder">${placeholderLeft}</div>`
+              : `
+                <div class="split-row">
+                  <div class="split-lbl"><span class="step-tag">先算</span><span>${split1.label}</span></div>
+                  <div class="math-big">${split1.expr}</div>
+                </div>
+                ${
+                  step >= 2
+                    ? `<div class="split-row">
+                         <div class="split-lbl"><span class="step-tag s2">再算</span><span>${split2.label}</span></div>
+                         <div class="math-big">${split2.expr}</div>
+                       </div>
+                       <div class="ans-row"><span class="ans-pill">答：${ans} ${unit}</span></div>`
+                    : ""
+                }
+              `;
+
+          let rightHtml = `<div class="fc-placeholder">${placeholderRight}</div>`;
+          if (step >= 3) {
+            const c = combined;
+            const line1 = c.keepLeft
+              ? `<span class="drop-keep">${c.keepLeft}</span><span class="underline-red">${c.firstPart}</span>`
+              : `<span class="underline-red">${c.firstPart}</span><span>${c.keepRight}</span>`;
+
+            const line2 =
+              step >= 4
+                ? `<div class="math-big">
+                     <span>＝</span>
+                     ${
+                       c.keepLeft
+                         ? `<span class="drop-keep drop-anim">${c.keepLeft}</span><span class="calc-pop">${c.firstVal}</span>`
+                         : `<span class="calc-pop">${c.firstVal}</span><span>${c.keepRight}</span>`
+                     }
+                   </div>
+                   <div class="math-big">
+                     <span>＝</span>
+                     <span class="calc-pop">${ans}</span>
+                   </div>
+                   <div class="ans-row">
+                     <span class="ans-pill">答：${ans} ${unit}</span>
+                     ${noteHtml ? `<span class="note-chip">${noteHtml}</span>` : ""}
+                   </div>`
+                : noteHtml
+                ? `<div class="ans-row" style="margin-top:auto;"><span class="note-chip">${noteHtml}</span></div>`
+                : "";
+
+            rightHtml = `<div class="math-big">${line1}</div>${line2}`;
+          }
+
+          return `
+            <div class="dual-cards">
+              <div class="formula-card left-card">
+                <div class="fc-head">
+                  <span class="fc-title">① 分兩個算式</span>
+                  <span class="fc-sub">先算 → 再算</span>
+                </div>
+                ${leftHtml}
+              </div>
+              <div class="formula-card right-card">
+                <div class="fc-head">
+                  <span class="fc-title">② 用一個算式記</span>
+                  <span class="fc-sub">逐次減項</span>
+                </div>
+                ${rightHtml}
+              </div>
+            </div>
+          `;
+        }
+
+        function buildStepControls(prefix, step, extraButtonsHtml, opts = {}) {
+          const allLabel = opts.allLabel || "⚡ 一鍵全顯";
+          const resetLabel = opts.resetLabel || "↺ 重置";
+          const labels = ["① 先算", "② 再算", "③ 列併式", "④ 算完"];
+          const pillsHtml = labels
+            .map((lbl, i) => {
+              const s = i + 1;
+              const cls = s === step ? "active" : s < step ? "done" : "";
+              return `<button class="step-pill ${cls}" type="button" data-pstep="${prefix}:${s}">${lbl}</button>`;
+            })
+            .join("");
+
+          return `
+            <div class="ctrl-bar">
+              <div class="step-pills">${pillsHtml}</div>
+              <div class="btn-group">
+                <button class="act-btn" type="button" data-pnav="${prefix}:prev" ${step <= 0 ? "disabled" : ""}>⬅ 上一步</button>
+                <button class="act-btn primary" type="button" data-pnav="${prefix}:next" ${step >= 4 ? "disabled" : ""}>下一步 ➡</button>
+                <button class="act-btn" type="button" data-pnav="${prefix}:all" ${step >= 4 ? "disabled" : ""}>${allLabel}</button>
+                <button class="act-btn" type="button" data-pnav="${prefix}:reset">${resetLabel}</button>
+                ${extraButtonsHtml || ""}
+              </div>
+            </div>
+          `;
+        }
+
+        /* =========================================================
+         * 6. 渲染課本 ⑤ 買水與熱狗（P.102）
+         * ======================================================= */
+        function renderQ5() {
+          const v = state.q5Variant;
+          const isNini = v === "nini";
+          const data = isNini
+            ? {
+                split1: { label: "共花幾元", expr: "27 ＋ 33 ＝ 60" },
+                split2: { label: "剩下幾元", expr: "80 － 60 ＝ 20" },
+                combined: {
+                  keepLeft: "80 －",
+                  firstPart: "( 27 ＋ 33 )",
+                  firstVal: "60",
+                },
+                ans: "20",
+                unit: "元",
+                noteHtml: "用 (　) 表示要先算",
+              }
+            : {
+                split1: { label: "買水後剩幾元", expr: "80 － 27 ＝ 53" },
+                split2: { label: "買熱狗剩幾元", expr: "53 － 33 ＝ 20" },
+                combined: { firstPart: "80 － 27", keepRight: "－ 33", firstVal: "53" },
+                ans: "20",
+                unit: "元",
+                noteHtml: "由左而右算，不需括號",
+              };
+
+          let extraHtml = "";
+          if (state.q5Extra === "conflict") {
+            extraHtml = `
+              <div class="extra-strip">
+                <div class="strip-card">
+                  <div>👦 豆豆（不需括號，由左而右）</div>
+                  <div class="strip-math"><u>80 － 27</u> － 33 ＝ 53 － 33 ＝ 20 元</div>
+                </div>
+                <div class="strip-card bad">
+                  <div>❌ 妮妮沒加括號</div>
+                  <div class="strip-math"><u>80 － 27</u> ＋ 33 ＝ 53 ＋ 33 ＝ 86 元 😱</div>
+                </div>
+                <div class="strip-card ok">
+                  <div>✅ 妮妮加上括號</div>
+                  <div class="strip-math">80 － <u>(27 ＋ 33)</u> ＝ 80 － 60 ＝ 20 元</div>
+                </div>
+              </div>
+            `;
+          }
+
+          document.getElementById("panel-q5").innerHTML = `
+            <div class="card q-card">
+              <div class="q-row">
+                <div class="q-title-wrap">
+                  <span class="q-num-badge">5</span>
+                  <p class="q-text">
+                    品睿身上有 <span class="kw">80 元</span>，買了一瓶 <span class="kw">27 元</span>的礦泉水，和一枝 <span class="kw">33 元</span>的熱狗後，他還剩下多少元？
+                  </p>
+                </div>
+                <button class="speak-btn" type="button" data-audio-id="tb_q5" data-fallback="第五題。品睿身上有八十元，買了一瓶二十七元的礦泉水，和一枝三十三元的熱狗後，他還剩下多少元？">🔊 念題目</button>
+              </div>
+              <div class="strategy-switch">
+                <button class="strat-btn ${!isNini ? "active" : ""}" type="button" data-q5var="doudou">👦 豆豆（不需括號）</button>
+                <button class="strat-btn ${isNini ? "active" : ""}" type="button" data-q5var="nini">👧 妮妮（引出括號）</button>
+              </div>
+            </div>
+            ${buildDualCardsHtml({ step: state.q5Step, ...data })}
+            ${buildStepControls(
+              "q5",
+              state.q5Step,
+              `
+              <button class="act-btn danger ${state.q5Extra === "conflict" ? "active" : ""}" type="button" data-q5extra="conflict">🔥 為什麼妮妮要加括號？</button>
+              <button class="act-btn amber ${state.ruleModalOpen ? "active" : ""}" type="button" data-q5extra="rule">📌 重點規則</button>
+            `
+            )}
+            ${extraHtml}
+          `;
+        }
+
+        /* =========================================================
+         * 7. 渲染課本 ⑥ 壽司找錢（P.103）
+         * ======================================================= */
+        function renderQ6() {
+          const data = {
+            split1: { label: "特價壽司幾元", expr: "72 － 15 ＝ 57" },
+            split2: { label: "找回多少元", expr: "100 － 57 ＝ 43" },
+            combined: { keepLeft: "100 －", firstPart: "( 72 － 15 )", firstVal: "57" },
+            ans: "43",
+            unit: "元",
+            noteHtml: "先算的裝進括號",
+          };
+
+          const extraHtml = state.q6Extra
+            ? `
+              <div class="extra-strip">
+                <div class="strip-card">
+                  <div>原價買（100 － 72）</div>
+                  <div class="strip-math">找回 28 元</div>
+                </div>
+                <div class="strip-card bad">
+                  <div>❌ 擦掉括號（100 － 72 － 15）</div>
+                  <div class="strip-math">28 － 15 ＝ 13 元 😱</div>
+                </div>
+                <div class="strip-card ok">
+                  <div>✅ 有括號（100 － (72 － 15)）</div>
+                  <div class="strip-math">100 － 57 ＝ 43 元</div>
+                </div>
+              </div>
+            `
+            : "";
+
+          document.getElementById("panel-q6").innerHTML = `
+            <div class="card q-card">
+              <div class="q-row">
+                <div class="q-title-wrap">
+                  <span class="q-num-badge">6</span>
+                  <p class="q-text">
+                    超市原價一盒 <span class="kw">72 元</span>的壽司，特價每盒<span class="kw">便宜 15 元</span>，媽媽買一盒壽司，付一張 <span class="kw">100 元</span>鈔票後，會找回多少元？
+                  </p>
+                </div>
+                <button class="speak-btn" type="button" data-audio-id="tb_q6" data-fallback="第六題。超市原價一盒七十二元的壽司，特價每盒便宜十五元，媽媽買一盒壽司，付一張一百元鈔票後，會找回多少元？">🔊 念題目</button>
+              </div>
+            </div>
+            ${buildDualCardsHtml({ step: state.q6Step, ...data })}
+            ${buildStepControls(
+              "q6",
+              state.q6Step,
+              `<button class="act-btn danger ${state.q6Extra ? "active" : ""}" type="button" data-q6extra="1">🔥 擦掉括號 100－72－15</button>`
+            )}
+            ${extraHtml}
+          `;
+        }
+
+        /* =========================================================
+         * 8. 渲染課本 ⑦ 合唱團人數（P.103）
+         * ======================================================= */
+        function renderQ7() {
+          const data = {
+            split1: { label: "男生有多少人", expr: "<span class='pink-hl'>37</span> － 14 ＝ 23" },
+            split2: { label: "合唱團共幾人", expr: "<span class='pink-hl'>37</span> ＋ <span class='blue-hl'>23</span> ＝ 60" },
+            combined: {
+              keepLeft: "<span class='pink-hl'>37</span> ＋",
+              firstPart: "( <span class='pink-hl'>37</span> － 14 )",
+              firstVal: "23",
+            },
+            ans: "60",
+            unit: "人",
+            noteHtml: "括號裡這包就是男生",
+          };
+
+          const extraHtml = state.q7Extra
+            ? `
+              <div class="extra-strip">
+                <div class="strip-card ok">
+                  <div>✅ 先算男生再加女生也對！</div>
+                  <div class="strip-math">(37 － 14) ＋ 37 ＝ 23 ＋ 37 ＝ 60 人</div>
+                </div>
+                <div class="strip-card warn">
+                  <div>💡 為什麼寫兩個 37？</div>
+                  <div style="font-size:17px; margin-top:4px;">前面 37 是女生；後面 (37－14) 是算男生。</div>
+                </div>
+              </div>
+            `
+            : "";
+
+          document.getElementById("panel-q7").innerHTML = `
+            <div class="card q-card">
+              <div class="q-row">
+                <div class="q-title-wrap">
+                  <span class="q-num-badge">7</span>
+                  <p class="q-text">
+                    幸福國小合唱團<span class="pink-hl">女生有 37 人</span>，<span class="blue-hl">男生的人數比女生少 14 人</span>，合唱團共有多少人？
+                  </p>
+                </div>
+                <button class="speak-btn" type="button" data-audio-id="tb_q7" data-fallback="第七題。幸福國小合唱團女生有三十七人，男生的人數比女生少十四人，合唱團共有多少人？">🔊 念題目</button>
+              </div>
+            </div>
+            ${buildDualCardsHtml({ step: state.q7Step, ...data })}
+            ${buildStepControls(
+              "q7",
+              state.q7Step,
+              `<button class="act-btn amber ${state.q7Extra ? "active" : ""}" type="button" data-q7extra="1">💡 其他寫法</button>`
+            )}
+            ${extraHtml}
+          `;
+        }
+
+        /* =========================================================
+         * 9. 渲染課本 ⑧ 算式比一比（極簡投影版＋必補反例）
+         * ======================================================= */
+        const Q8_GROUPS = [
+          {
+            id: "tb_q8_1",
+            label: "課本 ①",
+            bonus: false,
+            fallback: "第八題第一小題。三十減十八加七，和三十減，括號十八加七，兩個算式的答案會相同嗎？",
+            left: { pre: "", first: "30 － 18", post: " ＋ 7", step1: "12 ＋ 7", step2: "19", story: "有 30 元，花 18 元，又得到 7 元 → 剩 19 元" },
+            right: { pre: "30 － ", first: "(18 ＋ 7)", post: "", step1: "30 － 25", step2: "5", story: "有 30 元，買 18 元和 7 元兩樣（共 25 元）→ 剩 5 元" },
+            same: false,
+          },
+          {
+            id: "tb_q8_2",
+            label: "課本 ②",
+            bonus: false,
+            fallback: "第八題第二小題。九十減三十五減十五，和九十減，括號三十五減十五，兩個算式的答案會相同嗎？",
+            left: { pre: "", first: "90 － 35", post: " － 15", step1: "55 － 15", step2: "40", story: "帶 90 元，買 35 元和 15 元兩樣東西 → 剩 40 元" },
+            right: { pre: "90 － ", first: "(35 － 15)", post: "", step1: "90 － 20", step2: "70", story: "帶 90 元，買原價 35 元特價便宜 15 元壽司 → 剩 70 元" },
+            same: false,
+          },
+          {
+            id: "tb_q8_3",
+            label: "★ 反例 ①",
+            bonus: true,
+            fallback: "補充題。括號三十減十八，加七，和三十減十八加七，兩個算式的答案會相同嗎？",
+            left: { pre: "", first: "(30 － 18)", post: " ＋ 7", step1: "12 ＋ 7", step2: "19", story: "有括號：先算 30－18＝12，再加 7 → 19" },
+            right: { pre: "", first: "30 － 18", post: " ＋ 7", step1: "12 ＋ 7", step2: "19", story: "沒括號由左而右：先算 30－18＝12，再加 7 → 19" },
+            same: true,
+          },
+          {
+            id: "tb_q8_4",
+            label: "★ 反例 ②",
+            bonus: true,
+            fallback: "補充練習題。括號八十九減二十五，加四十一，和八十九減二十五加四十一，兩個算式的答案會相同嗎？",
+            left: { pre: "", first: "(89 － 25)", post: " ＋ 41", step1: "64 ＋ 41", step2: "105", story: "有括號：先算 89－25＝64，再加 41 → 105" },
+            right: { pre: "", first: "89 － 25", post: " ＋ 41", step1: "64 ＋ 41", step2: "105", story: "沒括號由左而右：先算 89－25＝64，再加 41 → 105" },
+            same: true,
+          },
+        ];
+
+        function renderQ8Side(side, underline, solved) {
+          const firstHtml = underline ? `<span class="underline-red">${side.first}</span>` : `<span>${side.first}</span>`;
+          return `
+            <div class="math-big" style="font-size: clamp(32px, 3.6vw, 46px);">${side.pre}${firstHtml}${side.post}</div>
+            ${
+              solved
+                ? `<div class="math-big" style="font-size: clamp(30px, 3.2vw, 40px);">＝ ${side.step1}</div>
+                   <div class="math-big" style="font-size: clamp(30px, 3.2vw, 40px);">＝ <span class="calc-pop">${side.step2}</span></div>`
+                : ""
+            }
+          `;
+        }
+
+        function renderQ8() {
+          const grp = Q8_GROUPS[state.q8GroupIdx];
+          const grpBtns = Q8_GROUPS.map((g, i) => {
+            const cls = [g.bonus ? "bonus" : "", i === state.q8GroupIdx ? "active" : ""].join(" ");
+            return `<button class="grp-btn ${cls}" type="button" data-q8-grp="${i}">${g.label}</button>`;
+          }).join("");
+
+          const verdictHtml = state.q8Solved
+            ? `<div class="verdict-banner ${grp.same ? "same" : "diff"}">
+                 ${grp.same ? "✅ 答案相同" : "❌ 答案不相同"}（${grp.left.step2} ${grp.same ? "＝" : "≠"} ${grp.right.step2}）
+               </div>`
+            : "";
+
+          const storyHtml = state.q8Story
+            ? `<div class="extra-strip">
+                 <div class="strip-card warn">📖 <b>算式 ①：</b>${grp.left.story}</div>
+                 <div class="strip-card warn">📖 <b>算式 ②：</b>${grp.right.story}</div>
+               </div>`
+            : "";
+
+          document.getElementById("panel-q8").innerHTML = `
+            <div class="card q-card">
+              <div class="q-row">
+                <div class="q-title-wrap">
+                  <span class="q-num-badge">8</span>
+                  <p class="q-text">下面兩個算式算出來的答案會相同嗎？</p>
+                </div>
+                <button class="speak-btn" type="button" data-audio-id="${grp.id}" data-fallback="${grp.fallback}">🔊 念題目</button>
+              </div>
+              <div class="grp-row">${grpBtns}</div>
+            </div>
+
+            <div class="dual-cards">
+              <div class="formula-card left-card">
+                <div class="fc-head"><span class="fc-title">算式 ①</span></div>
+                ${renderQ8Side(grp.left, state.q8Underline, state.q8Solved)}
+              </div>
+              <div class="formula-card right-card">
+                <div class="fc-head"><span class="fc-title">算式 ②</span></div>
+                ${renderQ8Side(grp.right, state.q8Underline, state.q8Solved)}
+              </div>
+            </div>
+
+            ${verdictHtml}
+
+            <div class="ctrl-bar">
+              <div class="btn-group">
+                <button class="act-btn danger ${state.q8Underline ? "active" : ""}" type="button" data-q8act="underline">🔴 畫先算底線</button>
+                <button class="act-btn primary" type="button" data-q8act="solve">⚡ 逐次減項揭曉</button>
+                <button class="act-btn amber ${state.q8Story ? "active" : ""}" type="button" data-q8act="story">📖 生活故事</button>
+                <button class="act-btn" type="button" data-q8act="reset">↺ 重設</button>
+              </div>
+            </div>
+
+            ${storyHtml}
+          `;
+        }
+
+        /* =========================================================
+         * 10. 挑戰題庫（一般版 6 題 ＋ B 路線 4 題，皆附分式／併式對照）
+         * ======================================================= */
+        const QUIZ_GENERAL = [
+          {
+            id: "c1",
+            prompt:
+              "一本繪本原價 <span class='kw'>89 元</span>，會員價每本<span class='kw'>便宜 20 元</span>。哥哥用會員價買一本，付 <span class='kw'>100 元</span>後會找回多少元？",
+            audioId: "c1_q",
+            audioText:
+              "挑戰第一題。一本繪本原價八十九元，會員價每本便宜二十元。哥哥用會員價買一本繪本，付了一百元後，會找回多少元？把問題用一個算式記下來，再算算看。",
+            type: "word",
+            traps: [
+              "❌ 100 － 89 － 20（漏括號，11 不夠減 20）",
+              "❌ 100 － (89 ＋ 20)（便宜要用減）",
+            ],
+            dual: {
+              split1: { label: "會員價幾元", expr: "89 － 20 ＝ 69" },
+              split2: { label: "找回幾元", expr: "100 － 69 ＝ 31" },
+              combined: { keepLeft: "100 －", firstPart: "( 89 － 20 )", firstVal: "69" },
+              ans: "31",
+              unit: "元",
+              noteHtml: "先算的裝進括號",
+            },
+          },
+          {
+            id: "c2",
+            prompt:
+              "小傑帶 <span class='kw'>200 元</span>到文具店，買了一枝 <span class='kw'>35 元</span>的鉛筆和一個 <span class='kw'>85 元</span>的鉛筆盒，還剩下多少元？",
+            audioId: "c2_q",
+            audioText:
+              "挑戰第二題。小傑帶兩百元到文具店，買了一枝三十五元的自動鉛筆，和一個八十五元的鉛筆盒，小傑還剩下多少元？把問題用一個算式記下來，再算算看。",
+            type: "word",
+            traps: [
+              "❌ 200 － 35 ＋ 85 ＝ 250 元（漏括號反而越買錢越多）",
+              "❌ 200 － (85 － 35)（兩樣都有買，花掉的要先加）",
+            ],
+            dual: {
+              split1: { label: "共花幾元", expr: "35 ＋ 85 ＝ 120" },
+              split2: { label: "剩下幾元", expr: "200 － 120 ＝ 80" },
+              combined: { keepLeft: "200 －", firstPart: "( 35 ＋ 85 )", firstVal: "120" },
+              ans: "80",
+              unit: "元",
+              noteHtml: "也可用 200－35－85 連減",
+            },
+          },
+          {
+            id: "c3",
+            prompt:
+              "一打原子筆 <span class='kw'>96 元</span>，一打鉛筆比一打原子筆<span class='kw'>少 15 元</span>，兩樣各買一打共需要幾元？",
+            audioId: "c3_q",
+            audioText:
+              "挑戰第三題。一打原子筆九十六元，一打鉛筆比一打原子筆少十五元，兩樣各買一打共需要幾元？把問題用一個算式記下來，再算算看。",
+            type: "word",
+            traps: [
+              "❌ 96 － 15 ＝ 81 元（只算出一打鉛筆，忘記加原子筆 96 元）",
+              "❌ 96 ＋ (96 ＋ 15)（鉛筆比較少，括號裡要用減）",
+            ],
+            dual: {
+              split1: { label: "一打鉛筆幾元", expr: "96 － 15 ＝ 81" },
+              split2: { label: "各買一打共幾元", expr: "96 ＋ 81 ＝ 177" },
+              combined: { keepLeft: "96 ＋", firstPart: "( 96 － 15 )", firstVal: "81" },
+              ans: "177",
+              unit: "元",
+              noteHtml: "寫成 (96－15)＋96 也對",
+            },
+          },
+          {
+            id: "c4",
+            prompt:
+              "牧場裡有 <span class='kw'>58 頭牛</span>，<span class='pink-hl'>牛比羊多 13 隻</span>，牧場裡的牛和羊一共有多少隻？",
+            audioId: "c4_q",
+            audioText:
+              "挑戰第四題。快樂牧場裡有五十八頭牛，牛比羊多十三隻，牧場裡的牛和羊一共有多少隻？把問題用一個算式記下來，再算算看。",
+            type: "word",
+            traps: [
+              "❌ 58 ＋ (58 ＋ 13) ＝ 129 隻（反敘陷阱：牛比羊多代表羊較少，要先減）",
+              "❌ 58 － 13 ＝ 45 隻（只算出羊，忘記加牛 58 隻）",
+            ],
+            dual: {
+              split1: { label: "羊有幾隻（較少）", expr: "58 － 13 ＝ 45" },
+              split2: { label: "牛和羊共幾隻", expr: "58 ＋ 45 ＝ 103" },
+              combined: { keepLeft: "58 ＋", firstPart: "( 58 － 13 )", firstVal: "45" },
+              ans: "103",
+              unit: "隻",
+              noteHtml: "牛比羊多 → 羊比較少",
+            },
+          },
+          {
+            id: "c5",
+            prompt: "下面兩個算式的答案會相同嗎？先算算看再對答案！",
+            audioId: "c5_q",
+            audioText:
+              "挑戰第五題。想想看，七十五減二十八減十二，和七十五減，括號二十八減十二，這兩個算式的答案會相同嗎？",
+            type: "compare",
+            left: { pre: "", first: "75 － 28", post: " － 12", step1: "47 － 12", step2: "35" },
+            right: { pre: "75 － ", first: "(28 － 12)", post: "", step1: "75 － 16", step2: "59" },
+            same: false,
+          },
+          {
+            id: "c6",
+            prompt: "下面兩個算式的答案會相同嗎？先算算看再對答案！",
+            audioId: "c6_q",
+            audioText:
+              "挑戰第六題。想想看，括號六十四減二十四，加十八，和六十四減二十四加十八，這兩個算式的答案會相同嗎？",
+            type: "compare",
+            left: { pre: "", first: "(64 － 24)", post: " ＋ 18", step1: "40 ＋ 18", step2: "58" },
+            right: { pre: "", first: "64 － 24", post: " ＋ 18", step1: "40 ＋ 18", step2: "58" },
+            same: true,
+          },
+        ];
+
+        const QUIZ_B = [
+          {
+            id: "s1",
+            lines: [
+              "一本書原價 <span class='kw'>80 元</span>。",
+              "特價每本<span class='kw'>便宜 20 元</span>。",
+              "付 <span class='kw'>100 元</span>，會找回幾元？",
+            ],
+            dual: {
+              split1: { label: "特價幾元", expr: "80 － 20 ＝ [ ？ ]" },
+              split2: { label: "找回幾元", expr: "100 － [ ？ ]" },
+              combined: { keepLeft: "100 －", firstPart: "( 80 － 20 )", firstVal: "60" },
+              ans: "40",
+              unit: "元",
+            },
+            hint: "先算特價一本：80 － 20 ＝ 60。再用 100 － 60。",
+            audioId: "s1_q",
+            audioText: "第一題。一本書原價八十元，特價每本便宜二十元。付一百元，會找回幾元？",
+            hintAudioId: "s1_h",
+            hintAudioText: "小提示。先算特價一本是多少元：八十減二十，等於六十元。再用一百減六十，就是找回的錢。",
+            correctIdx: 0,
+            options: [
+              { text: "40 元", audioId: "s1_o0", audioText: "四十元", fb: "答對了！80－20＝60，100－60＝40 元！" },
+              { text: "60 元", audioId: "s1_o1", audioText: "六十元", fb: "60 元是特價書的錢，再用 100－60＝40 元。" },
+            ],
+          },
+          {
+            id: "s2",
+            lines: [
+              "小美有 <span class='kw'>100 元</span>。",
+              "買了 <span class='kw'>30 元</span>的筆和 <span class='kw'>20 元</span>的本子。",
+              "還剩下多少元？",
+            ],
+            dual: {
+              split1: { label: "共花幾元", expr: "30 ＋ 20 ＝ [ ？ ]" },
+              split2: { label: "剩下幾元", expr: "100 － [ ？ ]" },
+              combined: { keepLeft: "100 －", firstPart: "( 30 ＋ 20 )", firstVal: "50" },
+              ans: "50",
+              unit: "元",
+            },
+            hint: "先算共花多少元：30 ＋ 20 ＝ 50。再用 100 － 50。",
+            audioId: "s2_q",
+            audioText: "第二題。小美有一百元，買了三十元的筆和二十元的本子。還剩下多少元？",
+            hintAudioId: "s2_h",
+            hintAudioText: "小提示。先把買筆和買本子花掉的錢加起來：三十加二十，等於五十元。再用一百減五十。",
+            correctIdx: 0,
+            options: [
+              { text: "50 元", audioId: "s2_o0", audioText: "五十元", fb: "太棒了！共花 30＋20＝50 元，100－50＝50 元！" },
+              { text: "90 元", audioId: "s2_o1", audioText: "九十元", fb: "兩樣共花 50 元，100－50＝50 元喔！" },
+            ],
+          },
+          {
+            id: "s3",
+            lines: [
+              "合唱團女生有 <span class='pink-hl'>30 人</span>。",
+              "男生比女生<span class='blue-hl'>少 10 人</span>。",
+              "全部共有多少人？",
+            ],
+            dual: {
+              split1: { label: "男生幾人", expr: "30 － 10 ＝ [ ？ ]" },
+              split2: { label: "全部幾人", expr: "30 ＋ [ ？ ]" },
+              combined: { keepLeft: "30 ＋", firstPart: "( 30 － 10 )", firstVal: "20" },
+              ans: "50",
+              unit: "人",
+            },
+            hint: "男生較少，先算 30 － 10 ＝ 20 人，再加上女生 30 人。",
+            audioId: "s3_q",
+            audioText: "第三題。合唱團女生有三十人，男生比女生少十人。全部共有多少人？",
+            hintAudioId: "s3_h",
+            hintAudioText: "小提示。男生比較少，先算男生有幾人：三十減十，等於二十人。再把女生三十人和男生二十人加起來。",
+            correctIdx: 0,
+            options: [
+              { text: "50 人", audioId: "s3_o0", audioText: "五十人", fb: "答對了！男生 20 人加女生 30 人，全部 50 人！" },
+              { text: "20 人", audioId: "s3_o1", audioText: "二十人", fb: "20 人只是男生人數，還要加女生 30 人喔！" },
+            ],
+          },
+          {
+            id: "s4",
+            lines: [
+              "看算式：<span class='kw'>50 － ( 20 ＋ 10 )</span>",
+              "有括號時，要先算哪裡？",
+              "算出來的答案是多少？",
+            ],
+            ruleCard: "有 <b>(　)</b> 先算括號裡面！　<b>50 － <span class='underline-red'>( 20 ＋ 10 )</span></b>",
+            hint: "先算括號裡的 20 ＋ 10 ＝ 30，再算 50 － 30。",
+            audioId: "s4_q",
+            audioText: "第四題。看算式，五十減，括號二十加十。有括號的時候，要先算哪裡？算出來的答案是多少？",
+            hintAudioId: "s4_h",
+            hintAudioText: "小提示。看到有括號，一定要先算括號裡面的二十加十，等於三十。再用五十減三十。",
+            correctIdx: 0,
+            options: [
+              { text: "先算 20 ＋ 10，答案是 20", audioId: "s4_o0", audioText: "先算二十加十，答案是二十", fb: "完全正確！先算 (20＋10)＝30，再算 50－30＝20！" },
+              { text: "先算 50 － 20，答案是 40", audioId: "s4_o1", audioText: "先算五十減二十，答案是四十", fb: "看到有括號 (　) 要先算括號裡面喔！" },
+            ],
+          },
+        ];
+
+        function isQuizDone(item, i) {
+          if (item.type === "word") return (state.quizSteps[i] || 0) >= 4;
+          return Boolean(state.quizCmp[i] && state.quizCmp[i].solved);
+        }
+
+        function renderQuiz() {
+          if (state.modeB) {
+            renderQuizB();
+            return;
+          }
+          const list = QUIZ_GENERAL;
+          const idx = state.quizIdx;
+          const q = list[idx];
+          const doneCount = list.reduce((acc, item, i) => acc + (isQuizDone(item, i) ? 1 : 0), 0);
+
+          document.getElementById("quizScorePill").textContent = `已對完 ${doneCount} / ${list.length} 題`;
+          document.getElementById("quizDots").innerHTML = list
+            .map((item, i) => {
+              let cls = i === idx ? "cur" : "";
+              if (isQuizDone(item, i)) cls += " right";
+              return `<button class="q-dot ${cls}" type="button" data-qdot="${i}">${i + 1}</button>`;
+            })
+            .join("");
+
+          let bodyContentHtml = "";
+          if (q.type === "word") {
+            const step = state.quizSteps[idx] || 0;
+            const dualHtml = buildDualCardsHtml({
+              step,
+              ...q.dual,
+              placeholderLeft: "✏️ 請先在筆記本寫算式，按「下一步」對答案",
+              placeholderRight: "✏️ 先寫出一個算式再算算看，準備好再對答案",
+            });
+            const ctrlHtml = buildStepControls(
+              "quiz",
+              step,
+              `<button id="btnToggleTrap" class="act-btn danger ${state.quizTrapOpen ? "active" : ""}" type="button">⚠️ 常見錯法</button>`,
+              { allLabel: "⚡ 一鍵對答案", resetLabel: "↺ 隱藏" }
+            );
+            const trapHtml = state.quizTrapOpen
+              ? `<div class="extra-strip">
+                   ${q.traps.map((t) => `<div class="strip-card bad">${t}</div>`).join("")}
+                 </div>`
+              : "";
+            bodyContentHtml = `<div style="margin-top:14px;">${dualHtml}${ctrlHtml}${trapHtml}</div>`;
+          } else {
+            const cmp = state.quizCmp[idx] || { underline: false, solved: false };
+            const verdictHtml = cmp.solved
+              ? `<div class="verdict-banner ${q.same ? "same" : "diff"}">
+                   ${q.same ? "✅ 答案相同" : "❌ 答案不相同"}（${q.left.step2} ${q.same ? "＝" : "≠"} ${q.right.step2}）
+                 </div>`
+              : "";
+            bodyContentHtml = `
+              <div class="dual-cards" style="margin-top:14px;">
+                <div class="formula-card left-card" style="min-height:200px;">
+                  <div class="fc-head"><span class="fc-title">算式甲</span></div>
+                  ${renderQ8Side(q.left, cmp.underline, cmp.solved)}
+                </div>
+                <div class="formula-card right-card" style="min-height:200px;">
+                  <div class="fc-head"><span class="fc-title">算式乙</span></div>
+                  ${renderQ8Side(q.right, cmp.underline, cmp.solved)}
+                </div>
+              </div>
+              ${verdictHtml}
+              <div class="ctrl-bar">
+                <div class="btn-group">
+                  <button class="act-btn danger ${cmp.underline ? "active" : ""}" type="button" data-qcmp="underline">🔴 畫先算底線</button>
+                  <button class="act-btn primary" type="button" data-qcmp="solve">⚡ 揭曉答案</button>
+                  <button class="act-btn" type="button" data-qcmp="reset">↺ 隱藏</button>
+                </div>
+              </div>
+            `;
+          }
+
+          const summaryHtml =
+            doneCount === list.length
+              ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                   <span>🎉 6 題全部對完答案！</span>
+                   <button id="btnResetQuiz" class="act-btn" type="button">↺ 全部隱藏重來</button>
+                 </div>`
+              : "";
+
+          document.getElementById("quizBody").innerHTML = `
+            <div class="q-row">
+              <div class="q-title-wrap">
+                <span class="q-num-badge">${idx + 1}</span>
+                <p class="q-text">${q.prompt}</p>
+              </div>
+              <button class="speak-btn" type="button" data-audio-id="${q.audioId}" data-fallback="${q.audioText}">🔊 念題目</button>
+            </div>
+            ${bodyContentHtml}
+            ${summaryHtml}
+            <div class="quiz-footer">
+              <button id="btnQuizPrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${list.length} 題</span>
+              <button id="btnQuizNext" class="act-btn primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+            </div>
+          `;
+        }
+
+        function renderQuizB() {
+          const list = QUIZ_B;
+          const idx = state.bIdx;
+          const q = list[idx];
+          const chosen = state.bAnswers[idx];
+          const answered = chosen !== undefined;
+          const rightCount = list.reduce((acc, item, i) => acc + (state.bAnswers[i] === item.correctIdx ? 1 : 0), 0);
+
+          document.getElementById("quizScorePill").textContent = `已答對 ${rightCount} / ${list.length} 題`;
+          document.getElementById("quizDots").innerHTML = list
+            .map((item, i) => {
+              const ans = state.bAnswers[i];
+              let cls = i === idx ? "cur" : "";
+              if (ans !== undefined) cls += ans === item.correctIdx ? " right" : " wrong";
+              return `<button class="q-dot ${cls}" type="button" data-bdot="${i}">${i + 1}</button>`;
+            })
+            .join("");
+
+          const scaffoldHtml = q.dual
+            ? `<div class="extra-strip" style="margin-top:12px;">
+                 <div class="strip-card" style="background:#f8fbff; border-color:#bae6fd;">
+                   <div style="font-size:15px; color:#0369a1;">① 分兩個算式</div>
+                   <div class="strip-math" style="font-size:22px;">${q.dual.split1.expr}<br/>${q.dual.split2.expr}</div>
+                 </div>
+                 <div class="strip-card" style="background:#f8fbff; border-color:#c7d2fe;">
+                   <div style="font-size:15px; color:#1e40af;">② 用一個算式記</div>
+                   <div class="strip-math" style="font-size:22px;">${q.dual.combined.keepLeft} ${q.dual.combined.firstPart}</div>
+                   ${answered ? `<div class="strip-math" style="font-size:22px; color:#15803d;">＝ ${q.dual.ans} ${q.dual.unit}</div>` : ""}
+                 </div>
+               </div>`
+            : `<div class="extra-strip" style="margin-top:12px;">
+                 <div class="strip-card" style="background:#f8fbff; border-color:#bae6fd; font-size:21px;">${q.ruleCard}</div>
+               </div>`;
+
+          const letters = ["A", "B"];
+          const optsHtml = `
+            <div class="options-list">
+              ${q.options
+                .map((opt, oi) => {
+                  let cls = "";
+                  if (answered) {
+                    if (oi === q.correctIdx) cls = "correct";
+                    else if (oi === chosen) cls = "wrong";
+                  }
+                  return `
+                    <div class="opt-row">
+                      <button class="opt-btn ${cls}" type="button" data-bopt="${oi}">
+                        <span class="opt-letter">${letters[oi]}</span>
+                        <span>${opt.text}</span>
+                      </button>
+                      <button class="speak-mini" type="button" aria-label="念這個選項" data-audio-id="${opt.audioId}" data-fallback="${opt.audioText}">🔊</button>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          `;
+
+          const fbHtml = answered
+            ? `<div class="feedback-box ${chosen === q.correctIdx ? "ok" : "bad"}">
+                 ${chosen === q.correctIdx ? "✅ " : "💡 "}${q.options[chosen].fb}
+               </div>`
+            : "";
+
+          const summaryHtml =
+            Object.keys(state.bAnswers).length === list.length
+              ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                   <span>🎉 挑戰完成！你答對了 ${rightCount} / ${list.length} 題</span>
+                   <button id="btnResetB" class="act-btn" type="button">↺ 再玩一次</button>
+                 </div>`
+              : "";
+
+          document.getElementById("quizBody").innerHTML = `
+            <div class="q-row">
+              <div class="b-lines">
+                ${q.lines.map((line) => `<div>${line}</div>`).join("")}
+              </div>
+              <button class="speak-btn" type="button" data-audio-id="${q.audioId}" data-fallback="${q.audioText}">🔊 念題目</button>
+            </div>
+            <div style="margin-top:10px;">
+              <button id="btnBHint" class="act-btn amber ${state.bHintOpen ? "active" : ""}" type="button">
+                ${state.bHintOpen ? "💡 收合小提示" : "💡 看小提示"}
+              </button>
+            </div>
+            ${
+              state.bHintOpen
+                ? `<div class="hint-card">
+                     <span>💡 ${q.hint}</span>
+                     <button class="speak-mini" type="button" aria-label="念小提示" data-audio-id="${q.hintAudioId}" data-fallback="${q.hintAudioText}">🔊</button>
+                   </div>`
+                : ""
+            }
+            ${scaffoldHtml}
+            ${optsHtml}
+            ${fbHtml}
+            ${summaryHtml}
+            <div class="quiz-footer">
+              <button id="btnBPrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${list.length} 題</span>
+              <button id="btnBNext" class="act-btn primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+            </div>
+          `;
+        }
+
+        /* =========================================================
+         * 11. 事件綁定
+         * ======================================================= */
+        function switchTab(tab) {
+          state.tab = tab;
+          if (state.ruleModalOpen) {
+            state.ruleModalOpen = false;
+            renderRuleModal();
+          }
+          SupportAudio.stop();
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+          });
+          document.querySelectorAll(".panel").forEach((p) => {
+            p.classList.toggle("active", p.id === `panel-${tab}`);
+          });
+          renderCheatDrawer();
+          if (tab === "quiz") renderQuiz();
+        }
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            playSfx("click");
+            switchTab(btn.getAttribute("data-tab"));
+          });
+        });
+
+        document.getElementById("btnSfx").addEventListener("click", () => {
+          state.sfxOn = !state.sfxOn;
+          const b = document.getElementById("btnSfx");
+          b.classList.toggle("on", state.sfxOn);
+          b.textContent = state.sfxOn ? "🔊 音效" : "🔇 靜音";
+          if (state.sfxOn) playSfx("click");
+        });
+
+        document.getElementById("btnCheat").addEventListener("click", () => {
+          playSfx("click");
+          state.cheatOpen = !state.cheatOpen;
+          renderCheatDrawer();
+        });
+
+        document.getElementById("btnFs").addEventListener("click", () => {
+          playSfx("click");
+          try {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen();
+            } else {
+              document.exitFullscreen();
+            }
+          } catch (_) {}
+        });
+
+        // ⑤ ⑥ ⑦ 事件委託
+        function handleProblemClick(e) {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          const pstep = e.target.closest("[data-pstep]");
+          if (pstep) {
+            const [prefix, val] = pstep.getAttribute("data-pstep").split(":");
+            playSfx("click");
+            state[`${prefix}Step`] = Number(val);
+            if (prefix === "q5") renderQ5();
+            if (prefix === "q6") renderQ6();
+            if (prefix === "q7") renderQ7();
+            return;
+          }
+
+          const pnav = e.target.closest("[data-pnav]");
+          if (pnav) {
+            const [prefix, act] = pnav.getAttribute("data-pnav").split(":");
+            const key = `${prefix}Step`;
+            if (act === "prev" && state[key] > 0) {
+              playSfx("click");
+              state[key]--;
+            } else if (act === "next" && state[key] < 4) {
+              state[key]++;
+              playSfx(state[key] === 4 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state[key] = 4;
+            } else if (act === "reset") {
+              playSfx("click");
+              state[key] = 0;
+              if (prefix === "q5") {
+                state.q5Extra = null;
+                state.ruleModalOpen = false;
+                renderRuleModal();
+              }
+              if (prefix === "q6") state.q6Extra = false;
+              if (prefix === "q7") state.q7Extra = false;
+            }
+            if (prefix === "q5") renderQ5();
+            if (prefix === "q6") renderQ6();
+            if (prefix === "q7") renderQ7();
+            return;
+          }
+
+          const q5var = e.target.closest("[data-q5var]");
+          if (q5var) {
+            playSfx("click");
+            state.q5Variant = q5var.getAttribute("data-q5var");
+            state.q5Step = 0;
+            renderQ5();
+            return;
+          }
+
+          const q5ex = e.target.closest("[data-q5extra]");
+          if (q5ex) {
+            playSfx("click");
+            const mode = q5ex.getAttribute("data-q5extra");
+            if (mode === "rule") {
+              state.ruleModalOpen = !state.ruleModalOpen;
+              renderRuleModal();
+            } else {
+              state.q5Extra = state.q5Extra === mode ? null : mode;
+            }
+            renderQ5();
+            return;
+          }
+
+          if (e.target.closest("[data-q6extra]")) {
+            playSfx("click");
+            state.q6Extra = !state.q6Extra;
+            renderQ6();
+            return;
+          }
+
+          if (e.target.closest("[data-q7extra]")) {
+            playSfx("click");
+            state.q7Extra = !state.q7Extra;
+            renderQ7();
+          }
+        }
+
+        ["panel-q5", "panel-q6", "panel-q7"].forEach((id) => {
+          document.getElementById(id).addEventListener("click", handleProblemClick);
+        });
+
+        // ⑧ 事件委託
+        document.getElementById("panel-q8").addEventListener("click", (e) => {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+          const grp = e.target.closest("[data-q8-grp]");
+          if (grp) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.q8GroupIdx = Number(grp.getAttribute("data-q8-grp"));
+            state.q8Underline = false;
+            state.q8Solved = false;
+            state.q8Story = false;
+            renderQ8();
+            return;
+          }
+          const act = e.target.closest("[data-q8act]");
+          if (act) {
+            const cmd = act.getAttribute("data-q8act");
+            if (cmd === "underline") {
+              playSfx("click");
+              state.q8Underline = !state.q8Underline;
+            } else if (cmd === "solve") {
+              playSfx("ok");
+              state.q8Underline = true;
+              state.q8Solved = true;
+            } else if (cmd === "story") {
+              playSfx("click");
+              state.q8Story = !state.q8Story;
+            } else if (cmd === "reset") {
+              playSfx("click");
+              state.q8Underline = false;
+              state.q8Solved = false;
+              state.q8Story = false;
+            }
+            renderQ8();
+          }
+        });
+
+        // 挑戰區事件委託
+        document.getElementById("panel-quiz").addEventListener("click", (e) => {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          const qdot = e.target.closest("[data-qdot]");
+          if (qdot) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.quizIdx = Number(qdot.getAttribute("data-qdot"));
+            state.quizTrapOpen = false;
+            renderQuiz();
+            return;
+          }
+          const qstep = e.target.closest('[data-pstep^="quiz:"]');
+          if (qstep) {
+            const val = Number(qstep.getAttribute("data-pstep").split(":")[1]);
+            state.quizSteps[state.quizIdx] = val;
+            playSfx(val === 4 ? "ok" : "click");
+            renderQuiz();
+            return;
+          }
+          const qnav = e.target.closest('[data-pnav^="quiz:"]');
+          if (qnav) {
+            const act = qnav.getAttribute("data-pnav").split(":")[1];
+            const cur = state.quizSteps[state.quizIdx] || 0;
+            if (act === "prev" && cur > 0) {
+              playSfx("click");
+              state.quizSteps[state.quizIdx] = cur - 1;
+            } else if (act === "next" && cur < 4) {
+              const nextVal = cur + 1;
+              state.quizSteps[state.quizIdx] = nextVal;
+              playSfx(nextVal === 4 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state.quizSteps[state.quizIdx] = 4;
+            } else if (act === "reset") {
+              playSfx("click");
+              state.quizSteps[state.quizIdx] = 0;
+              state.quizTrapOpen = false;
+            }
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "btnToggleTrap") {
+            playSfx("click");
+            state.quizTrapOpen = !state.quizTrapOpen;
+            renderQuiz();
+            return;
+          }
+          const qcmp = e.target.closest("[data-qcmp]");
+          if (qcmp) {
+            const cmd = qcmp.getAttribute("data-qcmp");
+            const cur = state.quizCmp[state.quizIdx] || { underline: false, solved: false };
+            if (cmd === "underline") {
+              playSfx("click");
+              state.quizCmp[state.quizIdx] = { underline: !cur.underline, solved: cur.solved };
+            } else if (cmd === "solve") {
+              playSfx("ok");
+              state.quizCmp[state.quizIdx] = { underline: true, solved: true };
+            } else if (cmd === "reset") {
+              playSfx("click");
+              state.quizCmp[state.quizIdx] = { underline: false, solved: false };
+            }
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "btnQuizPrev" && state.quizIdx > 0) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.quizIdx--;
+            state.quizTrapOpen = false;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "btnQuizNext" && state.quizIdx < QUIZ_GENERAL.length - 1) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.quizIdx++;
+            state.quizTrapOpen = false;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "btnResetQuiz") {
+            playSfx("click");
+            SupportAudio.stop();
+            state.quizIdx = 0;
+            state.quizSteps = {};
+            state.quizCmp = {};
+            state.quizTrapOpen = false;
+            renderQuiz();
+            return;
+          }
+
+          // 組別 B 事件
+          const bdot = e.target.closest("[data-bdot]");
+          if (bdot) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.bIdx = Number(bdot.getAttribute("data-bdot"));
+            state.bHintOpen = false;
+            renderQuiz();
+            return;
+          }
+          const bopt = e.target.closest("[data-bopt]");
+          if (bopt) {
+            const oi = Number(bopt.getAttribute("data-bopt"));
+            state.bAnswers[state.bIdx] = oi;
+            playSfx(oi === QUIZ_B[state.bIdx].correctIdx ? "ok" : "bad");
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "btnBHint") {
+            playSfx("click");
+            state.bHintOpen = !state.bHintOpen;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "btnBPrev" && state.bIdx > 0) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.bIdx--;
+            state.bHintOpen = false;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "btnBNext" && state.bIdx < QUIZ_B.length - 1) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.bIdx++;
+            state.bHintOpen = false;
+            renderQuiz();
+            return;
+          }
+          if (e.target.id === "btnResetB") {
+            playSfx("click");
+            SupportAudio.stop();
+            state.bIdx = 0;
+            state.bAnswers = {};
+            state.bHintOpen = false;
+            renderQuiz();
+          }
+        });
+
+        // 重點規則彈窗控制
+        const ruleModal = document.getElementById("ruleModal");
+        function renderRuleModal() {
+          ruleModal.classList.toggle("open", state.ruleModalOpen);
+        }
+        function closeRuleModal() {
+          if (!state.ruleModalOpen) return;
+          playSfx("click");
+          state.ruleModalOpen = false;
+          renderRuleModal();
+          renderQ5();
+        }
+        document.getElementById("btnCloseRule").addEventListener("click", closeRuleModal);
+        ruleModal.addEventListener("click", (e) => {
+          if (e.target === ruleModal) closeRuleModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeRuleModal();
+        });
+
+        // 角落低調版本點切換
+        const verDot = document.getElementById("verDot");
+        function syncVerDot() {
+          verDot.classList.toggle("active", state.modeB);
+        }
+        verDot.addEventListener("click", () => {
+          playSfx("click");
+          SupportAudio.stop();
+          state.modeB = !state.modeB;
+          syncVerDot();
+          if (state.tab !== "quiz") {
+            switchTab("quiz");
+          } else {
+            renderQuiz();
+          }
+        });
+
+        // 初始繪製
+        syncVerDot();
+        renderCheatDrawer();
+        renderQ5();
+        renderQ6();
+        renderQ7();
+        renderQ8();
+        renderQuiz();
+      })();
+    </script>
+  </body>
+</html>
