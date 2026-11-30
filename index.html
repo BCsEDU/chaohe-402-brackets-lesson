@@ -8,7 +8,7 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>整數四則｜P.102–103 課堂投影</title>
+    <title>整數四則｜P.102–105</title>
     <style>
       :root {
         --bg: #eef4fb;
@@ -49,8 +49,8 @@
 
       #app {
         min-height: 100dvh;
-        display: grid;
-        grid-template-rows: 54px minmax(0, 1fr);
+        display: flex;
+        flex-direction: column;
       }
 
       /* 頂部投影導覽列 */
@@ -59,12 +59,48 @@
         top: 0;
         z-index: 40;
         display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px 14px;
+        background: var(--surface);
+        border-bottom: 2px solid var(--border);
+      }
+
+      .hdr-top {
+        display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding: 0 14px;
-        background: var(--surface);
-        border-bottom: 2px solid var(--border);
+        flex-wrap: wrap;
+      }
+
+      .act-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #e2e8f0;
+        padding: 3px;
+        border-radius: 12px;
+      }
+
+      .act-switch-btn {
+        min-height: 34px;
+        padding: 4px 14px;
+        border-radius: 9px;
+        border: none;
+        background: transparent;
+        color: #334155;
+        font-size: 14.5px;
+        font-weight: 900;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.14s ease;
+      }
+
+      .act-switch-btn.active {
+        background: var(--primary-dark);
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(30, 64, 175, 0.28);
       }
 
       .brand {
@@ -96,7 +132,7 @@
         gap: 6px;
         overflow-x: auto;
         scrollbar-width: none;
-        padding: 4px 2px;
+        padding: 2px 2px;
       }
 
       .tabs::-webkit-scrollbar {
@@ -104,17 +140,21 @@
       }
 
       .tab-btn {
-        min-height: 38px;
+        min-height: 36px;
         border: 2px solid var(--border);
         background: var(--surface-soft);
         color: #334155;
         font-size: 15px;
         font-weight: 800;
-        padding: 5px 14px;
+        padding: 4px 14px;
         border-radius: 999px;
         cursor: pointer;
         white-space: nowrap;
         transition: all 0.14s ease;
+      }
+
+      .tab-btn.hidden-act {
+        display: none;
       }
 
       .tab-btn:active {
@@ -200,6 +240,7 @@
 
       /* 主投影舞台 */
       main {
+        flex: 1;
         width: 100%;
         max-width: 1260px;
         margin: 0 auto;
@@ -269,6 +310,35 @@
         align-items: center;
         justify-content: center;
         margin-top: 2px;
+      }
+
+      .q-num-badge.pill {
+        width: auto;
+        min-width: 48px;
+        padding: 0 12px;
+        border-radius: 999px;
+        font-size: 18px;
+      }
+
+      .chip-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #eff6ff;
+        border: 2px solid #93c5fd;
+        color: #1e3a8a;
+        border-radius: 12px;
+        padding: 6px 14px;
+        font-size: clamp(17px, 1.8vw, 21px);
+        font-weight: 900;
+        line-height: 1.4;
       }
 
       .q-text {
@@ -1068,9 +1138,7 @@
         .rule-modal-card {
           padding: 26px 24px;
         }
-      }
 
-      @media (max-width: 920px) {
         .dual-cards,
         .cmp-pair,
         .options-list.two-col {
@@ -1079,12 +1147,7 @@
 
         header {
           padding: 6px 10px;
-          flex-wrap: wrap;
           height: auto;
-        }
-
-        #app {
-          grid-template-rows: auto minmax(0, 1fr);
         }
       }
     </style>
@@ -1092,24 +1155,38 @@
   <body>
     <div id="app">
       <header>
-        <div class="brand">
-          <span class="brand-badge">8</span>
-          <span>整數四則｜P.102–103</span>
+        <div class="hdr-top">
+          <div class="brand">
+            <span class="brand-badge">8</span>
+            <span>整數四則｜P.102–105</span>
+          </div>
+
+          <div class="act-switch" role="tablist" aria-label="活動切換">
+            <button id="actBtn1" class="act-switch-btn active" type="button" data-act-btn="1" aria-selected="true">活動 1｜加減併式</button>
+            <button id="actBtn2" class="act-switch-btn" type="button" data-act-btn="2" aria-selected="false">活動 2｜乘除併式</button>
+          </div>
+
+          <div class="hdr-actions">
+            <button id="btnSfx" class="hdr-btn on" type="button">🔊 音效</button>
+            <button id="btnCheat" class="hdr-btn" type="button">📋 小抄</button>
+            <button id="btnFs" class="hdr-btn" type="button">⛶ 全螢幕</button>
+          </div>
         </div>
 
         <nav class="tabs" aria-label="教學分頁">
-          <button class="tab-btn active" data-tab="q5">⑤ 買水與熱狗</button>
-          <button class="tab-btn" data-tab="q6">⑥ 壽司找錢</button>
-          <button class="tab-btn" data-tab="q7">⑦ 合唱團人數</button>
-          <button class="tab-btn" data-tab="q8">⑧ 算式比一比</button>
-          <button class="tab-btn" data-tab="quiz">🏆 挑戰 6 題</button>
-        </nav>
+          <button class="tab-btn active" data-act="1" data-tab="q5">⑤ 買水與熱狗</button>
+          <button class="tab-btn" data-act="1" data-tab="q6">⑥ 壽司找錢</button>
+          <button class="tab-btn" data-act="1" data-tab="q7">⑦ 合唱團人數</button>
+          <button class="tab-btn" data-act="1" data-tab="q8">⑧ 算式比一比</button>
+          <button class="tab-btn" data-act="1" data-tab="quiz">🏆 挑戰 6 題</button>
 
-        <div class="hdr-actions">
-          <button id="btnSfx" class="hdr-btn on" type="button">🔊 音效</button>
-          <button id="btnCheat" class="hdr-btn" type="button">📋 小抄</button>
-          <button id="btnFs" class="hdr-btn" type="button">⛶ 全螢幕</button>
-        </div>
+          <button class="tab-btn hidden-act" data-act="2" data-tab="a2_q1_1">①(1) 爸爸買肉包</button>
+          <button class="tab-btn hidden-act" data-act="2" data-tab="a2_q1_2">①(2) 王奶奶買菜包</button>
+          <button class="tab-btn hidden-act" data-act="2" data-tab="a2_q2_1">②(1) 園遊會雞蛋糕</button>
+          <button class="tab-btn hidden-act" data-act="2" data-tab="a2_q2_2">②(2) 烤丸子</button>
+          <button class="tab-btn hidden-act" data-act="2" data-tab="a2_try">做做看 棉花糖</button>
+          <button class="tab-btn hidden-act" data-act="2" data-tab="a2_quiz">🏆 活動2 挑戰</button>
+        </nav>
       </header>
 
       <section id="cheatDrawer" class="cheat-drawer" aria-label="教師備忘小抄">
@@ -1117,15 +1194,15 @@
       </section>
 
       <main>
-        <!-- 分頁 ⑤、⑥、⑦ 共用簡潔雙欄投影舞台 -->
+        <!-- 活動 1 分頁 ⑤、⑥、⑦ 共用簡潔雙欄投影舞台 -->
         <section id="panel-q5" class="panel active"></section>
         <section id="panel-q6" class="panel"></section>
         <section id="panel-q7" class="panel"></section>
 
-        <!-- 分頁 ⑧：算式比一比 -->
+        <!-- 活動 1 分頁 ⑧：算式比一比 -->
         <section id="panel-q8" class="panel"></section>
 
-        <!-- 分頁 🏆：挑戰 6 題 -->
+        <!-- 活動 1 分頁 🏆：挑戰 6 題 -->
         <section id="panel-quiz" class="panel">
           <div class="card">
             <div class="quiz-top">
@@ -1133,6 +1210,24 @@
               <div id="quizScorePill" class="score-pill">已答對 0 / 6 題</div>
             </div>
             <div id="quizBody"></div>
+          </div>
+        </section>
+
+        <!-- 活動 2 分頁（P.104–105） -->
+        <section id="panel-a2_q1_1" class="panel"></section>
+        <section id="panel-a2_q1_2" class="panel"></section>
+        <section id="panel-a2_q2_1" class="panel"></section>
+        <section id="panel-a2_q2_2" class="panel"></section>
+        <section id="panel-a2_try" class="panel"></section>
+
+        <!-- 活動 2 🏆：活動2 挑戰 -->
+        <section id="panel-a2_quiz" class="panel">
+          <div class="card">
+            <div class="quiz-top">
+              <div id="a2QuizDots" class="q-dots"></div>
+              <div id="a2QuizScorePill" class="score-pill">已對完 0 / 4 題</div>
+            </div>
+            <div id="a2QuizBody"></div>
           </div>
         </section>
       </main>
@@ -1162,11 +1257,13 @@
          * ======================================================= */
         const params = new URLSearchParams(window.location.search);
         const state = {
+          activity: 1,
+          lastTabByAct: { 1: "q5", 2: "a2_q1_1" },
           tab: "q5",
           sfxOn: true,
           cheatOpen: false,
           modeB: params.get("s") === "b",
-          // 課本 ⑤ ⑥ ⑦：step 0=題目待揭曉, 1=先算, 2=再算, 3=列併式, 4=算完
+          // 活動 1 課本 ⑤ ⑥ ⑦：step 0=題目待揭曉, 1=先算, 2=再算, 3=列併式, 4=算完
           q5Variant: "doudou", // "doudou" | "nini"
           q5Step: 0,
           q5Extra: null, // "conflict" | null
@@ -1175,12 +1272,12 @@
           q6Extra: false,
           q7Step: 0,
           q7Extra: false,
-          // 課本 ⑧
+          // 活動 1 課本 ⑧
           q8GroupIdx: 0,
           q8Underline: false,
           q8Solved: false,
           q8Story: false,
-          // 挑戰 6 題 / B 路線 4 題
+          // 活動 1 挑戰 6 題 / B 路線 4 題
           quizIdx: 0,
           quizSteps: {}, // 挑戰 1–4 題目前揭曉步驟 0..4
           quizTrapOpen: false,
@@ -1188,6 +1285,17 @@
           bIdx: 0,
           bHintOpen: false,
           bAnswers: {},
+          // 活動 2 課本 P.104–105
+          a2Steps: { a2_q1_1: 0, a2_q1_2: 0, a2_q2_1: 0, a2_q2_2: 0, a2_try: 0 },
+          a2Variants: { a2_q1_1: "doudou", a2_q1_2: "boxes" },
+          a2Extras: {},
+          // 活動 2 挑戰 4 題 / B 路線 3 題
+          a2QuizIdx: 0,
+          a2QuizSteps: {},
+          a2QuizTrapOpen: false,
+          a2BIdx: 0,
+          a2BHintOpen: false,
+          a2BAnswers: {},
         };
 
         /* =========================================================
@@ -1399,6 +1507,67 @@
               items: [
                 "先請學生在簿子或小白板自己寫算式並計算（預設不揭曉），再用「下一步」或「⚡ 一鍵對答案」核對。",
                 "1–2 題：特價與合買找錢；3–4 題：一數兩用與「牛比羊多」反敘陷阱；5–6 題：算式比對＋反例。",
+              ],
+            },
+          ],
+          a2_q1_1: [
+            {
+              title: "🎯 關鍵提問（P.104 題1(1)）",
+              items: [
+                "豆豆先算「1 盒幾元」寫 (18×8)×3；妙妙先算「3 盒幾顆」寫 18×(8×3)。",
+                "請學生說說看括號裡分別代表什麼意思，觀察兩種算法都會得到 432 元。",
+              ],
+            },
+            {
+              title: "📌 教學紅線",
+              items: [
+                "此處僅建立括號表示「先算」的紀錄方式，暫不教、不提「乘法結合律」名詞。",
+                "豆豆寫 (18×8)×3 或省略括號寫 18×8×3 都正確。",
+              ],
+            },
+          ],
+          a2_q1_2: [
+            {
+              title: "🎯 教學重點（P.104 題1(2)）",
+              items: [
+                "本題不限定特定算法：先算 4 盒幾顆 12×(8×4) 或先算 1 盒幾元 12×8×4（或 (12×8)×4），只要能說明算式意義都算對。",
+                "多邀請不同列法的學生說明「第一步先算了什麼」。",
+              ],
+            },
+          ],
+          a2_q2_1: [
+            {
+              title: "🎯 關鍵提問（P.105 題2(1)）",
+              items: [
+                "先算「3 袋雞蛋糕共幾元」40×3＝120，再平分給 6 人：120÷6＝20。",
+                "若學生寫成 (40×3)÷6 完全正確！可肯定後再說明由左而右本來就會先算 40×3，所以不必特地加括號。",
+              ],
+            },
+          ],
+          a2_q2_2: [
+            {
+              title: "🚨 迷思破除（P.105 題2(2)）",
+              items: [
+                "常見誤解：聽到「先乘除」誤以為要先算後面的乘法 24×8＝192，導致 72÷192 不夠除！",
+                "強調：只有乘和除、沒有括號時，同級運算要「由左而右」一步一步算（先算 72÷24＝3）。",
+              ],
+            },
+          ],
+          a2_try: [
+            {
+              title: "🎯 等價轉換引導（P.105 做做看）",
+              items: [
+                "引導畫出關鍵句：「5 枝棉花糖的價錢 ＝ 3 枝麥芽糖的價錢」。",
+                "先算出 3 枝麥芽糖 25×3＝75 元（這也是 5 枝棉花糖的價錢），再除以 5 得 1 枝 15 元。",
+              ],
+            },
+          ],
+          a2_quiz: [
+            {
+              title: "🏆 活動2 挑戰帶班流程",
+              items: [
+                "1、3、4 題先請學生在簿子上寫「一個算式」並算出答案，再按「下一步」逐次對答案。",
+                "第 2 題 56×(5×8) 觀察先算括號得整十 40；第 3、4 題重點檢查「由左而右先除再乘」與「一打＝12 枝」。",
               ],
             },
           ],
@@ -2067,24 +2236,7 @@
           let bodyContentHtml = "";
           if (q.type === "word") {
             const step = state.quizSteps[idx] || 0;
-            const dualHtml = buildDualCardsHtml({
-              step,
-              ...q.dual,
-              placeholderLeft: "✏️ 請先在筆記本寫算式，按「下一步」對答案",
-              placeholderRight: "✏️ 先寫出一個算式再算算看，準備好再對答案",
-            });
-            const ctrlHtml = buildStepControls(
-              "quiz",
-              step,
-              `<button id="btnToggleTrap" class="act-btn danger ${state.quizTrapOpen ? "active" : ""}" type="button">⚠️ 常見錯法</button>`,
-              { allLabel: "⚡ 一鍵對答案", resetLabel: "↺ 隱藏" }
-            );
-            const trapHtml = state.quizTrapOpen
-              ? `<div class="extra-strip">
-                   ${q.traps.map((t) => `<div class="strip-card bad">${t}</div>`).join("")}
-                 </div>`
-              : "";
-            bodyContentHtml = `<div style="margin-top:14px;">${dualHtml}${ctrlHtml}${trapHtml}</div>`;
+            bodyContentHtml = renderGeneralWordQuizBody("quiz", q, step, state.quizTrapOpen);
           } else {
             const cmp = state.quizCmp[idx] || { underline: false, solved: false };
             const verdictHtml = cmp.solved
@@ -2140,39 +2292,71 @@
           `;
         }
 
-        function renderQuizB() {
-          const list = QUIZ_B;
-          const idx = state.bIdx;
-          const q = list[idx];
-          const chosen = state.bAnswers[idx];
-          const answered = chosen !== undefined;
-          const rightCount = list.reduce((acc, item, i) => acc + (state.bAnswers[i] === item.correctIdx ? 1 : 0), 0);
+        function renderGeneralWordQuizBody(prefix, q, step, trapOpen) {
+          const dualHtml = buildDualCardsHtml({
+            step,
+            ...q.dual,
+            placeholderLeft: "✏️ 請先在筆記本寫算式，按「下一步」對答案",
+            placeholderRight: "✏️ 先寫出一個算式再算算看，準備好再對答案",
+          });
+          const ctrlHtml = buildStepControls(
+            prefix,
+            step,
+            `<button class="act-btn danger ${trapOpen ? "active" : ""}" type="button" data-qtrap="${prefix}">⚠️ 常見錯法</button>`,
+            { allLabel: "⚡ 一鍵對答案", resetLabel: "↺ 隱藏" }
+          );
+          const trapHtml = trapOpen
+            ? `<div class="extra-strip">
+                 ${q.traps.map((t) => `<div class="strip-card bad">${t}</div>`).join("")}
+               </div>`
+            : "";
+          return `<div style="margin-top:14px;">${dualHtml}${ctrlHtml}${trapHtml}</div>`;
+        }
 
-          document.getElementById("quizScorePill").textContent = `已答對 ${rightCount} / ${list.length} 題`;
-          document.getElementById("quizDots").innerHTML = list
+        function renderRouteBQuiz({ dotsId, scoreId, bodyId, list, idxKey, hintKey, ansKey, prefix }) {
+          const idx = state[idxKey];
+          const q = list[idx];
+          const answers = state[ansKey];
+          const chosen = answers[idx];
+          const answered = chosen !== undefined;
+          const hintOpen = state[hintKey];
+          const rightCount = list.reduce((acc, item, i) => acc + (answers[i] === item.correctIdx ? 1 : 0), 0);
+
+          document.getElementById(scoreId).textContent = `已答對 ${rightCount} / ${list.length} 題`;
+          document.getElementById(dotsId).innerHTML = list
             .map((item, i) => {
-              const ans = state.bAnswers[i];
+              const ans = answers[i];
               let cls = i === idx ? "cur" : "";
               if (ans !== undefined) cls += ans === item.correctIdx ? " right" : " wrong";
-              return `<button class="q-dot ${cls}" type="button" data-bdot="${i}">${i + 1}</button>`;
+              return `<button class="q-dot ${cls}" type="button" data-rdot="${prefix}:${i}">${i + 1}</button>`;
             })
             .join("");
 
-          const scaffoldHtml = q.dual
-            ? `<div class="extra-strip" style="margin-top:12px;">
-                 <div class="strip-card" style="background:#f8fbff; border-color:#bae6fd;">
-                   <div style="font-size:15px; color:#0369a1;">① 分兩個算式</div>
-                   <div class="strip-math" style="font-size:22px;">${q.dual.split1.expr}<br/>${q.dual.split2.expr}</div>
-                 </div>
-                 <div class="strip-card" style="background:#f8fbff; border-color:#c7d2fe;">
-                   <div style="font-size:15px; color:#1e40af;">② 用一個算式記</div>
-                   <div class="strip-math" style="font-size:22px;">${q.dual.combined.keepLeft} ${q.dual.combined.firstPart}</div>
-                   ${answered ? `<div class="strip-math" style="font-size:22px; color:#15803d;">＝ ${q.dual.ans} ${q.dual.unit}</div>` : ""}
-                 </div>
-               </div>`
-            : `<div class="extra-strip" style="margin-top:12px;">
-                 <div class="strip-card" style="background:#f8fbff; border-color:#bae6fd; font-size:21px;">${q.ruleCard}</div>
-               </div>`;
+          let scaffoldHtml = "";
+          if (q.dual) {
+            const combinedExpr = q.dual.combined.keepLeft
+              ? `${q.dual.combined.keepLeft} ${q.dual.combined.firstPart}`
+              : `${q.dual.combined.firstPart} ${q.dual.combined.keepRight}`;
+            scaffoldHtml = `
+              <div class="extra-strip" style="margin-top:12px;">
+                <div class="strip-card" style="background:#f8fbff; border-color:#bae6fd;">
+                  <div style="font-size:15px; color:#0369a1;">① 分兩個算式</div>
+                  <div class="strip-math" style="font-size:22px;">${q.dual.split1.expr}<br/>${q.dual.split2.expr}</div>
+                </div>
+                <div class="strip-card" style="background:#f8fbff; border-color:#c7d2fe;">
+                  <div style="font-size:15px; color:#1e40af;">② 用一個算式記</div>
+                  <div class="strip-math" style="font-size:22px;">${combinedExpr}</div>
+                  ${answered ? `<div class="strip-math" style="font-size:22px; color:#15803d;">＝ ${q.dual.ans} ${q.dual.unit}</div>` : ""}
+                </div>
+              </div>
+            `;
+          } else {
+            scaffoldHtml = `
+              <div class="extra-strip" style="margin-top:12px;">
+                <div class="strip-card" style="background:#f8fbff; border-color:#bae6fd; font-size:21px;">${q.ruleCard}</div>
+              </div>
+            `;
+          }
 
           const letters = ["A", "B"];
           const optsHtml = `
@@ -2186,7 +2370,7 @@
                   }
                   return `
                     <div class="opt-row">
-                      <button class="opt-btn ${cls}" type="button" data-bopt="${oi}">
+                      <button class="opt-btn ${cls}" type="button" data-ropt="${prefix}:${oi}">
                         <span class="opt-letter">${letters[oi]}</span>
                         <span>${opt.text}</span>
                       </button>
@@ -2205,14 +2389,14 @@
             : "";
 
           const summaryHtml =
-            Object.keys(state.bAnswers).length === list.length
+            Object.keys(answers).length === list.length
               ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
                    <span>🎉 挑戰完成！你答對了 ${rightCount} / ${list.length} 題</span>
-                   <button id="btnResetB" class="act-btn" type="button">↺ 再玩一次</button>
+                   <button class="act-btn" type="button" data-ract="${prefix}:reset">↺ 再玩一次</button>
                  </div>`
               : "";
 
-          document.getElementById("quizBody").innerHTML = `
+          document.getElementById(bodyId).innerHTML = `
             <div class="q-row">
               <div class="b-lines">
                 ${q.lines.map((line) => `<div>${line}</div>`).join("")}
@@ -2220,12 +2404,12 @@
               <button class="speak-btn" type="button" data-audio-id="${q.audioId}" data-fallback="${q.audioText}">🔊 念題目</button>
             </div>
             <div style="margin-top:10px;">
-              <button id="btnBHint" class="act-btn amber ${state.bHintOpen ? "active" : ""}" type="button">
-                ${state.bHintOpen ? "💡 收合小提示" : "💡 看小提示"}
+              <button class="act-btn amber ${hintOpen ? "active" : ""}" type="button" data-ract="${prefix}:hint">
+                ${hintOpen ? "💡 收合小提示" : "💡 看小提示"}
               </button>
             </div>
             ${
-              state.bHintOpen
+              hintOpen
                 ? `<div class="hint-card">
                      <span>💡 ${q.hint}</span>
                      <button class="speak-mini" type="button" aria-label="念小提示" data-audio-id="${q.hintAudioId}" data-fallback="${q.hintAudioText}">🔊</button>
@@ -2237,24 +2421,575 @@
             ${fbHtml}
             ${summaryHtml}
             <div class="quiz-footer">
-              <button id="btnBPrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <button class="act-btn" type="button" data-ract="${prefix}:prev" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
               <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${list.length} 題</span>
-              <button id="btnBNext" class="act-btn primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+              <button class="act-btn primary" type="button" data-ract="${prefix}:next" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+            </div>
+          `;
+        }
+
+        function renderQuizB() {
+          renderRouteBQuiz({
+            dotsId: "quizDots",
+            scoreId: "quizScorePill",
+            bodyId: "quizBody",
+            list: QUIZ_B,
+            idxKey: "bIdx",
+            hintKey: "bHintOpen",
+            ansKey: "bAnswers",
+            prefix: "b1",
+          });
+        }
+
+        /* =========================================================
+         * 11. 活動 2：乘除兩步驟的併式（P.104–105）
+         * ======================================================= */
+        const A2_LESSONS = {
+          a2_q1_1: {
+            badge: "1(1)",
+            badgePill: true,
+            chipBar: "肉包一顆 18 元｜菜包一顆 12 元｜一盒 8 顆",
+            prompt:
+              "山東包子店肉包一顆 <span class='kw'>18 元</span>、一盒 <span class='kw'>8 顆</span>。爸爸買了 <span class='kw'>3 盒</span>肉包，共花了多少元？",
+            audioId: "tb_a2_q1_1",
+            audioText:
+              "第一題第一小題。山東包子店肉包一顆十八元，菜包一顆十二元，一盒八顆。爸爸買了三盒肉包，共花了多少元？",
+            variants: [
+              {
+                key: "doudou",
+                label: "👦 豆豆（先算 1 盒幾元）",
+                data: {
+                  split1: { label: "1 盒肉包幾元", expr: "18 × 8 ＝ 144" },
+                  split2: { label: "3 盒共幾元", expr: "144 × 3 ＝ 432" },
+                  combined: { firstPart: "( 18 × 8 )", keepRight: "× 3", firstVal: "144" },
+                  ans: "432",
+                  unit: "元",
+                  noteHtml: "計算順序一樣，可省略括號寫成 18×8×3",
+                },
+              },
+              {
+                key: "miaomiao",
+                label: "👧 妙妙（先算 3 盒幾顆）",
+                data: {
+                  split1: { label: "3 盒有幾顆", expr: "8 × 3 ＝ 24" },
+                  split2: { label: "一共花幾元", expr: "18 × 24 ＝ 432" },
+                  combined: { keepLeft: "18 ×", firstPart: "( 8 × 3 )", firstVal: "24" },
+                  ans: "432",
+                  unit: "元",
+                  noteHtml: "用 (　) 表示要先算",
+                },
+              },
+            ],
+            extraToggle: {
+              btnLabel: "📌 教學提醒",
+              btnStyle: "amber",
+              cards: [
+                {
+                  tone: "warn",
+                  title: "📌 教學提醒",
+                  body: "兩種算法都對！先算的部分用 (　) 標示清楚即可。",
+                },
+              ],
+            },
+          },
+          a2_q1_2: {
+            badge: "1(2)",
+            badgePill: true,
+            chipBar: "菜包一顆 12 元｜一盒 8 顆",
+            prompt: "王奶奶買了 <span class='kw'>4 盒</span>菜包，共花了多少元？",
+            audioId: "tb_a2_q1_2",
+            audioText:
+              "第一題第二小題。山東包子店菜包一顆十二元，一盒八顆。王奶奶買了四盒菜包，共花了多少元？把問題用一個算式記下來，再算算看。",
+            variants: [
+              {
+                key: "boxes",
+                label: "👧 先算 4 盒幾顆",
+                data: {
+                  split1: { label: "4 盒有幾顆", expr: "8 × 4 ＝ 32" },
+                  split2: { label: "共花幾元", expr: "12 × 32 ＝ 384" },
+                  combined: { keepLeft: "12 ×", firstPart: "( 8 × 4 )", firstVal: "32" },
+                  ans: "384",
+                  unit: "元",
+                  noteHtml: "用 (　) 表示要先算",
+                },
+              },
+              {
+                key: "onebox",
+                label: "👦 先算 1 盒幾元",
+                data: {
+                  split1: { label: "1 盒菜包幾元", expr: "12 × 8 ＝ 96" },
+                  split2: { label: "4 盒共幾元", expr: "96 × 4 ＝ 384" },
+                  combined: { firstPart: "12 × 8", keepRight: "× 4", firstVal: "96" },
+                  ans: "384",
+                  unit: "元",
+                  noteHtml: "不限定特定算法，能說明意義都對！",
+                },
+              },
+            ],
+          },
+          a2_q2_1: {
+            badge: "2(1)",
+            badgePill: true,
+            prompt:
+              "學校舉辦園遊會，詠安和同學們共 <span class='kw'>6 人</span>，買了 <span class='kw'>3 袋</span>雞蛋糕，每袋 <span class='kw'>40 元</span>，每人出的錢要一樣多，一人要付多少元？",
+            audioId: "tb_a2_q2_1",
+            audioText:
+              "第二題第一小題。學校舉辦園遊會。詠安和同學們共六人，買了三袋雞蛋糕，每袋四十元，每人出的錢要一樣多，一人要付多少元？",
+            dual: {
+              split1: { label: "3 袋共幾元", expr: "40 × 3 ＝ 120" },
+              split2: { label: "一人付幾元", expr: "120 ÷ 6 ＝ 20" },
+              combined: { firstPart: "40 × 3", keepRight: "÷ 6", firstVal: "120" },
+              ans: "20",
+              unit: "元",
+              noteHtml: "只有乘除沒括號，由左而右算",
+            },
+            extraToggle: {
+              btnLabel: "💡 寫 (40×3)÷6 可以嗎？",
+              btnStyle: "amber",
+              cards: [
+                {
+                  tone: "ok",
+                  title: "💡 寫 (40×3)÷6 可以嗎？",
+                  body: "✅ 完全正確！因為由左而右原本就會先算 40×3，所以不需要特地加括號，加了也對！",
+                },
+              ],
+            },
+          },
+          a2_q2_2: {
+            badge: "2(2)",
+            badgePill: true,
+            prompt:
+              "四年甲班賣烤丸子，把一包 <span class='kw'>72 顆</span>的丸子，串成 <span class='kw'>24 串</span>，賣出 <span class='kw'>8 串</span>，共賣出幾顆丸子？",
+            audioId: "tb_a2_q2_2",
+            audioText:
+              "第二題第二小題。四年甲班賣烤丸子，把一包七十二顆的丸子，串成二十四串，賣出八串，共賣出幾顆丸子？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "一串有幾顆", expr: "72 ÷ 24 ＝ 3" },
+              split2: { label: "賣出 8 串幾顆", expr: "3 × 8 ＝ 24" },
+              combined: { firstPart: "72 ÷ 24", keepRight: "× 8", firstVal: "3" },
+              ans: "24",
+              unit: "顆",
+              noteHtml: "只有乘和除，由左而右先算除法",
+            },
+            extraToggle: {
+              btnLabel: "🔥 誤先算 24×8 會怎樣？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "🔥 誤先算 24×8 會怎樣？",
+                  body: "❌ 常見迷思：若誤先把 24×8＝192，72 顆丸子根本不夠除以 192！「先乘除」不是先乘後除，同級要由左而右算！",
+                },
+                {
+                  tone: "ok",
+                  title: "✅ 正確由左而右算",
+                  math: "<u>72 ÷ 24</u> × 8 ＝ 3 × 8 ＝ 24 顆",
+                },
+              ],
+            },
+          },
+          a2_try: {
+            badge: "做",
+            badgePill: false,
+            chipBar: "5 枝棉花糖的價錢 ＝ 3 枝麥芽糖的價錢（一枝麥芽糖 25 元）",
+            prompt:
+              "<span class='kw'>5 枝棉花糖</span>的價錢和 <span class='kw'>3 枝麥芽糖</span>的價錢一樣，一枝麥芽糖賣 <span class='kw'>25 元</span>，一枝棉花糖賣多少元？",
+            audioId: "tb_a2_try",
+            audioText:
+              "做做看。五枝棉花糖的價錢和三枝麥芽糖的價錢一樣，一枝麥芽糖賣二十五元，一枝棉花糖賣多少元？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "3 枝麥芽糖幾元（也是 5 枝棉花糖）", expr: "25 × 3 ＝ 75" },
+              split2: { label: "1 枝棉花糖幾元", expr: "75 ÷ 5 ＝ 15" },
+              combined: { firstPart: "25 × 3", keepRight: "÷ 5", firstVal: "75" },
+              ans: "15",
+              unit: "元",
+              noteHtml: "先算 3 枝麥芽糖總價，再平分給 5 枝棉花糖",
+            },
+          },
+        };
+
+        function renderA2Lesson(tabId) {
+          const cfg = A2_LESSONS[tabId];
+          if (!cfg) return;
+          const step = state.a2Steps[tabId] || 0;
+          const extraOpen = Boolean(state.a2Extras[tabId]);
+          const activeVarKey = cfg.variants ? state.a2Variants[tabId] || cfg.variants[0].key : null;
+          const dualData = cfg.variants
+            ? (cfg.variants.find((v) => v.key === activeVarKey) || cfg.variants[0]).data
+            : cfg.dual;
+
+          const chipHtml = cfg.chipBar
+            ? `<div class="chip-bar"><span class="chip-pill">🏷️ ${cfg.chipBar}</span></div>`
+            : "";
+
+          const switchHtml = cfg.variants
+            ? `<div class="strategy-switch">
+                 ${cfg.variants
+                   .map(
+                     (v) =>
+                       `<button class="strat-btn ${v.key === activeVarKey ? "active" : ""}" type="button" data-a2var="${tabId}:${v.key}">${v.label}</button>`
+                   )
+                   .join("")}
+               </div>`
+            : "";
+
+          const extraBtnHtml = cfg.extraToggle
+            ? `<button class="act-btn ${cfg.extraToggle.btnStyle} ${extraOpen ? "active" : ""}" type="button" data-a2extra="${tabId}">${cfg.extraToggle.btnLabel}</button>`
+            : "";
+
+          const extraStripHtml =
+            cfg.extraToggle && extraOpen
+              ? `<div class="extra-strip">
+                   ${cfg.extraToggle.cards
+                     .map(
+                       (c) => `
+                       <div class="strip-card ${c.tone || ""}">
+                         ${c.title ? `<div>${c.title}</div>` : ""}
+                         ${c.body ? `<div style="margin-top:4px;">${c.body}</div>` : ""}
+                         ${c.math ? `<div class="strip-math">${c.math}</div>` : ""}
+                       </div>`
+                     )
+                     .join("")}
+                 </div>`
+              : "";
+
+          document.getElementById(`panel-${tabId}`).innerHTML = `
+            <div class="card q-card">
+              <div class="q-row">
+                <div class="q-title-wrap">
+                  <span class="q-num-badge ${cfg.badgePill ? "pill" : ""}">${cfg.badge}</span>
+                  <p class="q-text">${cfg.prompt}</p>
+                </div>
+                <button class="speak-btn" type="button" data-audio-id="${cfg.audioId}" data-fallback="${cfg.audioText}">🔊 念題目</button>
+              </div>
+              ${chipHtml}
+              ${switchHtml}
+            </div>
+            ${buildDualCardsHtml({ step, ...dualData })}
+            ${buildStepControls(tabId, step, extraBtnHtml)}
+            ${extraStripHtml}
+          `;
+        }
+
+        const A2_QUIZ_GENERAL = [
+          {
+            id: "a2_c1",
+            type: "word",
+            prompt:
+              "一包巧克力有 <span class='kw'>35 顆</span>，每 <span class='kw'>5 包</span>裝成一箱，爺爺買了 <span class='kw'>6 箱</span>，共有多少顆巧克力？",
+            audioId: "a2_c1_q",
+            audioText:
+              "活動二挑戰第一題。一包巧克力有三十五顆，每五包裝成一箱，爺爺買了六箱，共有多少顆巧克力？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "💡 先算 6 箱有幾包也可以：35 × ( 5 × 6 ) ＝ 35 × 30 ＝ 1050 顆",
+              "❌ 只算 35 × 5 ＝ 175 顆，忘記還有 6 箱",
+            ],
+            dual: {
+              split1: { label: "1 箱有幾顆", expr: "35 × 5 ＝ 175" },
+              split2: { label: "6 箱共幾顆", expr: "175 × 6 ＝ 1050" },
+              combined: { firstPart: "35 × 5", keepRight: "× 6", firstVal: "175" },
+              ans: "1050",
+              unit: "顆",
+              noteHtml: "亦可寫成 35×(5×6) 或 (35×5)×6",
+            },
+          },
+          {
+            id: "a2_c2",
+            type: "expr",
+            prompt: "算算看：<span class='kw'>56 × ( 5 × 8 ) ＝ ？</span>",
+            audioId: "a2_c2_q",
+            audioText: "活動二挑戰第二題。算算看，五十六乘以，括號五乘以八，等於多少？",
+          },
+          {
+            id: "a2_c3",
+            type: "word",
+            prompt:
+              "芒果 <span class='kw'>2 公斤</span>賣 <span class='kw'>250 元</span>，劉伯伯昨天採收了 <span class='kw'>80 公斤</span>，總共可以賣多少元？",
+            audioId: "a2_c3_q",
+            audioText:
+              "活動二挑戰第三題。芒果兩公斤賣兩百五十元，劉伯伯昨天採收了八十公斤，總共可以賣多少元？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 誤先算 2×80＝160，沒有由左而右計算！",
+              "❌ 只算出 1 公斤賣 125 元，忘記乘以 80 公斤",
+            ],
+            dual: {
+              split1: { label: "1 公斤賣幾元", expr: "250 ÷ 2 ＝ 125" },
+              split2: { label: "80 公斤共幾元", expr: "125 × 80 ＝ 10000" },
+              combined: { firstPart: "250 ÷ 2", keepRight: "× 80", firstVal: "125" },
+              ans: "10000",
+              unit: "元",
+              noteHtml: "只有乘和除，由左而右先算除法",
+            },
+          },
+          {
+            id: "a2_c4",
+            type: "word",
+            prompt:
+              "鉛筆<span class='kw'>一打</span>賣 <span class='kw'>60 元</span>，老師買了 <span class='kw'>25 枝</span>，要付多少元？（一打有 <span class='kw'>12 枝</span>）",
+            audioId: "a2_c4_q",
+            audioText:
+              "活動二挑戰第四題。鉛筆一打賣六十元，老師買了二十五枝，要付多少元？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 忘記一打有 12 枝（誤寫成 60×25 或 60÷10×25）",
+              "❌ 誤先算 12×25（沒有由左而右計算）",
+            ],
+            dual: {
+              split1: { label: "1 枝鉛筆幾元", expr: "60 ÷ 12 ＝ 5" },
+              split2: { label: "25 枝共幾元", expr: "5 × 25 ＝ 125" },
+              combined: { firstPart: "60 ÷ 12", keepRight: "× 25", firstVal: "5" },
+              ans: "125",
+              unit: "元",
+              noteHtml: "一打 ＝ 12 枝；由左而右先除再乘",
+            },
+          },
+        ];
+
+        const A2_QUIZ_B = [
+          {
+            id: "a2_s1",
+            lines: [
+              "一盒餅乾有 <span class='kw'>10 片</span>。",
+              "每 <span class='kw'>2 盒</span>裝一袋。",
+              "買 <span class='kw'>3 袋</span>共有幾片？",
+            ],
+            dual: {
+              split1: { label: "一袋幾片", expr: "10 × 2 ＝ [ ？ ]" },
+              split2: { label: "3 袋幾片", expr: "[ ？ ] × 3" },
+              combined: { firstPart: "10 × 2", keepRight: "× 3" },
+              ans: "60",
+              unit: "片",
+            },
+            hint: "先算一袋有幾片：10 × 2 ＝ 20 片，再乘以 3 袋。",
+            audioId: "a2_s1_q",
+            audioText: "第一題。一盒餅乾有十片，每兩盒裝一袋，買三袋共有幾片？",
+            hintAudioId: "a2_s1_h",
+            hintAudioText: "小提示。先算一袋有幾片：十乘以二等於二十片，再乘以三袋。",
+            correctIdx: 0,
+            options: [
+              { text: "60 片", audioId: "a2_s1_o0", audioText: "六十片", fb: "答對了！10×2＝20 片，20×3＝60 片！" },
+              { text: "15 片", audioId: "a2_s1_o1", audioText: "十五片", fb: "先算一袋 10×2＝20 片，再算 20×3＝60 片喔！" },
+            ],
+          },
+          {
+            id: "a2_s2",
+            lines: [
+              "一袋麵包 <span class='kw'>20 元</span>，買 <span class='kw'>3 袋</span>。",
+              "<span class='kw'>6 個人</span>平分付錢。",
+              "一人要付幾元？",
+            ],
+            dual: {
+              split1: { label: "3 袋幾元", expr: "20 × 3 ＝ [ ？ ]" },
+              split2: { label: "一人幾元", expr: "[ ？ ] ÷ 6" },
+              combined: { firstPart: "20 × 3", keepRight: "÷ 6" },
+              ans: "10",
+              unit: "元",
+            },
+            hint: "先算 3 袋共幾元：20 × 3 ＝ 60 元，再除以 6 個人。",
+            audioId: "a2_s2_q",
+            audioText: "第二題。一袋麵包二十元，買三袋，六個人平分付錢，一人要付幾元？",
+            hintAudioId: "a2_s2_h",
+            hintAudioText: "小提示。先算三袋共幾元：二十乘以三等於六十元，再除以六個人。",
+            correctIdx: 0,
+            options: [
+              { text: "10 元", audioId: "a2_s2_o0", audioText: "十元", fb: "太棒了！20×3＝60 元，60÷6＝10 元！" },
+              { text: "60 元", audioId: "a2_s2_o1", audioText: "六十元", fb: "60 元是 3 袋總價，還要除以 6 個人：60÷6＝10 元喔！" },
+            ],
+          },
+          {
+            id: "a2_s3",
+            lines: [
+              "看算式：<span class='kw'>24 ÷ 6 × 2</span>",
+              "沒有括號時，要先算哪裡？",
+              "答案是多少？",
+            ],
+            ruleCard: "只有乘和除、沒有括號 → 由左而右算！　<b><span class='underline-red'>24 ÷ 6</span> × 2</b>",
+            hint: "算式裡只有乘和除，而且沒有括號，要由左而右，先算 24 ÷ 6 ＝ 4，再算 4 × 2。",
+            audioId: "a2_s3_q",
+            audioText: "第三題。看算式，二十四除以六乘以二，沒有括號時要先算哪裡？答案是多少？",
+            hintAudioId: "a2_s3_h",
+            hintAudioText: "小提示。算式裡只有乘和除，而且沒有括號，要由左而右，先算二十四除以六等於四，再乘以二。",
+            correctIdx: 0,
+            options: [
+              {
+                text: "先算 24 ÷ 6，答案是 8",
+                audioId: "a2_s3_o0",
+                audioText: "先算二十四除以六，答案是八",
+                fb: "完全正確！由左而右先算 24÷6＝4，再算 4×2＝8！",
+              },
+              {
+                text: "先算 6 × 2，答案是 2",
+                audioId: "a2_s3_o1",
+                audioText: "先算六乘以二，答案是二",
+                fb: "沒有括號時要由左而右算，不能跳過前面先算 6×2 喔！",
+              },
+            ],
+          },
+        ];
+
+        function isA2QuizDone(item, i) {
+          const step = state.a2QuizSteps[i] || 0;
+          return item.type === "expr" ? step >= 3 : step >= 4;
+        }
+
+        function renderA2ExprReveal(step) {
+          const cardBody =
+            step === 0
+              ? `<div class="fc-placeholder">✏️ 請先在筆記本寫出算式並計算，按「下一步」對答案</div>`
+              : `
+                <div class="math-big">
+                  <span class="drop-keep">56 ×</span><span class="underline-red">( 5 × 8 )</span>
+                </div>
+                ${
+                  step >= 2
+                    ? `<div class="math-big">
+                         <span>＝</span>
+                         <span class="drop-keep drop-anim">56 ×</span><span class="calc-pop">40</span>
+                       </div>`
+                    : ""
+                }
+                ${
+                  step >= 3
+                    ? `<div class="math-big">
+                         <span>＝</span>
+                         <span class="calc-pop">2240</span>
+                       </div>
+                       <div class="ans-row">
+                         <span class="ans-pill">答：2240</span>
+                         <span class="note-chip">有括號先算括號裡的 5×8＝40，再算 56×40</span>
+                       </div>`
+                    : `<div class="ans-row" style="margin-top:auto;"><span class="note-chip">有括號時，要先算括號裡面的算式</span></div>`
+                }
+              `;
+
+          const pillsHtml = ["① 畫先算", "② 算括號", "③ 算完"]
+            .map((lbl, i) => {
+              const s = i + 1;
+              const cls = s === step ? "active" : s < step ? "done" : "";
+              return `<button class="step-pill ${cls}" type="button" data-a2expr-step="${s}">${lbl}</button>`;
+            })
+            .join("");
+
+          return `
+            <div style="margin-top:14px;">
+              <div class="formula-card right-card" style="min-height:230px; margin-bottom:14px;">
+                <div class="fc-head">
+                  <span class="fc-title">逐次減項算算看</span>
+                  <span class="fc-sub">有括號先算括號</span>
+                </div>
+                ${cardBody}
+              </div>
+              <div class="ctrl-bar">
+                <div class="step-pills">${pillsHtml}</div>
+                <div class="btn-group">
+                  <button class="act-btn" type="button" data-a2expr-nav="prev" ${step <= 0 ? "disabled" : ""}>⬅ 上一步</button>
+                  <button class="act-btn primary" type="button" data-a2expr-nav="next" ${step >= 3 ? "disabled" : ""}>下一步 ➡</button>
+                  <button class="act-btn" type="button" data-a2expr-nav="all" ${step >= 3 ? "disabled" : ""}>⚡ 一鍵對答案</button>
+                  <button class="act-btn" type="button" data-a2expr-nav="reset">↺ 隱藏</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderA2QuizB() {
+          renderRouteBQuiz({
+            dotsId: "a2QuizDots",
+            scoreId: "a2QuizScorePill",
+            bodyId: "a2QuizBody",
+            list: A2_QUIZ_B,
+            idxKey: "a2BIdx",
+            hintKey: "a2BHintOpen",
+            ansKey: "a2BAnswers",
+            prefix: "b2",
+          });
+        }
+
+        function renderA2Quiz() {
+          if (state.modeB) {
+            renderA2QuizB();
+            return;
+          }
+          const list = A2_QUIZ_GENERAL;
+          const idx = state.a2QuizIdx;
+          const q = list[idx];
+          const doneCount = list.reduce((acc, item, i) => acc + (isA2QuizDone(item, i) ? 1 : 0), 0);
+
+          document.getElementById("a2QuizScorePill").textContent = `已對完 ${doneCount} / ${list.length} 題`;
+          document.getElementById("a2QuizDots").innerHTML = list
+            .map((item, i) => {
+              let cls = i === idx ? "cur" : "";
+              if (isA2QuizDone(item, i)) cls += " right";
+              return `<button class="q-dot ${cls}" type="button" data-a2qdot="${i}">${i + 1}</button>`;
+            })
+            .join("");
+
+          const step = state.a2QuizSteps[idx] || 0;
+          const bodyContentHtml =
+            q.type === "word"
+              ? renderGeneralWordQuizBody("a2quiz", q, step, state.a2QuizTrapOpen)
+              : renderA2ExprReveal(step);
+
+          const summaryHtml =
+            doneCount === list.length
+              ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                   <span>🎉 4 題全部對完答案！</span>
+                   <button id="btnResetA2Quiz" class="act-btn" type="button">↺ 全部隱藏重來</button>
+                 </div>`
+              : "";
+
+          document.getElementById("a2QuizBody").innerHTML = `
+            <div class="q-row">
+              <div class="q-title-wrap">
+                <span class="q-num-badge">${idx + 1}</span>
+                <p class="q-text">${q.prompt}</p>
+              </div>
+              <button class="speak-btn" type="button" data-audio-id="${q.audioId}" data-fallback="${q.audioText}">🔊 念題目</button>
+            </div>
+            ${bodyContentHtml}
+            ${summaryHtml}
+            <div class="quiz-footer">
+              <button id="btnA2QuizPrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${list.length} 題</span>
+              <button id="btnA2QuizNext" class="act-btn primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
             </div>
           `;
         }
 
         /* =========================================================
-         * 11. 事件綁定
+         * 12. 事件綁定與活動切換
          * ======================================================= */
+        const TAB_ACTIVITY = {
+          q5: 1,
+          q6: 1,
+          q7: 1,
+          q8: 1,
+          quiz: 1,
+          a2_q1_1: 2,
+          a2_q1_2: 2,
+          a2_q2_1: 2,
+          a2_q2_2: 2,
+          a2_try: 2,
+          a2_quiz: 2,
+        };
+
         function switchTab(tab) {
+          const act = TAB_ACTIVITY[tab] || 1;
+          state.activity = act;
+          state.lastTabByAct[act] = tab;
           state.tab = tab;
           if (state.ruleModalOpen) {
             state.ruleModalOpen = false;
             renderRuleModal();
           }
           SupportAudio.stop();
+          document.querySelectorAll("[data-act-btn]").forEach((b) => {
+            const isAct = Number(b.getAttribute("data-act-btn")) === act;
+            b.classList.toggle("active", isAct);
+            b.setAttribute("aria-selected", isAct ? "true" : "false");
+          });
           document.querySelectorAll(".tab-btn").forEach((b) => {
+            const bAct = Number(b.getAttribute("data-act") || 1);
+            b.classList.toggle("hidden-act", bAct !== act);
             b.classList.toggle("active", b.getAttribute("data-tab") === tab);
           });
           document.querySelectorAll(".panel").forEach((p) => {
@@ -2262,7 +2997,21 @@
           });
           renderCheatDrawer();
           if (tab === "quiz") renderQuiz();
+          if (tab === "a2_quiz") renderA2Quiz();
         }
+
+        function switchActivity(act) {
+          if (state.activity === act) return;
+          const targetTab = state.lastTabByAct[act] || (act === 2 ? "a2_q1_1" : "q5");
+          switchTab(targetTab);
+        }
+
+        document.querySelectorAll("[data-act-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            playSfx("click");
+            switchActivity(Number(btn.getAttribute("data-act-btn")));
+          });
+        });
 
         document.querySelectorAll(".tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -2296,7 +3045,7 @@
           } catch (_) {}
         });
 
-        // ⑤ ⑥ ⑦ 事件委託
+        // 活動 1：⑤ ⑥ ⑦ 事件委託
         function handleProblemClick(e) {
           if (e.target.closest("[data-audio-id], [data-fallback]")) return;
 
@@ -2382,7 +3131,66 @@
           document.getElementById(id).addEventListener("click", handleProblemClick);
         });
 
-        // ⑧ 事件委託
+        // 活動 2：例題與做做看事件委託
+        function handleA2LessonClick(e) {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          const pstep = e.target.closest("[data-pstep]");
+          if (pstep) {
+            const [tabId, val] = pstep.getAttribute("data-pstep").split(":");
+            playSfx("click");
+            state.a2Steps[tabId] = Number(val);
+            renderA2Lesson(tabId);
+            return;
+          }
+
+          const pnav = e.target.closest("[data-pnav]");
+          if (pnav) {
+            const [tabId, act] = pnav.getAttribute("data-pnav").split(":");
+            const cur = state.a2Steps[tabId] || 0;
+            if (act === "prev" && cur > 0) {
+              playSfx("click");
+              state.a2Steps[tabId] = cur - 1;
+            } else if (act === "next" && cur < 4) {
+              const nextVal = cur + 1;
+              state.a2Steps[tabId] = nextVal;
+              playSfx(nextVal === 4 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state.a2Steps[tabId] = 4;
+            } else if (act === "reset") {
+              playSfx("click");
+              state.a2Steps[tabId] = 0;
+              state.a2Extras[tabId] = false;
+            }
+            renderA2Lesson(tabId);
+            return;
+          }
+
+          const vbtn = e.target.closest("[data-a2var]");
+          if (vbtn) {
+            const [tabId, varKey] = vbtn.getAttribute("data-a2var").split(":");
+            playSfx("click");
+            state.a2Variants[tabId] = varKey;
+            state.a2Steps[tabId] = 0;
+            renderA2Lesson(tabId);
+            return;
+          }
+
+          const exbtn = e.target.closest("[data-a2extra]");
+          if (exbtn) {
+            const tabId = exbtn.getAttribute("data-a2extra");
+            playSfx("click");
+            state.a2Extras[tabId] = !state.a2Extras[tabId];
+            renderA2Lesson(tabId);
+          }
+        }
+
+        Object.keys(A2_LESSONS).forEach((tabId) => {
+          document.getElementById(`panel-${tabId}`).addEventListener("click", handleA2LessonClick);
+        });
+
+        // 活動 1：⑧ 事件委託
         document.getElementById("panel-q8").addEventListener("click", (e) => {
           if (e.target.closest("[data-audio-id], [data-fallback]")) return;
           const grp = e.target.closest("[data-q8-grp]");
@@ -2419,9 +3227,71 @@
           }
         });
 
-        // 挑戰區事件委託
+        // 共用 B 路線互動處理
+        function handleRouteBClick(e, { list, idxKey, hintKey, ansKey, prefix, renderFn }) {
+          const rdot = e.target.closest(`[data-rdot^="${prefix}:"]`);
+          if (rdot) {
+            playSfx("click");
+            SupportAudio.stop();
+            state[idxKey] = Number(rdot.getAttribute("data-rdot").split(":")[1]);
+            state[hintKey] = false;
+            renderFn();
+            return true;
+          }
+          const ropt = e.target.closest(`[data-ropt^="${prefix}:"]`);
+          if (ropt) {
+            const oi = Number(ropt.getAttribute("data-ropt").split(":")[1]);
+            const idx = state[idxKey];
+            state[ansKey][idx] = oi;
+            playSfx(oi === list[idx].correctIdx ? "ok" : "bad");
+            renderFn();
+            return true;
+          }
+          const ract = e.target.closest(`[data-ract^="${prefix}:"]`);
+          if (ract) {
+            const cmd = ract.getAttribute("data-ract").split(":")[1];
+            if (cmd === "hint") {
+              playSfx("click");
+              state[hintKey] = !state[hintKey];
+            } else if (cmd === "prev" && state[idxKey] > 0) {
+              playSfx("click");
+              SupportAudio.stop();
+              state[idxKey]--;
+              state[hintKey] = false;
+            } else if (cmd === "next" && state[idxKey] < list.length - 1) {
+              playSfx("click");
+              SupportAudio.stop();
+              state[idxKey]++;
+              state[hintKey] = false;
+            } else if (cmd === "reset") {
+              playSfx("click");
+              SupportAudio.stop();
+              state[idxKey] = 0;
+              state[ansKey] = {};
+              state[hintKey] = false;
+            }
+            renderFn();
+            return true;
+          }
+          return false;
+        }
+
+        // 活動 1 挑戰區事件委託
         document.getElementById("panel-quiz").addEventListener("click", (e) => {
           if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          if (
+            handleRouteBClick(e, {
+              list: QUIZ_B,
+              idxKey: "bIdx",
+              hintKey: "bHintOpen",
+              ansKey: "bAnswers",
+              prefix: "b1",
+              renderFn: renderQuiz,
+            })
+          ) {
+            return;
+          }
 
           const qdot = e.target.closest("[data-qdot]");
           if (qdot) {
@@ -2462,7 +3332,7 @@
             renderQuiz();
             return;
           }
-          if (e.target.id === "btnToggleTrap") {
+          if (e.target.closest('[data-qtrap="quiz"]')) {
             playSfx("click");
             state.quizTrapOpen = !state.quizTrapOpen;
             renderQuiz();
@@ -2509,56 +3379,123 @@
             state.quizCmp = {};
             state.quizTrapOpen = false;
             renderQuiz();
+          }
+        });
+
+        // 活動 2 挑戰區事件委託
+        document.getElementById("panel-a2_quiz").addEventListener("click", (e) => {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          if (
+            handleRouteBClick(e, {
+              list: A2_QUIZ_B,
+              idxKey: "a2BIdx",
+              hintKey: "a2BHintOpen",
+              ansKey: "a2BAnswers",
+              prefix: "b2",
+              renderFn: renderA2Quiz,
+            })
+          ) {
             return;
           }
 
-          // 組別 B 事件
-          const bdot = e.target.closest("[data-bdot]");
-          if (bdot) {
+          const qdot = e.target.closest("[data-a2qdot]");
+          if (qdot) {
             playSfx("click");
             SupportAudio.stop();
-            state.bIdx = Number(bdot.getAttribute("data-bdot"));
-            state.bHintOpen = false;
-            renderQuiz();
+            state.a2QuizIdx = Number(qdot.getAttribute("data-a2qdot"));
+            state.a2QuizTrapOpen = false;
+            renderA2Quiz();
             return;
           }
-          const bopt = e.target.closest("[data-bopt]");
-          if (bopt) {
-            const oi = Number(bopt.getAttribute("data-bopt"));
-            state.bAnswers[state.bIdx] = oi;
-            playSfx(oi === QUIZ_B[state.bIdx].correctIdx ? "ok" : "bad");
-            renderQuiz();
+          const qstep = e.target.closest('[data-pstep^="a2quiz:"]');
+          if (qstep) {
+            const val = Number(qstep.getAttribute("data-pstep").split(":")[1]);
+            state.a2QuizSteps[state.a2QuizIdx] = val;
+            playSfx(val === 4 ? "ok" : "click");
+            renderA2Quiz();
             return;
           }
-          if (e.target.id === "btnBHint") {
+          const qnav = e.target.closest('[data-pnav^="a2quiz:"]');
+          if (qnav) {
+            const act = qnav.getAttribute("data-pnav").split(":")[1];
+            const cur = state.a2QuizSteps[state.a2QuizIdx] || 0;
+            if (act === "prev" && cur > 0) {
+              playSfx("click");
+              state.a2QuizSteps[state.a2QuizIdx] = cur - 1;
+            } else if (act === "next" && cur < 4) {
+              const nextVal = cur + 1;
+              state.a2QuizSteps[state.a2QuizIdx] = nextVal;
+              playSfx(nextVal === 4 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state.a2QuizSteps[state.a2QuizIdx] = 4;
+            } else if (act === "reset") {
+              playSfx("click");
+              state.a2QuizSteps[state.a2QuizIdx] = 0;
+              state.a2QuizTrapOpen = false;
+            }
+            renderA2Quiz();
+            return;
+          }
+          if (e.target.closest('[data-qtrap="a2quiz"]')) {
             playSfx("click");
-            state.bHintOpen = !state.bHintOpen;
-            renderQuiz();
+            state.a2QuizTrapOpen = !state.a2QuizTrapOpen;
+            renderA2Quiz();
             return;
           }
-          if (e.target.id === "btnBPrev" && state.bIdx > 0) {
+          const estep = e.target.closest("[data-a2expr-step]");
+          if (estep) {
+            const val = Number(estep.getAttribute("data-a2expr-step"));
+            state.a2QuizSteps[state.a2QuizIdx] = val;
+            playSfx(val === 3 ? "ok" : "click");
+            renderA2Quiz();
+            return;
+          }
+          const enav = e.target.closest("[data-a2expr-nav]");
+          if (enav) {
+            const act = enav.getAttribute("data-a2expr-nav");
+            const cur = state.a2QuizSteps[state.a2QuizIdx] || 0;
+            if (act === "prev" && cur > 0) {
+              playSfx("click");
+              state.a2QuizSteps[state.a2QuizIdx] = cur - 1;
+            } else if (act === "next" && cur < 3) {
+              const nextVal = cur + 1;
+              state.a2QuizSteps[state.a2QuizIdx] = nextVal;
+              playSfx(nextVal === 3 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state.a2QuizSteps[state.a2QuizIdx] = 3;
+            } else if (act === "reset") {
+              playSfx("click");
+              state.a2QuizSteps[state.a2QuizIdx] = 0;
+            }
+            renderA2Quiz();
+            return;
+          }
+          if (e.target.id === "btnA2QuizPrev" && state.a2QuizIdx > 0) {
             playSfx("click");
             SupportAudio.stop();
-            state.bIdx--;
-            state.bHintOpen = false;
-            renderQuiz();
+            state.a2QuizIdx--;
+            state.a2QuizTrapOpen = false;
+            renderA2Quiz();
             return;
           }
-          if (e.target.id === "btnBNext" && state.bIdx < QUIZ_B.length - 1) {
+          if (e.target.id === "btnA2QuizNext" && state.a2QuizIdx < A2_QUIZ_GENERAL.length - 1) {
             playSfx("click");
             SupportAudio.stop();
-            state.bIdx++;
-            state.bHintOpen = false;
-            renderQuiz();
+            state.a2QuizIdx++;
+            state.a2QuizTrapOpen = false;
+            renderA2Quiz();
             return;
           }
-          if (e.target.id === "btnResetB") {
+          if (e.target.id === "btnResetA2Quiz") {
             playSfx("click");
             SupportAudio.stop();
-            state.bIdx = 0;
-            state.bAnswers = {};
-            state.bHintOpen = false;
-            renderQuiz();
+            state.a2QuizIdx = 0;
+            state.a2QuizSteps = {};
+            state.a2QuizTrapOpen = false;
+            renderA2Quiz();
           }
         });
 
@@ -2592,10 +3529,18 @@
           SupportAudio.stop();
           state.modeB = !state.modeB;
           syncVerDot();
-          if (state.tab !== "quiz") {
-            switchTab("quiz");
+          if (state.activity === 2) {
+            if (state.tab !== "a2_quiz") {
+              switchTab("a2_quiz");
+            } else {
+              renderA2Quiz();
+            }
           } else {
-            renderQuiz();
+            if (state.tab !== "quiz") {
+              switchTab("quiz");
+            } else {
+              renderQuiz();
+            }
           }
         });
 
@@ -2607,6 +3552,8 @@
         renderQ7();
         renderQ8();
         renderQuiz();
+        Object.keys(A2_LESSONS).forEach(renderA2Lesson);
+        renderA2Quiz();
       })();
     </script>
   </body>
