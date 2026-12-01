@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=3, user-scalable=yes, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>🎨 四則圖解｜為什麼要括號？</title>
+    <style>
+      :root {
+        --bg: #eef4fb;
+        --surface: #ffffff;
+        --surface-soft: #f8fbff;
+        --border: #c5d7ea;
+        --primary: #1d4ed8;
+        --primary-dark: #1e40af;
+        --primary-soft: #dbeafe;
+        --text: #0f172a;
+        --muted: #64748b;
+        --red: #dc2626;
+        --red-soft: #fee2e2;
+        --ok: #16a34a;
+        --ok-soft: #dcfce7;
+        --warn-bg: #fef3c7;
+        --gold-border: #f59e0b;
+        --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100dvh;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        overflow-x: hidden;
+      }
+
+      #app {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px 14px;
+        background: var(--surface);
+        border-bottom: 2px solid var(--border);
+      }
+
+      .hdr-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 17px;
+        font-weight: 900;
+        color: #1e3a8a;
+        white-space: nowrap;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 2px;
+      }
+
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-btn {
+        min-height: 38px;
+        border: 2px solid var(--border);
+        background: var(--surface-soft);
+        color: #334155;
+        font-size: 15.5px;
+        font-weight: 800;
+        padding: 5px 15px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.14s ease;
+      }
+
+      .tab-btn:active {
+        transform: scale(0.96);
+      }
+
+      .tab-btn.active {
+        background: var(--primary);
+        border-color: var(--primary-dark);
+        color: #fff;
+        box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+      }
+
+      .hdr-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+
+      .hdr-btn {
+        min-height: 36px;
+        padding: 0 11px;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+        background: var(--surface-soft);
+        color: #1e3a5f;
+        font-size: 13.5px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+
+      .hdr-btn.on {
+        background: var(--primary-soft);
+        border-color: var(--primary);
+        color: var(--primary-dark);
+      }
+
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 14px 18px 44px;
+      }
+
+      .panel {
+        display: none;
+        animation: fadeIn 0.16s ease;
+      }
+
+      .panel.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.84);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes dropDown {
+        0% {
+          opacity: 0;
+          transform: translateY(-28px);
+          background: #bae6fd;
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes trainGlide {
+        0% {
+          transform: translateX(-28px);
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes boxSplitOpen {
+        0% {
+          transform: scale(0.82);
+          opacity: 0.2;
+        }
+        60% {
+          transform: scale(1.06);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes gentleShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-6px);
+        }
+        75% {
+          transform: translateX(6px);
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 20px;
+        padding: 18px 22px;
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+      }
+
+      .stage-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #e2e8f0;
+        margin-bottom: 14px;
+      }
+
+      .stage-title {
+        font-size: clamp(21px, 2.2vw, 27px);
+        font-weight: 900;
+        color: #1e3a8a;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .stage-sub {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+
+      .pill-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .pick-btn {
+        min-height: 42px;
+        padding: 6px 15px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #f8fafc;
+        color: #334155;
+        font-size: 16.5px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: all 0.14s ease;
+      }
+
+      .pick-btn.active {
+        background: var(--primary-dark);
+        border-color: #1e3a8a;
+        color: #fff;
+        box-shadow: 0 3px 10px rgba(30, 64, 175, 0.22);
+      }
+
+      .btn-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .act-btn {
+        min-height: 44px;
+        padding: 6px 16px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #fff;
+        color: #1e293b;
+        font-size: 16.5px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .act-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      .act-btn.primary {
+        background: var(--primary);
+        border-color: var(--primary-dark);
+        color: #fff;
+      }
+
+      .act-btn.danger {
+        background: #fff1f2;
+        border-color: #fda4af;
+        color: #be123c;
+      }
+
+      .act-btn.danger.active {
+        background: #dc2626;
+        border-color: #991b1b;
+        color: #fff;
+      }
+
+      .act-btn.amber {
+        background: #fffbeb;
+        border-color: #fcd34d;
+        color: #92400e;
+      }
+
+      .act-btn.amber.active {
+        background: #f59e0b;
+        border-color: #b45309;
+        color: #fff;
+      }
+
+      .math-big {
+        font-family: "SF Mono", "Menlo", "PingFang TC", monospace, sans-serif;
+        font-size: clamp(28px, 3.4vw, 44px);
+        font-weight: 900;
+        line-height: 1.4;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .underline-red {
+        color: #b91c1c;
+        background: #fef2f2;
+        padding: 2px 10px;
+        border-radius: 12px;
+        border-bottom: 5px solid var(--red);
+      }
+
+      .drop-keep {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 10px;
+        border-radius: 12px;
+        background: #e0f2fe;
+        border: 2px dashed #38bdf8;
+        color: #0369a1;
+      }
+
+      .drop-anim {
+        animation: dropDown 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .calc-pop {
+        display: inline-block;
+        padding: 2px 12px;
+        border-radius: 12px;
+        background: var(--ok-soft);
+        color: #15803d;
+        animation: popIn 0.28s ease;
+      }
+
+      .ans-pill {
+        display: inline-flex;
+        align-items: center;
+        background: var(--ok);
+        color: #fff;
+        font-size: clamp(22px, 2.3vw, 28px);
+        font-weight: 900;
+        padding: 7px 20px;
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        animation: popIn 0.28s ease;
+      }
+
+      .note-chip {
+        font-size: 16.5px;
+        font-weight: 800;
+        color: #475569;
+        background: #f1f5f9;
+        padding: 6px 14px;
+        border-radius: 10px;
+      }
+
+      .strip-card {
+        margin-top: 12px;
+        border-radius: 16px;
+        padding: 14px 18px;
+        border: 2px solid var(--border);
+        background: #fff;
+        font-size: clamp(18px, 1.9vw, 22px);
+        font-weight: 800;
+        line-height: 1.55;
+        animation: fadeIn 0.2s ease;
+      }
+
+      .strip-card.bad {
+        background: #fff1f2;
+        border-color: #fda4af;
+        color: #9f1239;
+      }
+
+      .strip-card.ok {
+        background: #f0fdf4;
+        border-color: #86efac;
+        color: #14532d;
+      }
+
+      .strip-card.warn {
+        background: #fffbeb;
+        border-color: #fcd34d;
+        color: #78350f;
+      }
+
+      /* 分頁 1：火車軌道 & VIP 電梯舞台 */
+      .track-stage {
+        background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+        border: 2px solid #bfdbfe;
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .rail-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-bottom: 10px;
+        border-bottom: 5px dashed #94a3b8;
+      }
+
+      .loco {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #1d4ed8;
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 14px;
+        font-size: 20px;
+        font-weight: 900;
+        animation: trainGlide 0.35s ease;
+      }
+
+      .token-tile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 14px;
+        border-radius: 14px;
+        background: #fff;
+        border: 2.5px solid #cbd5e1;
+        font-family: "SF Mono", "Menlo", monospace, sans-serif;
+        font-size: clamp(28px, 3.4vw, 42px);
+        font-weight: 900;
+      }
+
+      .token-pair {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 16px;
+        background: #dbeafe;
+        border: 3px solid #2563eb;
+        animation: popIn 0.28s ease;
+      }
+
+      .vip-zone {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 16px;
+        background: #fffbeb;
+        border: 3px solid #f59e0b;
+        color: #9a3412;
+        font-family: "SF Mono", "Menlo", monospace, sans-serif;
+        font-size: clamp(28px, 3.4vw, 42px);
+        font-weight: 900;
+        position: relative;
+      }
+
+      .vip-zone.lit {
+        background: #fef2f2;
+        border-color: #dc2626;
+        box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.28);
+        animation: popIn 0.28s ease;
+      }
+
+      .crown-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #dc2626;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 900;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+      }
+
+      .elevator-badge {
+        font-size: 14px;
+        font-weight: 900;
+        color: #0369a1;
+        background: #e0f2fe;
+        padding: 2px 10px;
+        border-radius: 999px;
+      }
+
+      /* 分頁 2：神秘紙箱 */
+      .story-banner {
+        background: #f8fafc;
+        border: 2px solid #cbd5e1;
+        border-radius: 16px;
+        padding: 14px 18px;
+        font-size: clamp(21px, 2.2vw, 27px);
+        font-weight: 800;
+        line-height: 1.5;
+        margin-bottom: 14px;
+      }
+
+      .box-stage {
+        min-height: 240px;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        border: 2.5px solid #bae6fd;
+        border-radius: 20px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .mystery-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fef3c7;
+        border: 3px dashed #d97706;
+        color: #92400e;
+        padding: 8px 18px;
+        border-radius: 16px;
+        font-size: clamp(24px, 2.6vw, 34px);
+        font-weight: 900;
+        animation: popIn 0.28s ease;
+      }
+
+      .opened-brackets {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #fef2f2;
+        border: 3px solid #dc2626;
+        color: #b91c1c;
+        padding: 6px 16px;
+        border-radius: 16px;
+        animation: boxSplitOpen 0.42s ease;
+      }
+
+      .total-left-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #e0f2fe;
+        border: 2.5px solid #0284c7;
+        color: #0c4a6e;
+        padding: 6px 16px;
+        border-radius: 16px;
+      }
+
+      .ctrl-bar {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 16px;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .step-pills {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .step-pill {
+        min-height: 40px;
+        padding: 0 13px;
+        border-radius: 999px;
+        border: 2px solid var(--border);
+        background: var(--surface-soft);
+        color: #475569;
+        font-size: 15px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .step-pill.active {
+        background: var(--primary);
+        border-color: var(--primary-dark);
+        color: #fff;
+      }
+
+      .step-pill.done {
+        background: var(--ok-soft);
+        border-color: #86efac;
+        color: #166534;
+      }
+
+      /* 分頁 3：括號開關 */
+      .switch-stage {
+        background: #f8fbff;
+        border: 2.5px solid #bfdbfe;
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .pointer-track {
+        width: min(680px, 100%);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .pointer-slot {
+        display: flex;
+        justify-content: center;
+        min-height: 36px;
+      }
+
+      .pointer-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #dc2626;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 900;
+        padding: 5px 14px;
+        border-radius: 999px;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.26);
+        animation: popIn 0.24s ease;
+      }
+
+      .big-toggle-btn {
+        min-height: 58px;
+        padding: 10px 28px;
+        border-radius: 999px;
+        border: 3px solid #1e40af;
+        background: #eff6ff;
+        color: #1e3a8a;
+        font-size: clamp(20px, 2.2vw, 25px);
+        font-weight: 900;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
+        transition: all 0.16s ease;
+      }
+
+      .big-toggle-btn.on {
+        background: #dc2626;
+        border-color: #991b1b;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(220, 38, 38, 0.28);
+      }
+
+      .dual-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 14px;
+      }
+
+      .formula-card {
+        background: var(--surface);
+        border: 2.5px solid var(--border);
+        border-radius: 20px;
+        padding: 18px 22px;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .bar-wrap {
+        margin-top: 6px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        height: 22px;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: #2563eb;
+        transition: width 0.35s ease;
+      }
+
+      .bar-fill.alt {
+        background: #dc2626;
+      }
+
+      /* 分頁 4：誰是 1 號先算互動練習 */
+      .quiz-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .q-dots {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .q-dot {
+        min-width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #fff;
+        color: #334155;
+        font-size: 17px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .q-dot.cur {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .q-dot.right {
+        border-color: #22c55e;
+        background: var(--ok-soft);
+        color: #166534;
+      }
+
+      .score-pill {
+        background: #fef3c7;
+        border: 2px solid #fcd34d;
+        color: #92400e;
+        font-size: 17px;
+        font-weight: 900;
+        padding: 6px 14px;
+        border-radius: 999px;
+      }
+
+      .choice-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 14px;
+      }
+
+      .pair-btn {
+        min-height: 120px;
+        padding: 18px 20px;
+        border-radius: 20px;
+        border: 3px solid var(--border);
+        background: #f8fbff;
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.15s ease;
+      }
+
+      .pair-btn:hover {
+        border-color: var(--primary);
+        background: #eff6ff;
+      }
+
+      .pair-btn.correct {
+        border-color: var(--ok);
+        background: var(--ok-soft);
+        color: #14532d;
+      }
+
+      .pair-btn.wrong {
+        border-color: var(--red);
+        background: var(--red-soft);
+        color: #7f1d1d;
+        animation: gentleShake 0.3s ease;
+      }
+
+      .pair-tag {
+        font-size: 16px;
+        font-weight: 900;
+        color: #475569;
+      }
+
+      .pair-expr {
+        font-family: "SF Mono", "Menlo", monospace, sans-serif;
+        font-size: clamp(28px, 3vw, 38px);
+        font-weight: 900;
+      }
+
+      .quiz-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 2px solid #e2e8f0;
+      }
+
+      @media (max-width: 920px) {
+        .dual-cards,
+        .choice-grid,
+        .pointer-track {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          padding: 6px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="hdr-top">
+          <div class="brand">
+            <span class="brand-badge">🎨</span>
+            <span>四則圖解｜為什麼要括號？</span>
+          </div>
+
+          <div class="hdr-actions">
+            <button id="btnSfx" class="hdr-btn on" type="button">🔊 音效</button>
+            <button id="btnFs" class="hdr-btn" type="button">⛶ 全螢幕</button>
+            <a id="btnBackLesson" class="hdr-btn" href="index.html" style="text-decoration: none">📖 回課本投影</a>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="視覺圖解分頁">
+          <button class="tab-btn active" type="button" data-tab="train">🚂 火車與 VIP</button>
+          <button class="tab-btn" type="button" data-tab="box">📦 神秘紙箱</button>
+          <button class="tab-btn" type="button" data-tab="toggle">🔀 括號開關</button>
+          <button class="tab-btn" type="button" data-tab="game">🎮 誰是 1 號先算？</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="panel-train" class="panel active"></section>
+        <section id="panel-box" class="panel"></section>
+        <section id="panel-toggle" class="panel"></section>
+        <section id="panel-game" class="panel">
+          <div class="card">
+            <div class="quiz-top">
+              <div id="gameDots" class="q-dots"></div>
+              <div id="gameScorePill" class="score-pill">已過關 0 / 8 題</div>
+            </div>
+            <div id="gameBody"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const state = {
+          tab: "train",
+          sfxOn: true,
+          // 分頁 1：火車與 VIP
+          trainIdx: 0,
+          trainStep: 0, // 0=起點, 1=左邊先合體, 2=算完
+          trainRevOpen: false,
+          vipIdx: 0,
+          vipStep: 0, // 0=待啟動, 1=VIP先算+左邊搭電梯, 2=算完
+          // 分頁 2：神秘紙箱
+          boxIdx: 0,
+          boxStep: 1, // 1=神秘紙箱, 2=打開變括號, 3=搭電梯算完
+          // 分頁 3：括號開關
+          toggleIdx: 0,
+          toggleOn: false,
+          toggleCompareOpen: false,
+          // 分頁 4：誰是 1 號先算
+          gameIdx: 0,
+          gameSolved: {}, // idx -> true
+          gameWrongSide: null,
+          gameWrongHint: "",
+        };
+
+        let trainTimer = null;
+        let vipTimer = null;
+        function clearAnimTimers() {
+          if (trainTimer) {
+            clearTimeout(trainTimer);
+            trainTimer = null;
+          }
+          if (vipTimer) {
+            clearTimeout(vipTimer);
+            vipTimer = null;
+          }
+        }
+
+        let audioCtx = null;
+        function playSfx(kind) {
+          if (!state.sfxOn) return;
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            if (kind === "click") {
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(520, now);
+              gain.gain.setValueAtTime(0.055, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+              osc.start(now);
+              osc.stop(now + 0.08);
+            } else if (kind === "ok") {
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(523.25, now);
+              osc.frequency.setValueAtTime(659.25, now + 0.08);
+              osc.frequency.setValueAtTime(783.99, now + 0.16);
+              gain.gain.setValueAtTime(0.085, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+              osc.start(now);
+              osc.stop(now + 0.34);
+            } else if (kind === "bad") {
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(300, now);
+              osc.frequency.setValueAtTime(240, now + 0.1);
+              gain.gain.setValueAtTime(0.07, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+              osc.start(now);
+              osc.stop(now + 0.22);
+            }
+          } catch (_) {}
+        }
+
+        /* =========================================================
+         * 分頁 1：🚂 火車與 VIP
+         * ======================================================= */
+        const TRAIN_CASES = [
+          {
+            label: "72 ÷ 24 × 8",
+            a: "72",
+            op1: "÷",
+            b: "24",
+            op2: "×",
+            c: "8",
+            step1: "3",
+            ans: "24",
+            revMsg: "❌ 火車不能倒車！若誤先算後面 24 × 8 ＝ 192，72 ÷ 192 根本除不動！只有乘除沒有括號時，一定要從左邊開火車！",
+          },
+          {
+            label: "80 － 27 － 33",
+            a: "80",
+            op1: "－",
+            b: "27",
+            op2: "－",
+            c: "33",
+            step1: "53",
+            ans: "20",
+            revMsg: "❌ 火車不能倒車！若先看後面 27 － 33 根本不夠減；沒有括號時，要從最左邊 80 － 27 依序往右扣！",
+          },
+          {
+            label: "40 × 3 ÷ 6",
+            a: "40",
+            op1: "×",
+            b: "3",
+            op2: "÷",
+            c: "6",
+            step1: "120",
+            ans: "20",
+            revMsg: "❌ 火車不能倒車！後面的 3 ÷ 6 除不盡；沒有括號時，要從左邊 40 × 3 ＝ 120 一步一步往右算！",
+          },
+        ];
+
+        const VIP_CASES = [
+          {
+            label: "80 － ( 27 ＋ 33 )",
+            keepLeft: "80 －",
+            vipExpr: "( 27 ＋ 33 )",
+            vipVal: "60",
+            ans: "20",
+            meaning: "先算礦泉水＋熱狗共 60 元",
+          },
+          {
+            label: "100 － ( 72 － 15 )",
+            keepLeft: "100 －",
+            vipExpr: "( 72 － 15 )",
+            vipVal: "57",
+            ans: "43",
+            meaning: "先算特價壽司一盒 57 元",
+          },
+          {
+            label: "144 ÷ ( 12 × 2 )",
+            keepLeft: "144 ÷",
+            vipExpr: "( 12 × 2 )",
+            vipVal: "24",
+            ans: "6",
+            meaning: "先算 2 打鉛筆共有 24 枝",
+          },
+        ];
+
+        function renderTrainPanel() {
+          const tc = TRAIN_CASES[state.trainIdx];
+          const vc = VIP_CASES[state.vipIdx];
+          const ts = state.trainStep;
+          const vs = state.vipStep;
+
+          const trainTrackHtml =
+            ts === 0
+              ? `
+                <div class="rail-row">
+                  <span class="loco">🚂 準備出發</span>
+                  <span class="token-tile">${tc.a} ${tc.op1} ${tc.b} ${tc.op2} ${tc.c}</span>
+                </div>
+              `
+              : `
+                <div class="rail-row">
+                  <span class="loco">🚂 先合體左邊</span>
+                  <span class="token-pair">${tc.a} ${tc.op1} ${tc.b}</span>
+                  <span class="token-tile">${tc.op2} ${tc.c}</span>
+                </div>
+                <div class="math-big">
+                  <span>＝</span>
+                  <span class="calc-pop">${tc.step1}</span>
+                  <span>${tc.op2} ${tc.c}</span>
+                </div>
+                ${
+                  ts >= 2
+                    ? `<div class="math-big">
+                         <span>＝</span>
+                         <span class="calc-pop">${tc.ans}</span>
+                         <span class="ans-pill">答：${tc.ans}</span>
+                       </div>`
+                    : ""
+                }
+              `;
+
+          const vipStageHtml =
+            vs === 0
+              ? `
+                <div class="math-big">
+                  <span class="token-tile">${vc.keepLeft}</span>
+                  <span class="vip-zone">${vc.vipExpr} <span class="crown-tag">👑 VIP</span></span>
+                </div>
+                <div><span class="note-chip">💡 ${vc.meaning}，點擊「▶ 啟動 VIP！」看左邊搭電梯</span></div>
+              `
+              : `
+                <div class="math-big">
+                  <span class="drop-keep">${vc.keepLeft}</span>
+                  <span class="vip-zone lit">${vc.vipExpr} <span class="crown-tag">👑 先算</span></span>
+                </div>
+                <div class="math-big">
+                  <span>＝</span>
+                  <span class="drop-keep drop-anim">${vc.keepLeft} <span class="elevator-badge">⬇️ 原位照抄不搬家！</span></span>
+                  <span class="calc-pop">${vc.vipVal}</span>
+                </div>
+                ${
+                  vs >= 2
+                    ? `<div class="math-big">
+                         <span>＝</span>
+                         <span class="calc-pop">${vc.ans}</span>
+                         <span class="ans-pill">答：${vc.ans}</span>
+                       </div>`
+                    : ""
+                }
+              `;
+
+          document.getElementById("panel-train").innerHTML = `
+            <div class="card">
+              <div class="stage-head">
+                <span class="stage-title">🚂 沒括號：火車從左邊開過來</span>
+                <span class="stage-sub">只有加減 或 只有乘除 → 由左而右</span>
+              </div>
+              <div class="pill-row">
+                ${TRAIN_CASES.map(
+                  (c, i) =>
+                    `<button class="pick-btn ${i === state.trainIdx ? "active" : ""}" type="button" data-train-pick="${i}">${c.label}</button>`
+                ).join("")}
+              </div>
+              <div class="track-stage">${trainTrackHtml}</div>
+              <div class="btn-group" style="margin-top:14px;">
+                <button id="btnRunTrain" class="act-btn primary" type="button">▶ 開火車！</button>
+                <button id="btnResetTrain" class="act-btn" type="button">↺ 重置</button>
+                <button id="btnRevTrain" class="act-btn danger ${state.trainRevOpen ? "active" : ""}" type="button">❌ 火車可以倒車嗎？</button>
+              </div>
+              ${state.trainRevOpen ? `<div class="strip-card bad">${tc.revMsg}</div>` : ""}
+            </div>
+
+            <div class="card">
+              <div class="stage-head">
+                <span class="stage-title">👑 有括號：VIP 直接插隊先算！</span>
+                <span class="stage-sub">左邊沒算到的 → 搭藍色電梯原位降落</span>
+              </div>
+              <div class="pill-row">
+                ${VIP_CASES.map(
+                  (c, i) =>
+                    `<button class="pick-btn ${i === state.vipIdx ? "active" : ""}" type="button" data-vip-pick="${i}">${c.label}</button>`
+                ).join("")}
+              </div>
+              <div class="track-stage" style="border-color:#fde68a; background:linear-gradient(180deg,#fffef7 0%,#fffbeb 100%);">
+                ${vipStageHtml}
+              </div>
+              <div class="btn-group" style="margin-top:14px;">
+                <button id="btnRunVip" class="act-btn primary" type="button">▶ 啟動 VIP！</button>
+                <button id="btnResetVip" class="act-btn" type="button">↺ 重置</button>
+              </div>
+            </div>
+          `;
+        }
+
+        /* =========================================================
+         * 分頁 2：📦 神秘紙箱
+         * ======================================================= */
+        const BOX_CASES = [
+          {
+            label: "買水與熱狗｜80－(27＋33)",
+            story: "品睿有 80 元，買了一瓶 27 元的水和一枝 33 元的熱狗，他還剩下多少元？",
+            leftIcon: "💵 80 元",
+            keepLeft: "80 －",
+            op: "－",
+            boxName: "📦 花掉多少元",
+            innerExpr: "27 ＋ 33",
+            innerVal: "60",
+            ans: "20",
+            unit: "元",
+            step1Note: "💡 被扣掉的「原有 80 元」一定要站最左邊！",
+            step2Note: "📦 紙箱左右彈開變成紅括號 (　)，把「共花幾元」裝進去！",
+          },
+          {
+            label: "壽司特價｜100－(72－15)",
+            story: "壽司原價一盒 72 元，特價便宜 15 元，付一張 100 元鈔票後會找回多少元？",
+            leftIcon: "💵 100 元",
+            keepLeft: "100 －",
+            op: "－",
+            boxName: "📦 特價壽司幾元",
+            innerExpr: "72 － 15",
+            innerVal: "57",
+            ans: "43",
+            unit: "元",
+            step1Note: "💡 付出去的「100 元」一定要站最左邊！",
+            step2Note: "📦 紙箱左右彈開變成紅括號 (　)，把「特價幾元」裝進去！",
+          },
+          {
+            label: "買鉛筆｜144÷(12×2)",
+            story: "一打鉛筆有 12 枝，姐姐買了 2 打共付了 144 元，一枝鉛筆要多少元？",
+            leftIcon: "🪙 144 元",
+            keepLeft: "144 ÷",
+            op: "÷",
+            boxName: "📦 共買了幾枝",
+            innerExpr: "12 × 2",
+            innerVal: "24",
+            ans: "6",
+            unit: "元",
+            step1Note: "💡 要被平分的「總價 144 元」一定要站最左邊！",
+            step2Note: "📦 紙箱左右彈開變成紅括號 (　)，把「2 打共幾枝」裝進去！",
+          },
+          {
+            label: "分電池｜240÷(48÷6)",
+            story: "有 48 個小朋友，每 6 人編成一組，把 240 顆電池平分給每一組，每組有幾顆？",
+            leftIcon: "🔋 240 顆",
+            keepLeft: "240 ÷",
+            op: "÷",
+            boxName: "📦 編成幾組",
+            innerExpr: "48 ÷ 6",
+            innerVal: "8",
+            ans: "30",
+            unit: "顆",
+            step1Note: "💡 被平分的「240 顆電池」一定要站最左邊，不能倒寫成組數 ÷ 電池！",
+            step2Note: "📦 紙箱左右彈開變成紅括號 (　)，把「編成幾組」裝進去！",
+          },
+        ];
+
+        function renderBoxPanel() {
+          const bc = BOX_CASES[state.boxIdx];
+          const s = state.boxStep;
+
+          let stageHtml = "";
+          if (s === 1) {
+            stageHtml = `
+              <div class="math-big">
+                <span class="total-left-pill">${bc.leftIcon}</span>
+                <span>${bc.op}</span>
+                <span class="mystery-box">${bc.boxName}</span>
+              </div>
+              <div class="strip-card warn">${bc.step1Note}</div>
+            `;
+          } else if (s === 2) {
+            stageHtml = `
+              <div class="math-big">
+                <span class="total-left-pill">${bc.leftIcon}</span>
+                <span>${bc.op}</span>
+                <span class="opened-brackets">( ${bc.innerExpr} )</span>
+              </div>
+              <div class="strip-card warn">${bc.step2Note}</div>
+            `;
+          } else {
+            stageHtml = `
+              <div class="math-big">
+                <span class="drop-keep">${bc.keepLeft}</span>
+                <span class="opened-brackets">( ${bc.innerExpr} )</span>
+              </div>
+              <div class="math-big">
+                <span>＝</span>
+                <span class="drop-keep drop-anim">${bc.keepLeft} <span class="elevator-badge">⬇️ 搭電梯降落</span></span>
+                <span class="calc-pop">${bc.innerVal}</span>
+              </div>
+              <div class="math-big">
+                <span>＝</span>
+                <span class="calc-pop">${bc.ans}</span>
+                <span class="ans-pill">答：${bc.ans} ${bc.unit}</span>
+              </div>
+            `;
+          }
+
+          const stepLabels = ["① 看大架構＋紙箱", "② 📦 打開紙箱變括號！", "③ ⬇️ 算完＋搭電梯！"];
+          const pillsHtml = stepLabels
+            .map((lbl, i) => {
+              const stepNum = i + 1;
+              const cls = stepNum === s ? "active" : stepNum < s ? "done" : "";
+              return `<button class="step-pill ${cls}" type="button" data-box-step="${stepNum}">${lbl}</button>`;
+            })
+            .join("");
+
+          document.getElementById("panel-box").innerHTML = `
+            <div class="card">
+              <div class="stage-head">
+                <span class="stage-title">📦 神秘紙箱：為什麼應用題要裝進括號？</span>
+                <span class="stage-sub">先看懂大架構，再打開紙箱寫算式</span>
+              </div>
+              <div class="pill-row">
+                ${BOX_CASES.map(
+                  (c, i) =>
+                    `<button class="pick-btn ${i === state.boxIdx ? "active" : ""}" type="button" data-box-pick="${i}">${c.label}</button>`
+                ).join("")}
+              </div>
+              <div class="story-banner">📖 ${bc.story}</div>
+              <div class="box-stage">${stageHtml}</div>
+              <div class="ctrl-bar">
+                <div class="step-pills">${pillsHtml}</div>
+                <div class="btn-group">
+                  <button id="btnBoxPrev" class="act-btn" type="button" ${s <= 1 ? "disabled" : ""}>⬅ 上一步</button>
+                  <button id="btnBoxNext" class="act-btn primary" type="button" ${s >= 3 ? "disabled" : ""}>下一步 ➡</button>
+                  <button id="btnBoxReset" class="act-btn" type="button">↺ 重置</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* =========================================================
+         * 分頁 3：🔀 括號開關
+         * ======================================================= */
+        const TOGGLE_CASES = [
+          {
+            label: "1. 80－27＋33（有差）",
+            a: "80",
+            op1: "－",
+            b: "27",
+            op2: "＋",
+            c: "33",
+            parenSide: "right",
+            offFirst: "left",
+            onFirst: "right",
+            same: false,
+            offSteps: ["80 － 27 ＋ 33", "53 ＋ 33", "86"],
+            onSteps: ["80 － ( 27 ＋ 33 )", "80 － 60", "20"],
+            offAns: 86,
+            onAns: 20,
+          },
+          {
+            label: "2. 80－27－33（可省）",
+            a: "80",
+            op1: "－",
+            b: "27",
+            op2: "－",
+            c: "33",
+            parenSide: "left",
+            offFirst: "left",
+            onFirst: "left",
+            same: true,
+            offSteps: ["80 － 27 － 33", "53 － 33", "20"],
+            onSteps: ["( 80 － 27 ) － 33", "53 － 33", "20"],
+            offAns: 20,
+            onAns: 20,
+          },
+          {
+            label: "3. 100－72－15（有差）",
+            a: "100",
+            op1: "－",
+            b: "72",
+            op2: "－",
+            c: "15",
+            parenSide: "right",
+            offFirst: "left",
+            onFirst: "right",
+            same: false,
+            offSteps: ["100 － 72 － 15", "28 － 15", "13"],
+            onSteps: ["100 － ( 72 － 15 )", "100 － 57", "43"],
+            offAns: 13,
+            onAns: 43,
+          },
+          {
+            label: "4. 40×3÷6（可省）",
+            a: "40",
+            op1: "×",
+            b: "3",
+            op2: "÷",
+            c: "6",
+            parenSide: "left",
+            offFirst: "left",
+            onFirst: "left",
+            same: true,
+            offSteps: ["40 × 3 ÷ 6", "120 ÷ 6", "20"],
+            onSteps: ["( 40 × 3 ) ÷ 6", "120 ÷ 6", "20"],
+            offAns: 20,
+            onAns: 20,
+          },
+          {
+            label: "5. 960÷12×4（差 16 倍）",
+            a: "960",
+            op1: "÷",
+            b: "12",
+            op2: "×",
+            c: "4",
+            parenSide: "right",
+            offFirst: "left",
+            onFirst: "right",
+            same: false,
+            offSteps: ["960 ÷ 12 × 4", "80 × 4", "320"],
+            onSteps: ["960 ÷ ( 12 × 4 )", "960 ÷ 48", "20"],
+            offAns: 320,
+            onAns: 20,
+          },
+          {
+            label: "6. 480÷24÷2（可省）",
+            a: "480",
+            op1: "÷",
+            b: "24",
+            op2: "÷",
+            c: "2",
+            parenSide: "left",
+            offFirst: "left",
+            onFirst: "left",
+            same: true,
+            offSteps: ["480 ÷ 24 ÷ 2", "20 ÷ 2", "10"],
+            onSteps: ["( 480 ÷ 24 ) ÷ 2", "20 ÷ 2", "10"],
+            offAns: 10,
+            onAns: 10,
+          },
+        ];
+
+        function renderTogglePanel() {
+          const tc = TOGGLE_CASES[state.toggleIdx];
+          const isOn = state.toggleOn;
+          const activeFirst = isOn ? tc.onFirst : tc.offFirst;
+
+          let exprHtml = "";
+          if (!isOn) {
+            exprHtml = `
+              <span class="underline-red">${tc.a} ${tc.op1} ${tc.b}</span>
+              <span>${tc.op2} ${tc.c}</span>
+            `;
+          } else if (tc.parenSide === "left") {
+            exprHtml = `
+              <span class="underline-red">( ${tc.a} ${tc.op1} ${tc.b} )</span>
+              <span>${tc.op2} ${tc.c}</span>
+            `;
+          } else {
+            exprHtml = `
+              <span>${tc.a} ${tc.op1}</span>
+              <span class="underline-red">( ${tc.b} ${tc.op2} ${tc.c} )</span>
+            `;
+          }
+
+          const verdictHtml = !isOn
+            ? `<div class="strip-card warn" style="width:100%; text-align:center;">
+                 現在是 <b>括號 OFF</b>（由左而右先算左邊），點上方開關加上括號試試看！
+               </div>`
+            : tc.same
+            ? `<div class="strip-card ok" style="width:100%; text-align:center;">
+                 👑 先算的沒換人 → 答案一樣（括號可以省！）
+               </div>`
+            : `<div class="strip-card bad" style="width:100%; text-align:center;">
+                 👑 先算的換人了 → 答案變了（括號絕對不能省！）
+               </div>`;
+
+          const maxVal = Math.max(tc.offAns, tc.onAns, 1);
+          const offPct = Math.max(8, Math.round((tc.offAns / maxVal) * 100));
+          const onPct = Math.max(8, Math.round((tc.onAns / maxVal) * 100));
+
+          const compareHtml = state.toggleCompareOpen
+            ? `
+              <div class="dual-cards">
+                <div class="formula-card">
+                  <div class="stage-head" style="margin-bottom:4px;">
+                    <span class="stage-title" style="font-size:20px;">括號 OFF</span>
+                    <span class="ans-pill" style="font-size:20px; padding:4px 14px;">${tc.offAns}</span>
+                  </div>
+                  <div class="math-big" style="font-size:clamp(24px,2.5vw,32px);">${tc.offSteps[0]}</div>
+                  <div class="math-big" style="font-size:clamp(24px,2.5vw,32px);">＝ ${tc.offSteps[1]}</div>
+                  <div class="math-big" style="font-size:clamp(24px,2.5vw,32px);">＝ <span class="calc-pop">${tc.offSteps[2]}</span></div>
+                  <div class="bar-wrap"><div class="bar-fill" style="width:${offPct}%;"></div></div>
+                </div>
+                <div class="formula-card">
+                  <div class="stage-head" style="margin-bottom:4px;">
+                    <span class="stage-title" style="font-size:20px;">括號 ON</span>
+                    <span class="ans-pill" style="font-size:20px; padding:4px 14px;">${tc.onAns}</span>
+                  </div>
+                  <div class="math-big" style="font-size:clamp(24px,2.5vw,32px);">${tc.onSteps[0]}</div>
+                  <div class="math-big" style="font-size:clamp(24px,2.5vw,32px);">＝ ${tc.onSteps[1]}</div>
+                  <div class="math-big" style="font-size:clamp(24px,2.5vw,32px);">＝ <span class="calc-pop">${tc.onSteps[2]}</span></div>
+                  <div class="bar-wrap"><div class="bar-fill alt" style="width:${onPct}%;"></div></div>
+                </div>
+              </div>
+            `
+            : "";
+
+          document.getElementById("panel-toggle").innerHTML = `
+            <div class="card">
+              <div class="stage-head">
+                <span class="stage-title">🔀 括號開關：為什麼有時有差、有時沒差？</span>
+                <span class="stage-sub">觀察 👑 1 號先算指標有沒有換人</span>
+              </div>
+              <div class="pill-row">
+                ${TOGGLE_CASES.map(
+                  (c, i) =>
+                    `<button class="pick-btn ${i === state.toggleIdx ? "active" : ""}" type="button" data-toggle-pick="${i}">${c.label}</button>`
+                ).join("")}
+              </div>
+
+              <div class="switch-stage">
+                <div class="pointer-track">
+                  <div class="pointer-slot">
+                    ${activeFirst === "left" ? `<span class="pointer-pill">👑 1 號先算（左邊）</span>` : ""}
+                  </div>
+                  <div class="pointer-slot">
+                    ${activeFirst === "right" ? `<span class="pointer-pill">👑 1 號先算（右邊）</span>` : ""}
+                  </div>
+                </div>
+
+                <div class="math-big" style="font-size: clamp(32px, 4vw, 48px); justify-content: center;">
+                  ${exprHtml}
+                </div>
+
+                <button id="btnParenSwitch" class="big-toggle-btn ${isOn ? "on" : ""}" type="button">
+                  <span>括號</span>
+                  <span>${isOn ? "ON ✅" : "OFF ⬜"}</span>
+                  <span>⇄</span>
+                </button>
+
+                ${verdictHtml}
+              </div>
+
+              <div class="btn-group">
+                <button id="btnToggleCompare" class="act-btn primary ${state.toggleCompareOpen ? "active" : ""}" type="button">⚡ 並排比大小</button>
+              </div>
+
+              ${compareHtml}
+            </div>
+          `;
+        }
+
+        /* =========================================================
+         * 分頁 4：🎮 誰是 1 號先算？（8 題白板點選互動）
+         * ======================================================= */
+        const GAME_QUESTIONS = [
+          {
+            expr: "80 － ( 27 ＋ 33 )",
+            leftPair: "80 － 27",
+            rightPair: "( 27 ＋ 33 )",
+            correctSide: "right",
+            keepLeft: "80 －",
+            firstExpr: "( 27 ＋ 33 )",
+            firstVal: "60",
+            ans: "20",
+            wrongHint: "再看一次！右邊有 👑 VIP 括號 ( 27 ＋ 33 )，有括號要先算裡面喔！",
+          },
+          {
+            expr: "72 ÷ 24 × 8",
+            leftPair: "72 ÷ 24",
+            rightPair: "24 × 8",
+            correctSide: "left",
+            firstExpr: "72 ÷ 24",
+            keepRight: "× 8",
+            firstVal: "3",
+            ans: "24",
+            wrongHint: "沒有括號時，要像火車從左邊開過來 🚂，先算左邊的 72 ÷ 24！",
+          },
+          {
+            expr: "( 40 × 3 ) ÷ 6",
+            leftPair: "( 40 × 3 )",
+            rightPair: "3 ÷ 6",
+            correctSide: "left",
+            firstExpr: "( 40 × 3 )",
+            keepRight: "÷ 6",
+            firstVal: "120",
+            ans: "20",
+            wrongHint: "左邊有 👑 VIP 括號 ( 40 × 3 )，一定要先算括號裡面！",
+          },
+          {
+            expr: "240 ÷ ( 48 ÷ 6 )",
+            leftPair: "240 ÷ 48",
+            rightPair: "( 48 ÷ 6 )",
+            correctSide: "right",
+            keepLeft: "240 ÷",
+            firstExpr: "( 48 ÷ 6 )",
+            firstVal: "8",
+            ans: "30",
+            wrongHint: "右邊有 👑 VIP 括號 ( 48 ÷ 6 )，括號裡面要先算喔！",
+          },
+          {
+            expr: "90 － 35 － 15",
+            leftPair: "90 － 35",
+            rightPair: "35 － 15",
+            correctSide: "left",
+            firstExpr: "90 － 35",
+            keepRight: "－ 15",
+            firstVal: "55",
+            ans: "40",
+            wrongHint: "只有減號而且沒有括號，火車從左邊開過來 🚂，先算 90 － 35！",
+          },
+          {
+            expr: "960 ÷ ( 12 × 4 )",
+            leftPair: "960 ÷ 12",
+            rightPair: "( 12 × 4 )",
+            correctSide: "right",
+            keepLeft: "960 ÷",
+            firstExpr: "( 12 × 4 )",
+            firstVal: "48",
+            ans: "20",
+            wrongHint: "看到括號就像看到 👑 VIP！要先算右邊括號裡的 12 × 4！",
+          },
+          {
+            expr: "37 ＋ ( 37 － 14 )",
+            leftPair: "37 ＋ 37",
+            rightPair: "( 37 － 14 )",
+            correctSide: "right",
+            keepLeft: "37 ＋",
+            firstExpr: "( 37 － 14 )",
+            firstVal: "23",
+            ans: "60",
+            wrongHint: "右邊有 👑 VIP 括號 ( 37 － 14 )，先把括號裡的算出來喔！",
+          },
+          {
+            expr: "480 ÷ 24 ÷ 2",
+            leftPair: "480 ÷ 24",
+            rightPair: "24 ÷ 2",
+            correctSide: "left",
+            firstExpr: "480 ÷ 24",
+            keepRight: "÷ 2",
+            firstVal: "20",
+            ans: "10",
+            wrongHint: "沒有括號！火車從左邊開過來 🚂，先算左邊的 480 ÷ 24！",
+          },
+        ];
+
+        function renderGamePanel() {
+          const idx = state.gameIdx;
+          const q = GAME_QUESTIONS[idx];
+          const solved = Boolean(state.gameSolved[idx]);
+          const solvedCount = GAME_QUESTIONS.filter((_, i) => state.gameSolved[i]).length;
+
+          document.getElementById("gameScorePill").textContent = `已過關 ${solvedCount} / ${GAME_QUESTIONS.length} 題`;
+          document.getElementById("gameDots").innerHTML = GAME_QUESTIONS.map((_, i) => {
+            let cls = i === idx ? "cur" : "";
+            if (state.gameSolved[i]) cls += " right";
+            return `<button class="q-dot ${cls}" type="button" data-gdot="${i}">${i + 1}</button>`;
+          }).join("");
+
+          const leftCls =
+            solved && q.correctSide === "left"
+              ? "correct"
+              : state.gameWrongSide === "left"
+              ? "wrong"
+              : "";
+          const rightCls =
+            solved && q.correctSide === "right"
+              ? "correct"
+              : state.gameWrongSide === "right"
+              ? "wrong"
+              : "";
+
+          const revealHtml = solved
+            ? `
+              <div class="strip-card ok" style="margin-top:14px;">
+                <div style="margin-bottom:8px;">👑 找對了！把算式一步一步算完：</div>
+                <div class="math-big">
+                  ${
+                    q.keepLeft
+                      ? `<span class="drop-keep">${q.keepLeft}</span><span class="underline-red">${q.firstExpr}</span>`
+                      : `<span class="underline-red">${q.firstExpr}</span><span>${q.keepRight}</span>`
+                  }
+                </div>
+                <div class="math-big" style="margin-top:6px;">
+                  <span>＝</span>
+                  ${
+                    q.keepLeft
+                      ? `<span class="drop-keep drop-anim">${q.keepLeft}</span><span class="calc-pop">${q.firstVal}</span>`
+                      : `<span class="calc-pop">${q.firstVal}</span><span>${q.keepRight}</span>`
+                  }
+                </div>
+                <div class="math-big" style="margin-top:6px;">
+                  <span>＝</span>
+                  <span class="calc-pop">${q.ans}</span>
+                  <span class="ans-pill">答：${q.ans}</span>
+                </div>
+              </div>
+            `
+            : state.gameWrongHint
+            ? `<div class="strip-card bad">💡 ${state.gameWrongHint}</div>`
+            : "";
+
+          const summaryHtml =
+            solvedCount === GAME_QUESTIONS.length
+              ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                   <span>🎉 太強了！8 題「1 號先算」全部找對！</span>
+                   <button id="btnResetGame" class="act-btn" type="button">↺ 再玩一次</button>
+                 </div>`
+              : "";
+
+          document.getElementById("gameBody").innerHTML = `
+            <div style="font-size:clamp(20px,2vw,24px); font-weight:900; color:#1e3a8a; margin-bottom:10px;">
+              第 ${idx + 1} 題：點一點！哪一組是 👑 1 號先算？
+            </div>
+            <div class="switch-stage" style="padding:16px;">
+              <div class="math-big" style="font-size:clamp(34px,4vw,48px); justify-content:center;">${q.expr}</div>
+            </div>
+            <div class="choice-grid">
+              <button class="pair-btn ${leftCls}" type="button" data-gchoice="left">
+                <span class="pair-tag">${solved && q.correctSide === "left" ? "👑 1 號先算！" : "👈 點選左邊"}</span>
+                <span class="pair-expr">${q.leftPair}</span>
+              </button>
+              <button class="pair-btn ${rightCls}" type="button" data-gchoice="right">
+                <span class="pair-tag">${solved && q.correctSide === "right" ? "👑 1 號先算！" : "👉 點選右邊"}</span>
+                <span class="pair-expr">${q.rightPair}</span>
+              </button>
+            </div>
+            ${revealHtml}
+            ${summaryHtml}
+            <div class="quiz-footer">
+              <button id="btnGamePrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${GAME_QUESTIONS.length} 題</span>
+              <button id="btnGameNext" class="act-btn primary" type="button" ${idx === GAME_QUESTIONS.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+            </div>
+          `;
+        }
+
+        /* =========================================================
+         * 導覽與事件綁定
+         * ======================================================= */
+        function switchTab(tab) {
+          clearAnimTimers();
+          state.tab = tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+          });
+          document.querySelectorAll(".panel").forEach((p) => {
+            p.classList.toggle("active", p.id === `panel-${tab}`);
+          });
+        }
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            playSfx("click");
+            switchTab(btn.getAttribute("data-tab"));
+          });
+        });
+
+        document.getElementById("btnSfx").addEventListener("click", () => {
+          state.sfxOn = !state.sfxOn;
+          const b = document.getElementById("btnSfx");
+          b.classList.toggle("on", state.sfxOn);
+          b.textContent = state.sfxOn ? "🔊 音效" : "🔇 靜音";
+          if (state.sfxOn) playSfx("click");
+        });
+
+        document.getElementById("btnFs").addEventListener("click", () => {
+          playSfx("click");
+          try {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen();
+            } else {
+              document.exitFullscreen();
+            }
+          } catch (_) {}
+        });
+
+        // 分頁 1 事件
+        document.getElementById("panel-train").addEventListener("click", (e) => {
+          const tpick = e.target.closest("[data-train-pick]");
+          if (tpick) {
+            clearAnimTimers();
+            playSfx("click");
+            state.trainIdx = Number(tpick.getAttribute("data-train-pick"));
+            state.trainStep = 0;
+            state.trainRevOpen = false;
+            renderTrainPanel();
+            return;
+          }
+          const vpick = e.target.closest("[data-vip-pick]");
+          if (vpick) {
+            clearAnimTimers();
+            playSfx("click");
+            state.vipIdx = Number(vpick.getAttribute("data-vip-pick"));
+            state.vipStep = 0;
+            renderTrainPanel();
+            return;
+          }
+          if (e.target.id === "btnRunTrain") {
+            if (trainTimer) clearTimeout(trainTimer);
+            playSfx("click");
+            state.trainStep = 1;
+            renderTrainPanel();
+            trainTimer = setTimeout(() => {
+              state.trainStep = 2;
+              playSfx("ok");
+              renderTrainPanel();
+              trainTimer = null;
+            }, 850);
+            return;
+          }
+          if (e.target.id === "btnResetTrain") {
+            if (trainTimer) clearTimeout(trainTimer);
+            playSfx("click");
+            state.trainStep = 0;
+            state.trainRevOpen = false;
+            renderTrainPanel();
+            return;
+          }
+          if (e.target.id === "btnRevTrain") {
+            playSfx("bad");
+            state.trainRevOpen = !state.trainRevOpen;
+            renderTrainPanel();
+            return;
+          }
+          if (e.target.id === "btnRunVip") {
+            if (vipTimer) clearTimeout(vipTimer);
+            playSfx("click");
+            state.vipStep = 1;
+            renderTrainPanel();
+            vipTimer = setTimeout(() => {
+              state.vipStep = 2;
+              playSfx("ok");
+              renderTrainPanel();
+              vipTimer = null;
+            }, 850);
+            return;
+          }
+          if (e.target.id === "btnResetVip") {
+            if (vipTimer) clearTimeout(vipTimer);
+            playSfx("click");
+            state.vipStep = 0;
+            renderTrainPanel();
+          }
+        });
+
+        // 分頁 2 事件
+        document.getElementById("panel-box").addEventListener("click", (e) => {
+          const bpick = e.target.closest("[data-box-pick]");
+          if (bpick) {
+            playSfx("click");
+            state.boxIdx = Number(bpick.getAttribute("data-box-pick"));
+            state.boxStep = 1;
+            renderBoxPanel();
+            return;
+          }
+          const bstep = e.target.closest("[data-box-step]");
+          if (bstep) {
+            const val = Number(bstep.getAttribute("data-box-step"));
+            state.boxStep = val;
+            playSfx(val === 3 ? "ok" : "click");
+            renderBoxPanel();
+            return;
+          }
+          if (e.target.id === "btnBoxPrev" && state.boxStep > 1) {
+            playSfx("click");
+            state.boxStep--;
+            renderBoxPanel();
+            return;
+          }
+          if (e.target.id === "btnBoxNext" && state.boxStep < 3) {
+            state.boxStep++;
+            playSfx(state.boxStep === 3 ? "ok" : "click");
+            renderBoxPanel();
+            return;
+          }
+          if (e.target.id === "btnBoxReset") {
+            playSfx("click");
+            state.boxStep = 1;
+            renderBoxPanel();
+          }
+        });
+
+        // 分頁 3 事件
+        document.getElementById("panel-toggle").addEventListener("click", (e) => {
+          const pick = e.target.closest("[data-toggle-pick]");
+          if (pick) {
+            playSfx("click");
+            state.toggleIdx = Number(pick.getAttribute("data-toggle-pick"));
+            state.toggleOn = false;
+            renderTogglePanel();
+            return;
+          }
+          if (e.target.closest("#btnParenSwitch")) {
+            state.toggleOn = !state.toggleOn;
+            const tc = TOGGLE_CASES[state.toggleIdx];
+            playSfx(state.toggleOn ? (tc.same ? "ok" : "bad") : "click");
+            renderTogglePanel();
+            return;
+          }
+          if (e.target.id === "btnToggleCompare") {
+            playSfx("click");
+            state.toggleCompareOpen = !state.toggleCompareOpen;
+            renderTogglePanel();
+          }
+        });
+
+        // 分頁 4 事件
+        document.getElementById("panel-game").addEventListener("click", (e) => {
+          const gdot = e.target.closest("[data-gdot]");
+          if (gdot) {
+            playSfx("click");
+            state.gameIdx = Number(gdot.getAttribute("data-gdot"));
+            state.gameWrongSide = null;
+            state.gameWrongHint = "";
+            renderGamePanel();
+            return;
+          }
+          const gchoice = e.target.closest("[data-gchoice]");
+          if (gchoice) {
+            const side = gchoice.getAttribute("data-gchoice");
+            const q = GAME_QUESTIONS[state.gameIdx];
+            if (side === q.correctSide) {
+              playSfx("ok");
+              state.gameSolved[state.gameIdx] = true;
+              state.gameWrongSide = null;
+              state.gameWrongHint = "";
+            } else {
+              playSfx("bad");
+              state.gameWrongSide = side;
+              state.gameWrongHint = q.wrongHint;
+            }
+            renderGamePanel();
+            return;
+          }
+          if (e.target.id === "btnGamePrev" && state.gameIdx > 0) {
+            playSfx("click");
+            state.gameIdx--;
+            state.gameWrongSide = null;
+            state.gameWrongHint = "";
+            renderGamePanel();
+            return;
+          }
+          if (e.target.id === "btnGameNext" && state.gameIdx < GAME_QUESTIONS.length - 1) {
+            playSfx("click");
+            state.gameIdx++;
+            state.gameWrongSide = null;
+            state.gameWrongHint = "";
+            renderGamePanel();
+            return;
+          }
+          if (e.target.id === "btnResetGame") {
+            playSfx("click");
+            state.gameIdx = 0;
+            state.gameSolved = {};
+            state.gameWrongSide = null;
+            state.gameWrongHint = "";
+            renderGamePanel();
+          }
+        });
+
+        // 初始繪製
+        renderTrainPanel();
+        renderBoxPanel();
+        renderTogglePanel();
+        renderGamePanel();
+      })();
+    </script>
+  </body>
+</html>
