@@ -1168,7 +1168,7 @@
           </div>
 
           <div class="hdr-actions">
-            <a class="hdr-btn" href="visual-guide.html" style="text-decoration:none;">🎨 圖解教具</a>
+            <a id="btnVisualGuide" class="hdr-btn" href="visual-guide.html?case=q5" style="text-decoration:none;">🎨 圖解教具</a>
             <button id="btnSfx" class="hdr-btn on" type="button">🔊 音效</button>
             <button id="btnCheat" class="hdr-btn" type="button">📋 小抄</button>
             <button id="btnFs" class="hdr-btn" type="button">⛶ 全螢幕</button>
@@ -3610,6 +3610,27 @@
           a2b_quiz: 3,
         };
 
+        const VISUAL_CASE_TABS = new Set([
+          "q5",
+          "q6",
+          "q7",
+          "a2_q1_1",
+          "a2_q1_2",
+          "a2_q2_1",
+          "a2_q2_2",
+          "a2_try",
+          "a2b_q3",
+          "a2b_try",
+          "a2b_q4",
+          "a2b_q5",
+        ]);
+
+        function syncVisualGuideHref(tab) {
+          const el = document.getElementById("btnVisualGuide");
+          if (!el) return;
+          el.href = VISUAL_CASE_TABS.has(tab) ? `visual-guide.html?case=${encodeURIComponent(tab)}` : "visual-guide.html";
+        }
+
         function switchTab(tab) {
           const act = TAB_ACTIVITY[tab] || 1;
           state.activity = act;
@@ -3637,6 +3658,7 @@
           if (tab === "quiz") renderQuiz();
           if (tab === "a2_quiz") renderA2Quiz();
           if (tab === "a2b_quiz") renderA2bQuiz();
+          syncVisualGuideHref(tab);
         }
 
         function switchActivity(act) {
@@ -4352,6 +4374,13 @@
         renderA2Quiz();
         renderA2bQ6();
         renderA2bQuiz();
+
+        const initTab = params.get("tab");
+        if (initTab && Object.prototype.hasOwnProperty.call(TAB_ACTIVITY, initTab)) {
+          switchTab(initTab);
+        } else {
+          syncVisualGuideHref(state.tab);
+        }
       })();
     </script>
   </body>

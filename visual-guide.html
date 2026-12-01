@@ -214,17 +214,6 @@
         }
       }
 
-      @keyframes trainGlide {
-        0% {
-          transform: translateX(-28px);
-          opacity: 0.4;
-        }
-        100% {
-          transform: translateX(0);
-          opacity: 1;
-        }
-      }
-
       @keyframes boxSplitOpen {
         0% {
           transform: scale(0.82);
@@ -468,98 +457,6 @@
         color: #78350f;
       }
 
-      /* 分頁 1：火車軌道 & VIP 電梯舞台 */
-      .track-stage {
-        background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
-        border: 2px solid #bfdbfe;
-        border-radius: 18px;
-        padding: 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .rail-row {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        padding-bottom: 10px;
-        border-bottom: 5px dashed #94a3b8;
-      }
-
-      .loco {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #1d4ed8;
-        color: #fff;
-        padding: 6px 14px;
-        border-radius: 14px;
-        font-size: 20px;
-        font-weight: 900;
-        animation: trainGlide 0.35s ease;
-      }
-
-      .token-tile {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 6px 14px;
-        border-radius: 14px;
-        background: #fff;
-        border: 2.5px solid #cbd5e1;
-        font-family: "SF Mono", "Menlo", monospace, sans-serif;
-        font-size: clamp(28px, 3.4vw, 42px);
-        font-weight: 900;
-      }
-
-      .token-pair {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 14px;
-        border-radius: 16px;
-        background: #dbeafe;
-        border: 3px solid #2563eb;
-        animation: popIn 0.28s ease;
-      }
-
-      .vip-zone {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 14px;
-        border-radius: 16px;
-        background: #fffbeb;
-        border: 3px solid #f59e0b;
-        color: #9a3412;
-        font-family: "SF Mono", "Menlo", monospace, sans-serif;
-        font-size: clamp(28px, 3.4vw, 42px);
-        font-weight: 900;
-        position: relative;
-      }
-
-      .vip-zone.lit {
-        background: #fef2f2;
-        border-color: #dc2626;
-        box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.28);
-        animation: popIn 0.28s ease;
-      }
-
-      .crown-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        background: #dc2626;
-        color: #fff;
-        font-size: 14px;
-        font-weight: 900;
-        padding: 3px 10px;
-        border-radius: 999px;
-        font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
-      }
-
       .elevator-badge {
         font-size: 14px;
         font-weight: 900;
@@ -569,7 +466,89 @@
         border-radius: 999px;
       }
 
-      /* 分頁 2：神秘紙箱 */
+      /* 活動分組與多解法切換 */
+      .act-switch {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        background: #e2e8f0;
+        padding: 4px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+
+      .act-switch-btn {
+        min-height: 38px;
+        padding: 5px 15px;
+        border-radius: 9px;
+        border: none;
+        background: transparent;
+        color: #334155;
+        font-size: 15.5px;
+        font-weight: 900;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.14s ease;
+      }
+
+      .act-switch-btn.active {
+        background: var(--primary-dark);
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(30, 64, 175, 0.28);
+      }
+
+      .strategy-switch {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .strat-btn {
+        min-height: 44px;
+        padding: 6px 16px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #f8fafc;
+        color: #334155;
+        font-size: 16.5px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: all 0.14s ease;
+      }
+
+      .strat-btn.active {
+        background: #1e40af;
+        border-color: #1e3a8a;
+        color: #fff;
+        box-shadow: 0 3px 10px rgba(30, 64, 175, 0.22);
+      }
+
+      /* 分頁 1：神秘紙箱 */
+      .chip-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .chip-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #eff6ff;
+        border: 2px solid #93c5fd;
+        color: #1e3a8a;
+        border-radius: 12px;
+        padding: 6px 14px;
+        font-size: clamp(16px, 1.7vw, 20px);
+        font-weight: 900;
+        line-height: 1.4;
+      }
+
       .story-banner {
         background: #f8fafc;
         border: 2px solid #cbd5e1;
@@ -578,7 +557,30 @@
         font-size: clamp(21px, 2.2vw, 27px);
         font-weight: 800;
         line-height: 1.5;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
+      }
+
+      .pos-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 15.5px;
+        font-weight: 900;
+        align-self: flex-start;
+      }
+
+      .pos-badge.left {
+        background: #ecfdf5;
+        border: 2px solid #34d399;
+        color: #065f46;
+      }
+
+      .pos-badge.right {
+        background: #fff1f2;
+        border: 2px solid #fb7185;
+        color: #9f1239;
       }
 
       .box-stage {
@@ -618,6 +620,14 @@
         padding: 6px 16px;
         border-radius: 16px;
         animation: boxSplitOpen 0.42s ease;
+      }
+
+      .opened-brackets.omitted {
+        border: 2px solid transparent;
+        border-radius: 12px;
+        border-bottom: 5px solid var(--red);
+        padding: 4px 12px;
+        animation: popIn 0.24s ease;
       }
 
       .total-left-pill {
@@ -920,16 +930,14 @@
         </div>
 
         <nav class="tabs" aria-label="視覺圖解分頁">
-          <button class="tab-btn active" type="button" data-tab="train">🚂 火車與 VIP</button>
-          <button class="tab-btn" type="button" data-tab="box">📦 神秘紙箱</button>
+          <button class="tab-btn active" type="button" data-tab="box">📦 神秘紙箱</button>
           <button class="tab-btn" type="button" data-tab="toggle">🔀 括號開關</button>
           <button class="tab-btn" type="button" data-tab="game">🎮 誰是 1 號先算？</button>
         </nav>
       </header>
 
       <main>
-        <section id="panel-train" class="panel active"></section>
-        <section id="panel-box" class="panel"></section>
+        <section id="panel-box" class="panel active"></section>
         <section id="panel-toggle" class="panel"></section>
         <section id="panel-game" class="panel">
           <div class="card">
@@ -948,40 +956,24 @@
         "use strict";
 
         const state = {
-          tab: "train",
+          tab: "box",
           sfxOn: true,
-          // 分頁 1：火車與 VIP
-          trainIdx: 0,
-          trainStep: 0, // 0=起點, 1=左邊先合體, 2=算完
-          trainRevOpen: false,
-          vipIdx: 0,
-          vipStep: 0, // 0=待啟動, 1=VIP先算+左邊搭電梯, 2=算完
-          // 分頁 2：神秘紙箱
-          boxIdx: 0,
+          // 分頁 1：神秘紙箱（預設納入活動二全 9 題 + 活動一 3 題）
+          boxGroup: "a2a",
+          boxId: "a2_q1_1",
+          boxVariants: {},
           boxStep: 1, // 1=神秘紙箱, 2=打開變括號, 3=搭電梯算完
-          // 分頁 3：括號開關
+          boxOmitParen: false,
+          // 分頁 2：括號開關
           toggleIdx: 0,
           toggleOn: false,
           toggleCompareOpen: false,
-          // 分頁 4：誰是 1 號先算
+          // 分頁 3：誰是 1 號先算
           gameIdx: 0,
           gameSolved: {}, // idx -> true
           gameWrongSide: null,
           gameWrongHint: "",
         };
-
-        let trainTimer = null;
-        let vipTimer = null;
-        function clearAnimTimers() {
-          if (trainTimer) {
-            clearTimeout(trainTimer);
-            trainTimer = null;
-          }
-          if (vipTimer) {
-            clearTimeout(vipTimer);
-            vipTimer = null;
-          }
-        }
 
         let audioCtx = null;
         function playSfx(kind) {
@@ -1025,276 +1017,483 @@
         }
 
         /* =========================================================
-         * 分頁 1：🚂 火車與 VIP
+         * 分頁 1：📦 神秘紙箱（納入活動二全 9 題 ＋ 活動一 3 題）
          * ======================================================= */
-        const TRAIN_CASES = [
-          {
-            label: "72 ÷ 24 × 8",
-            a: "72",
-            op1: "÷",
-            b: "24",
-            op2: "×",
-            c: "8",
-            step1: "3",
-            ans: "24",
-            revMsg: "❌ 火車不能倒車！若誤先算後面 24 × 8 ＝ 192，72 ÷ 192 根本除不動！只有乘除沒有括號時，一定要從左邊開火車！",
-          },
-          {
-            label: "80 － 27 － 33",
-            a: "80",
-            op1: "－",
-            b: "27",
-            op2: "－",
-            c: "33",
-            step1: "53",
-            ans: "20",
-            revMsg: "❌ 火車不能倒車！若先看後面 27 － 33 根本不夠減；沒有括號時，要從最左邊 80 － 27 依序往右扣！",
-          },
-          {
-            label: "40 × 3 ÷ 6",
-            a: "40",
-            op1: "×",
-            b: "3",
-            op2: "÷",
-            c: "6",
-            step1: "120",
-            ans: "20",
-            revMsg: "❌ 火車不能倒車！後面的 3 ÷ 6 除不盡；沒有括號時，要從左邊 40 × 3 ＝ 120 一步一步往右算！",
-          },
+        const BOX_GROUPS = [
+          { key: "a2a", label: "活動 2｜P.104–105" },
+          { key: "a2b", label: "活動 2｜P.106–107" },
+          { key: "a1", label: "活動 1｜P.102–103" },
         ];
 
-        const VIP_CASES = [
-          {
-            label: "80 － ( 27 ＋ 33 )",
-            keepLeft: "80 －",
-            vipExpr: "( 27 ＋ 33 )",
-            vipVal: "60",
-            ans: "20",
-            meaning: "先算礦泉水＋熱狗共 60 元",
-          },
-          {
-            label: "100 － ( 72 － 15 )",
-            keepLeft: "100 －",
-            vipExpr: "( 72 － 15 )",
-            vipVal: "57",
-            ans: "43",
-            meaning: "先算特價壽司一盒 57 元",
-          },
-          {
-            label: "144 ÷ ( 12 × 2 )",
-            keepLeft: "144 ÷",
-            vipExpr: "( 12 × 2 )",
-            vipVal: "24",
-            ans: "6",
-            meaning: "先算 2 打鉛筆共有 24 枝",
-          },
-        ];
-
-        function renderTrainPanel() {
-          const tc = TRAIN_CASES[state.trainIdx];
-          const vc = VIP_CASES[state.vipIdx];
-          const ts = state.trainStep;
-          const vs = state.vipStep;
-
-          const trainTrackHtml =
-            ts === 0
-              ? `
-                <div class="rail-row">
-                  <span class="loco">🚂 準備出發</span>
-                  <span class="token-tile">${tc.a} ${tc.op1} ${tc.b} ${tc.op2} ${tc.c}</span>
-                </div>
-              `
-              : `
-                <div class="rail-row">
-                  <span class="loco">🚂 先合體左邊</span>
-                  <span class="token-pair">${tc.a} ${tc.op1} ${tc.b}</span>
-                  <span class="token-tile">${tc.op2} ${tc.c}</span>
-                </div>
-                <div class="math-big">
-                  <span>＝</span>
-                  <span class="calc-pop">${tc.step1}</span>
-                  <span>${tc.op2} ${tc.c}</span>
-                </div>
-                ${
-                  ts >= 2
-                    ? `<div class="math-big">
-                         <span>＝</span>
-                         <span class="calc-pop">${tc.ans}</span>
-                         <span class="ans-pill">答：${tc.ans}</span>
-                       </div>`
-                    : ""
-                }
-              `;
-
-          const vipStageHtml =
-            vs === 0
-              ? `
-                <div class="math-big">
-                  <span class="token-tile">${vc.keepLeft}</span>
-                  <span class="vip-zone">${vc.vipExpr} <span class="crown-tag">👑 VIP</span></span>
-                </div>
-                <div><span class="note-chip">💡 ${vc.meaning}，點擊「▶ 啟動 VIP！」看左邊搭電梯</span></div>
-              `
-              : `
-                <div class="math-big">
-                  <span class="drop-keep">${vc.keepLeft}</span>
-                  <span class="vip-zone lit">${vc.vipExpr} <span class="crown-tag">👑 先算</span></span>
-                </div>
-                <div class="math-big">
-                  <span>＝</span>
-                  <span class="drop-keep drop-anim">${vc.keepLeft} <span class="elevator-badge">⬇️ 原位照抄不搬家！</span></span>
-                  <span class="calc-pop">${vc.vipVal}</span>
-                </div>
-                ${
-                  vs >= 2
-                    ? `<div class="math-big">
-                         <span>＝</span>
-                         <span class="calc-pop">${vc.ans}</span>
-                         <span class="ans-pill">答：${vc.ans}</span>
-                       </div>`
-                    : ""
-                }
-              `;
-
-          document.getElementById("panel-train").innerHTML = `
-            <div class="card">
-              <div class="stage-head">
-                <span class="stage-title">🚂 沒括號：火車從左邊開過來</span>
-                <span class="stage-sub">只有加減 或 只有乘除 → 由左而右</span>
-              </div>
-              <div class="pill-row">
-                ${TRAIN_CASES.map(
-                  (c, i) =>
-                    `<button class="pick-btn ${i === state.trainIdx ? "active" : ""}" type="button" data-train-pick="${i}">${c.label}</button>`
-                ).join("")}
-              </div>
-              <div class="track-stage">${trainTrackHtml}</div>
-              <div class="btn-group" style="margin-top:14px;">
-                <button id="btnRunTrain" class="act-btn primary" type="button">▶ 開火車！</button>
-                <button id="btnResetTrain" class="act-btn" type="button">↺ 重置</button>
-                <button id="btnRevTrain" class="act-btn danger ${state.trainRevOpen ? "active" : ""}" type="button">❌ 火車可以倒車嗎？</button>
-              </div>
-              ${state.trainRevOpen ? `<div class="strip-card bad">${tc.revMsg}</div>` : ""}
-            </div>
-
-            <div class="card">
-              <div class="stage-head">
-                <span class="stage-title">👑 有括號：VIP 直接插隊先算！</span>
-                <span class="stage-sub">左邊沒算到的 → 搭藍色電梯原位降落</span>
-              </div>
-              <div class="pill-row">
-                ${VIP_CASES.map(
-                  (c, i) =>
-                    `<button class="pick-btn ${i === state.vipIdx ? "active" : ""}" type="button" data-vip-pick="${i}">${c.label}</button>`
-                ).join("")}
-              </div>
-              <div class="track-stage" style="border-color:#fde68a; background:linear-gradient(180deg,#fffef7 0%,#fffbeb 100%);">
-                ${vipStageHtml}
-              </div>
-              <div class="btn-group" style="margin-top:14px;">
-                <button id="btnRunVip" class="act-btn primary" type="button">▶ 啟動 VIP！</button>
-                <button id="btnResetVip" class="act-btn" type="button">↺ 重置</button>
-              </div>
-            </div>
-          `;
-        }
-
-        /* =========================================================
-         * 分頁 2：📦 神秘紙箱
-         * ======================================================= */
         const BOX_CASES = [
           {
-            label: "買水與熱狗｜80－(27＋33)",
-            story: "品睿有 80 元，買了一瓶 27 元的水和一枝 33 元的熱狗，他還剩下多少元？",
-            leftIcon: "💵 80 元",
-            keepLeft: "80 －",
-            op: "－",
-            boxName: "📦 花掉多少元",
-            innerExpr: "27 ＋ 33",
-            innerVal: "60",
-            ans: "20",
-            unit: "元",
-            step1Note: "💡 被扣掉的「原有 80 元」一定要站最左邊！",
-            step2Note: "📦 紙箱左右彈開變成紅括號 (　)，把「共花幾元」裝進去！",
+            id: "a2_q1_1",
+            group: "a2a",
+            btnLabel: "①(1) 爸爸買肉包",
+            chipBar: "肉包一顆 18 元｜菜包一顆 12 元｜一盒 8 顆",
+            story: "山東包子店肉包一顆 18 元、一盒 8 顆。爸爸買了 3 盒肉包，共花了多少元？",
+            variants: [
+              {
+                key: "doudou",
+                label: "👦 豆豆｜先算 1 盒幾元（紙箱在左）",
+                boxPos: "left",
+                boxName: "📦 1 盒肉包幾元",
+                op: "×",
+                otherIcon: "🎁 3 盒",
+                keepOther: "× 3",
+                innerExpr: "18 × 8",
+                innerVal: "144",
+                ans: "432",
+                unit: "元",
+                canOmitParen: true,
+                noParenExpr: "18 × 8 × 3",
+                step1Note: "💡 先算出「1 盒肉包幾元」放在最左邊，再乘以 3 盒！",
+                step2Note: "📦 紙箱彈開變成括號 ( 18 × 8 )！因為在最左邊，拆掉括號也一樣先算 18 × 8！",
+              },
+              {
+                key: "miaomiao",
+                label: "👧 妙妙｜先算 3 盒幾顆（紙箱在右）",
+                boxPos: "right",
+                otherIcon: "💰 1 顆 18 元",
+                keepOther: "18 ×",
+                op: "×",
+                boxName: "📦 3 盒共有幾顆",
+                innerExpr: "8 × 3",
+                innerVal: "24",
+                ans: "432",
+                unit: "元",
+                canOmitParen: false,
+                step1Note: "💡 「1 顆 18 元」站最左邊，乘以右邊裝著「3 盒共有幾顆」的紙箱！",
+                step2Note: "📦 紙箱左右彈開變成紅括號 ( 8 × 3 )！在右邊要先算總顆數，一定要留括號！",
+              },
+            ],
           },
           {
-            label: "壽司特價｜100－(72－15)",
-            story: "壽司原價一盒 72 元，特價便宜 15 元，付一張 100 元鈔票後會找回多少元？",
-            leftIcon: "💵 100 元",
-            keepLeft: "100 －",
+            id: "a2_q1_2",
+            group: "a2a",
+            btnLabel: "①(2) 王奶奶買菜包",
+            chipBar: "菜包一顆 12 元｜一盒 8 顆",
+            story: "山東包子店菜包一顆 12 元、一盒 8 顆。王奶奶買了 4 盒菜包，共花了多少元？",
+            variants: [
+              {
+                key: "boxes",
+                label: "👧 先算 4 盒幾顆（紙箱在右）",
+                boxPos: "right",
+                otherIcon: "💰 1 顆 12 元",
+                keepOther: "12 ×",
+                op: "×",
+                boxName: "📦 4 盒共有幾顆",
+                innerExpr: "8 × 4",
+                innerVal: "32",
+                ans: "384",
+                unit: "元",
+                canOmitParen: false,
+                step1Note: "💡 「1 顆 12 元」站最左邊，乘以右邊裝著「4 盒共有幾顆」的紙箱！",
+                step2Note: "📦 紙箱左右彈開變成紅括號 ( 8 × 4 )！想先算右邊的 4 盒幾顆，就要用括號裝起來！",
+              },
+              {
+                key: "onebox",
+                label: "👦 先算 1 盒幾元（紙箱在左）",
+                boxPos: "left",
+                boxName: "📦 1 盒菜包幾元",
+                op: "×",
+                otherIcon: "🎁 4 盒",
+                keepOther: "× 4",
+                innerExpr: "12 × 8",
+                innerVal: "96",
+                ans: "384",
+                unit: "元",
+                canOmitParen: true,
+                noParenExpr: "12 × 8 × 4",
+                step1Note: "💡 先想「1 盒菜包幾元」（紙箱放最左邊），再乘以 4 盒！",
+                step2Note: "📦 紙箱彈開變成括號 ( 12 × 8 )！因為在最左邊，拆掉括號寫成 12 × 8 × 4 也照樣先算它！",
+              },
+            ],
+          },
+          {
+            id: "a2_q2_1",
+            group: "a2a",
+            btnLabel: "②(1) 園遊會雞蛋糕",
+            story: "學校舉辦園遊會，詠安和同學們共 6 人，買了 3 袋雞蛋糕，每袋 40 元，每人出的錢要一樣多，一人要付多少元？",
+            boxPos: "left",
+            boxName: "📦 3 袋共幾元",
+            op: "÷",
+            otherIcon: "👥 6 人平分",
+            keepOther: "÷ 6",
+            innerExpr: "40 × 3",
+            innerVal: "120",
+            ans: "20",
+            unit: "元",
+            canOmitParen: true,
+            noParenExpr: "40 × 3 ÷ 6",
+            step1Note: "💡 要先把「3 袋雞蛋糕共幾元」放最左邊，才能除以 6 人平分！",
+            step2Note: "📦 紙箱在最左邊！打開變 ( 40 × 3 )，就算拆掉括號寫成 40 × 3 ÷ 6，由左而右一樣會先算 40 × 3！",
+          },
+          {
+            id: "a2_q2_2",
+            group: "a2a",
+            btnLabel: "②(2) 烤丸子",
+            story: "四年甲班賣烤丸子，把一包 72 顆的丸子，串成 24 串，賣出 8 串，共賣出幾顆丸子？",
+            boxPos: "left",
+            boxName: "📦 1 串有幾顆",
+            op: "×",
+            otherIcon: "🍢 賣出 8 串",
+            keepOther: "× 8",
+            innerExpr: "72 ÷ 24",
+            innerVal: "3",
+            ans: "24",
+            unit: "顆",
+            canOmitParen: true,
+            noParenExpr: "72 ÷ 24 × 8",
+            step1Note: "💡 先算出「1 串有幾顆丸子」站在最左邊，再乘以賣出的 8 串！",
+            step2Note: "📦 紙箱在最左邊，拆掉括號寫成 72 ÷ 24 × 8 還是要由左而右先算 72 ÷ 24（不能先算 24 × 8 喔）！",
+          },
+          {
+            id: "a2_try",
+            group: "a2a",
+            btnLabel: "做做看 棉花糖",
+            chipBar: "5 枝棉花糖的價錢 ＝ 3 枝麥芽糖的價錢（一枝麥芽糖 25 元）",
+            story: "5 枝棉花糖的價錢和 3 枝麥芽糖的價錢一樣，一枝麥芽糖賣 25 元，一枝棉花糖賣多少元？",
+            boxPos: "left",
+            boxName: "📦 3 枝麥芽糖幾元（＝5 枝棉花糖）",
+            op: "÷",
+            otherIcon: "🍭 平分 5 枝",
+            keepOther: "÷ 5",
+            innerExpr: "25 × 3",
+            innerVal: "75",
+            ans: "15",
+            unit: "元",
+            canOmitParen: true,
+            noParenExpr: "25 × 3 ÷ 5",
+            step1Note: "💡 先算出「3 枝麥芽糖共幾元」，也就是 5 枝棉花糖的總價！放最左邊再除以 5 枝。",
+            step2Note: "📦 紙箱在最左邊！打開變 ( 25 × 3 )，拆掉括號寫成 25 × 3 ÷ 5 一樣先算 25 × 3！",
+          },
+          {
+            id: "a2b_q3",
+            group: "a2b",
+            btnLabel: "③ 買鉛筆",
+            story: "一打鉛筆有 12 枝，姐姐買了 2 打，共付了 144 元，一枝鉛筆要多少元？",
+            variants: [
+              {
+                key: "qiqi",
+                label: "👦 奇奇｜先算 1 打幾元（紙箱在左）",
+                boxPos: "left",
+                boxName: "📦 1 打鉛筆幾元",
+                op: "÷",
+                otherIcon: "✏️ 12 枝",
+                keepOther: "÷ 12",
+                innerExpr: "144 ÷ 2",
+                innerVal: "72",
+                ans: "6",
+                unit: "元",
+                canOmitParen: true,
+                noParenExpr: "144 ÷ 2 ÷ 12",
+                step1Note: "💡 奇奇先算「1 打鉛筆幾元」放在最左邊，再除以一打 12 枝！",
+                step2Note: "📦 紙箱在最左邊！打開變 ( 144 ÷ 2 )，拆掉括號寫成 144 ÷ 2 ÷ 12 也照樣先算 144 ÷ 2！",
+              },
+              {
+                key: "nini",
+                label: "👧 妮妮｜先算 2 打幾枝（紙箱在右）",
+                boxPos: "right",
+                otherIcon: "🪙 共付 144 元",
+                keepOther: "144 ÷",
+                op: "÷",
+                boxName: "📦 2 打共有幾枝",
+                innerExpr: "12 × 2",
+                innerVal: "24",
+                ans: "6",
+                unit: "元",
+                canOmitParen: false,
+                step1Note: "💡 要被平分的「總價 144 元」一定要站最左邊，除以右邊「2 打共有幾枝」的紙箱！",
+                step2Note: "📦 紙箱左右彈開變成紅括號 ( 12 × 2 )！紙箱在右邊，不留括號會錯先算 144 ÷ 12，一定要加括號！",
+              },
+            ],
+          },
+          {
+            id: "a2b_try",
+            group: "a2b",
+            btnLabel: "做做看 分色紙",
+            story: "老師準備 90 張色紙，平分給班上 6 組學生，每組有 5 人，每人分到的色紙一樣多，一人分到幾張色紙？",
+            variants: [
+              {
+                key: "perGroup",
+                label: "👦 先算每組幾張（紙箱在左）",
+                boxPos: "left",
+                boxName: "📦 每組分到幾張",
+                op: "÷",
+                otherIcon: "👥 每組 5 人",
+                keepOther: "÷ 5",
+                innerExpr: "90 ÷ 6",
+                innerVal: "15",
+                ans: "3",
+                unit: "張",
+                canOmitParen: true,
+                noParenExpr: "90 ÷ 6 ÷ 5",
+                step1Note: "💡 先把「每組分到幾張」的紙箱放最左邊，再平分給每組 5 人！",
+                step2Note: "📦 紙箱在最左邊！拆掉括號寫成 90 ÷ 6 ÷ 5 一樣從左邊先算 90 ÷ 6！",
+              },
+              {
+                key: "totalPeople",
+                label: "👧 先算共有幾人（紙箱在右）",
+                boxPos: "right",
+                otherIcon: "🎨 90 張色紙",
+                keepOther: "90 ÷",
+                op: "÷",
+                boxName: "📦 班上共有幾人",
+                innerExpr: "5 × 6",
+                innerVal: "30",
+                ans: "3",
+                unit: "張",
+                canOmitParen: false,
+                step1Note: "💡 要被平分的「90 張色紙」一定站最左邊，除以右邊「班上共有幾人」的紙箱！",
+                step2Note: "📦 紙箱彈開變成紅括號 ( 5 × 6 )！在右邊要先算總人數，括號絕對不能省！",
+              },
+            ],
+          },
+          {
+            id: "a2b_q4",
+            group: "a2b",
+            btnLabel: "④ 分電池",
+            story: "有 48 個小朋友參加創客營，每 6 個小朋友編成一組，老師準備 240 顆電池，平分給每一組，每組可以分到幾顆電池？",
+            boxPos: "right",
+            otherIcon: "🔋 240 顆電池",
+            keepOther: "240 ÷",
+            op: "÷",
+            boxName: "📦 共編成幾組",
+            innerExpr: "48 ÷ 6",
+            innerVal: "8",
+            ans: "30",
+            unit: "顆",
+            canOmitParen: false,
+            step1Note: "💡 被平分的「240 顆電池」一定要站最左邊，不能倒寫成組數 ÷ 電池！",
+            step2Note: "📦 紙箱左右彈開變成紅括號 ( 48 ÷ 6 )！紙箱在右邊，一定要留括號先把「共編成幾組」算出來！",
+          },
+          {
+            id: "a2b_q5",
+            group: "a2b",
+            btnLabel: "⑤ 糖葫蘆",
+            story: "老闆把 150 顆番茄，每 5 顆串成一串，做成糖葫蘆，每串賣 35 元，全部賣完，共賣得多少元？",
+            variants: [
+              {
+                key: "textbook",
+                label: "📖 課本寫法（紙箱在右）",
+                boxPos: "right",
+                otherIcon: "💰 每串 35 元",
+                keepOther: "35 ×",
+                op: "×",
+                boxName: "📦 共串成幾串",
+                innerExpr: "150 ÷ 5",
+                innerVal: "30",
+                ans: "1050",
+                unit: "元",
+                canOmitParen: false,
+                step1Note: "💡 課本把「每串 35 元」放最左邊，乘以右邊「共串成幾串」的紙箱！",
+                step2Note: "📦 紙箱彈開變成紅括號 ( 150 ÷ 5 )！紙箱在右邊，要用括號把「共有幾串」裝進去先算！",
+              },
+              {
+                key: "alt",
+                label: "💡 另法：串數放左邊（紙箱在左）",
+                boxPos: "left",
+                boxName: "📦 共串成幾串",
+                op: "×",
+                otherIcon: "💰 每串 35 元",
+                keepOther: "× 35",
+                innerExpr: "150 ÷ 5",
+                innerVal: "30",
+                ans: "1050",
+                unit: "元",
+                canOmitParen: true,
+                noParenExpr: "150 ÷ 5 × 35",
+                step1Note: "💡 也可以把「共串成幾串」的紙箱放最左邊，算完再乘以每串 35 元！",
+                step2Note: "📦 紙箱在最左邊，拆掉括號寫成 150 ÷ 5 × 35 也一樣先算 150 ÷ 5，完全正確！",
+              },
+            ],
+          },
+          {
+            id: "q5",
+            group: "a1",
+            btnLabel: "⑤ 買水與熱狗",
+            story: "品睿有 80 元，買了一瓶 27 元的水和一枝 33 元的熱狗，他還剩下多少元？",
+            variants: [
+              {
+                key: "doudou",
+                label: "👦 豆豆｜一個一個扣（紙箱在左）",
+                boxPos: "left",
+                boxName: "📦 買水後剩幾元",
+                op: "－",
+                otherIcon: "🌭 熱狗 33 元",
+                keepOther: "－ 33",
+                innerExpr: "80 － 27",
+                innerVal: "53",
+                ans: "20",
+                unit: "元",
+                canOmitParen: true,
+                noParenExpr: "80 － 27 － 33",
+                step1Note: "💡 豆豆一個一個扣！先把「買水後剩幾元」放最左邊，再扣掉熱狗 33 元。",
+                step2Note: "📦 紙箱在最左邊！拆掉括號寫成 80 － 27 － 33，由左而右原本就會先算 80 － 27，不需要括號！",
+              },
+              {
+                key: "nini",
+                label: "👧 妮妮｜先算共花幾元（紙箱在右）",
+                boxPos: "right",
+                otherIcon: "💵 原有 80 元",
+                keepOther: "80 －",
+                op: "－",
+                boxName: "📦 花掉多少元",
+                innerExpr: "27 ＋ 33",
+                innerVal: "60",
+                ans: "20",
+                unit: "元",
+                canOmitParen: false,
+                step1Note: "💡 被扣掉的「原有 80 元」一定要站最左邊，再減掉右邊「花掉多少元」的紙箱！",
+                step2Note: "📦 紙箱左右彈開變成紅括號 ( 27 ＋ 33 )！紙箱在右邊，一定要留括號先把花掉的錢加起來！",
+              },
+            ],
+          },
+          {
+            id: "q6",
+            group: "a1",
+            btnLabel: "⑥ 壽司找錢",
+            story: "壽司原價一盒 72 元，特價每盒便宜 15 元，付一張 100 元鈔票後會找回多少元？",
+            boxPos: "right",
+            otherIcon: "💵 付 100 元",
+            keepOther: "100 －",
             op: "－",
             boxName: "📦 特價壽司幾元",
             innerExpr: "72 － 15",
             innerVal: "57",
             ans: "43",
             unit: "元",
-            step1Note: "💡 付出去的「100 元」一定要站最左邊！",
-            step2Note: "📦 紙箱左右彈開變成紅括號 (　)，把「特價幾元」裝進去！",
+            canOmitParen: false,
+            step1Note: "💡 付出去的「100 元」一定要站最左邊，再減掉右邊「特價壽司幾元」的紙箱！",
+            step2Note: "📦 紙箱左右彈開變成紅括號 ( 72 － 15 )！紙箱在右邊，一定要留括號先算特價！",
           },
           {
-            label: "買鉛筆｜144÷(12×2)",
-            story: "一打鉛筆有 12 枝，姐姐買了 2 打共付了 144 元，一枝鉛筆要多少元？",
-            leftIcon: "🪙 144 元",
-            keepLeft: "144 ÷",
-            op: "÷",
-            boxName: "📦 共買了幾枝",
-            innerExpr: "12 × 2",
-            innerVal: "24",
-            ans: "6",
-            unit: "元",
-            step1Note: "💡 要被平分的「總價 144 元」一定要站最左邊！",
-            step2Note: "📦 紙箱左右彈開變成紅括號 (　)，把「2 打共幾枝」裝進去！",
-          },
-          {
-            label: "分電池｜240÷(48÷6)",
-            story: "有 48 個小朋友，每 6 人編成一組，把 240 顆電池平分給每一組，每組有幾顆？",
-            leftIcon: "🔋 240 顆",
-            keepLeft: "240 ÷",
-            op: "÷",
-            boxName: "📦 編成幾組",
-            innerExpr: "48 ÷ 6",
-            innerVal: "8",
-            ans: "30",
-            unit: "顆",
-            step1Note: "💡 被平分的「240 顆電池」一定要站最左邊，不能倒寫成組數 ÷ 電池！",
-            step2Note: "📦 紙箱左右彈開變成紅括號 (　)，把「編成幾組」裝進去！",
+            id: "q7",
+            group: "a1",
+            btnLabel: "⑦ 合唱團人數",
+            story: "幸福國小合唱團女生有 37 人，男生的人數比女生少 14 人，合唱團共有多少人？",
+            variants: [
+              {
+                key: "textbook",
+                label: "📖 課本寫法（紙箱在右）",
+                boxPos: "right",
+                otherIcon: "👧 女生 37 人",
+                keepOther: "37 ＋",
+                op: "＋",
+                boxName: "📦 男生有幾人",
+                innerExpr: "37 － 14",
+                innerVal: "23",
+                ans: "60",
+                unit: "人",
+                canOmitParen: false,
+                step1Note: "💡 「女生 37 人」站左邊，加上右邊裝著「男生有幾人」的紙箱！",
+                step2Note: "📦 紙箱彈開變成紅括號 ( 37 － 14 )，清楚看出一整包就是男生人數！",
+              },
+              {
+                key: "alt",
+                label: "💡 先算男生再加女生（紙箱在左）",
+                boxPos: "left",
+                boxName: "📦 男生有幾人",
+                op: "＋",
+                otherIcon: "👧 女生 37 人",
+                keepOther: "＋ 37",
+                innerExpr: "37 － 14",
+                innerVal: "23",
+                ans: "60",
+                unit: "人",
+                canOmitParen: true,
+                noParenExpr: "37 － 14 ＋ 37",
+                step1Note: "💡 也可以把「男生有幾人」的紙箱放最左邊，算完再加上女生 37 人！",
+                step2Note: "📦 紙箱在最左邊！拆掉括號寫成 37 － 14 ＋ 37，由左而右一樣先算男生！",
+              },
+            ],
           },
         ];
 
+        function getActiveBoxCase() {
+          return BOX_CASES.find((c) => c.id === state.boxId) || BOX_CASES[0];
+        }
+
+        function getActiveBoxConfig(item) {
+          if (item.variants && item.variants.length) {
+            const varKey = state.boxVariants[item.id] || item.variants[0].key;
+            return item.variants.find((v) => v.key === varKey) || item.variants[0];
+          }
+          return item;
+        }
+
         function renderBoxPanel() {
-          const bc = BOX_CASES[state.boxIdx];
+          const activeCase = getActiveBoxCase();
+          const bc = getActiveBoxConfig(activeCase);
           const s = state.boxStep;
+          const omit = Boolean(bc.canOmitParen && state.boxOmitParen);
+          const groupCases = BOX_CASES.filter((c) => c.group === state.boxGroup);
+
+          const backBtn = document.getElementById("btnBackLesson");
+          if (backBtn) backBtn.href = `index.html?tab=${activeCase.id}`;
+
+          const chipHtml = activeCase.chipBar
+            ? `<div class="chip-bar"><span class="chip-pill">🏷️ ${activeCase.chipBar}</span></div>`
+            : "";
+
+          const variantsHtml = activeCase.variants
+            ? `<div class="strategy-switch">
+                 ${activeCase.variants
+                   .map(
+                     (v) =>
+                       `<button class="strat-btn ${v === bc ? "active" : ""}" type="button" data-box-var="${v.key}">${v.label}</button>`
+                   )
+                   .join("")}
+               </div>`
+            : "";
+
+          const posBadgeHtml =
+            bc.boxPos === "left"
+              ? `<span class="pos-badge left">⬅️ 紙箱在最左邊｜由左而右原本就會先算（括號可省略）</span>`
+              : `<span class="pos-badge right">➡️ 紙箱在右邊｜為了讓它先算，一定要留紅括號 (　)</span>`;
+
+          const parenExprHtml = omit
+            ? `<span class="opened-brackets omitted">${bc.innerExpr}</span>`
+            : `<span class="opened-brackets">( ${bc.innerExpr} )</span>`;
 
           let stageHtml = "";
           if (s === 1) {
+            const rowHtml =
+              bc.boxPos === "left"
+                ? `<span class="mystery-box">${bc.boxName}</span><span>${bc.op}</span><span class="total-left-pill">${bc.otherIcon}</span>`
+                : `<span class="total-left-pill">${bc.otherIcon}</span><span>${bc.op}</span><span class="mystery-box">${bc.boxName}</span>`;
             stageHtml = `
-              <div class="math-big">
-                <span class="total-left-pill">${bc.leftIcon}</span>
-                <span>${bc.op}</span>
-                <span class="mystery-box">${bc.boxName}</span>
-              </div>
+              ${posBadgeHtml}
+              <div class="math-big">${rowHtml}</div>
               <div class="strip-card warn">${bc.step1Note}</div>
             `;
           } else if (s === 2) {
+            const rowHtml =
+              bc.boxPos === "left"
+                ? `${parenExprHtml}<span>${bc.op}</span><span class="total-left-pill">${bc.otherIcon}</span>`
+                : `<span class="total-left-pill">${bc.otherIcon}</span><span>${bc.op}</span>${parenExprHtml}`;
+            const noteHtml = omit
+              ? `<div class="strip-card ok">✂️ 括號拆掉了！因為在最左邊，由左而右先算的還是 <b>${bc.innerExpr}</b>，寫成 <b>${bc.noParenExpr}</b> 也完全正確！</div>`
+              : `<div class="strip-card warn">${bc.step2Note}</div>`;
             stageHtml = `
-              <div class="math-big">
-                <span class="total-left-pill">${bc.leftIcon}</span>
-                <span>${bc.op}</span>
-                <span class="opened-brackets">( ${bc.innerExpr} )</span>
-              </div>
-              <div class="strip-card warn">${bc.step2Note}</div>
+              ${posBadgeHtml}
+              <div class="math-big">${rowHtml}</div>
+              ${noteHtml}
             `;
           } else {
+            const line1 =
+              bc.boxPos === "left"
+                ? `${parenExprHtml}<span class="drop-keep">${bc.keepOther}</span>`
+                : `<span class="drop-keep">${bc.keepOther}</span>${parenExprHtml}`;
+            const line2 =
+              bc.boxPos === "left"
+                ? `<span>＝</span><span class="calc-pop">${bc.innerVal}</span><span class="drop-keep drop-anim">${bc.keepOther} <span class="elevator-badge">⬇️ 搭電梯降落</span></span>`
+                : `<span>＝</span><span class="drop-keep drop-anim">${bc.keepOther} <span class="elevator-badge">⬇️ 原位照抄不搬家！</span></span><span class="calc-pop">${bc.innerVal}</span>`;
             stageHtml = `
-              <div class="math-big">
-                <span class="drop-keep">${bc.keepLeft}</span>
-                <span class="opened-brackets">( ${bc.innerExpr} )</span>
-              </div>
-              <div class="math-big">
-                <span>＝</span>
-                <span class="drop-keep drop-anim">${bc.keepLeft} <span class="elevator-badge">⬇️ 搭電梯降落</span></span>
-                <span class="calc-pop">${bc.innerVal}</span>
-              </div>
+              ${posBadgeHtml}
+              <div class="math-big">${line1}</div>
+              <div class="math-big">${line2}</div>
               <div class="math-big">
                 <span>＝</span>
                 <span class="calc-pop">${bc.ans}</span>
@@ -1312,25 +1511,43 @@
             })
             .join("");
 
+          const omitBtnHtml =
+            bc.canOmitParen && s >= 2
+              ? `<button id="btnToggleOmit" class="act-btn amber ${omit ? "active" : ""}" type="button">${omit ? "📦 裝回紅括號" : "✂️ 試試拆掉括號"}</button>`
+              : "";
+
           document.getElementById("panel-box").innerHTML = `
             <div class="card">
               <div class="stage-head">
-                <span class="stage-title">📦 神秘紙箱：為什麼應用題要裝進括號？</span>
-                <span class="stage-sub">先看懂大架構，再打開紙箱寫算式</span>
+                <span class="stage-title">📦 神秘紙箱：先想清楚誰要放哪裡，再決定要不要括號！</span>
+                <span class="stage-sub">每一題都能用「大架構＋神秘紙箱」看懂</span>
+              </div>
+              <div>
+                <div class="act-switch" role="tablist" aria-label="單元活動切換">
+                  ${BOX_GROUPS.map(
+                    (g) =>
+                      `<button class="act-switch-btn ${g.key === state.boxGroup ? "active" : ""}" type="button" data-box-group="${g.key}">${g.label}</button>`
+                  ).join("")}
+                </div>
               </div>
               <div class="pill-row">
-                ${BOX_CASES.map(
-                  (c, i) =>
-                    `<button class="pick-btn ${i === state.boxIdx ? "active" : ""}" type="button" data-box-pick="${i}">${c.label}</button>`
-                ).join("")}
+                ${groupCases
+                  .map(
+                    (c) =>
+                      `<button class="pick-btn ${c.id === activeCase.id ? "active" : ""}" type="button" data-box-id="${c.id}">${c.btnLabel}</button>`
+                  )
+                  .join("")}
               </div>
-              <div class="story-banner">📖 ${bc.story}</div>
+              ${chipHtml}
+              <div class="story-banner">📖 ${activeCase.story}</div>
+              ${variantsHtml}
               <div class="box-stage">${stageHtml}</div>
               <div class="ctrl-bar">
                 <div class="step-pills">${pillsHtml}</div>
                 <div class="btn-group">
                   <button id="btnBoxPrev" class="act-btn" type="button" ${s <= 1 ? "disabled" : ""}>⬅ 上一步</button>
                   <button id="btnBoxNext" class="act-btn primary" type="button" ${s >= 3 ? "disabled" : ""}>下一步 ➡</button>
+                  ${omitBtnHtml}
                   <button id="btnBoxReset" class="act-btn" type="button">↺ 重置</button>
                 </div>
               </div>
@@ -1564,7 +1781,7 @@
             firstExpr: "( 27 ＋ 33 )",
             firstVal: "60",
             ans: "20",
-            wrongHint: "再看一次！右邊有 👑 VIP 括號 ( 27 ＋ 33 )，有括號要先算裡面喔！",
+            wrongHint: "再看一次！右邊有括號 ( 27 ＋ 33 )，就像打開神秘紙箱 📦，有括號要先算裡面喔！",
           },
           {
             expr: "72 ÷ 24 × 8",
@@ -1575,7 +1792,7 @@
             keepRight: "× 8",
             firstVal: "3",
             ans: "24",
-            wrongHint: "沒有括號時，要像火車從左邊開過來 🚂，先算左邊的 72 ÷ 24！",
+            wrongHint: "沒有括號時，要由左而右一步一步算，先算左邊的 72 ÷ 24！",
           },
           {
             expr: "( 40 × 3 ) ÷ 6",
@@ -1586,7 +1803,7 @@
             keepRight: "÷ 6",
             firstVal: "120",
             ans: "20",
-            wrongHint: "左邊有 👑 VIP 括號 ( 40 × 3 )，一定要先算括號裡面！",
+            wrongHint: "左邊有括號 ( 40 × 3 )，就像打開神秘紙箱 📦，一定要先算括號裡面！",
           },
           {
             expr: "240 ÷ ( 48 ÷ 6 )",
@@ -1597,7 +1814,7 @@
             firstExpr: "( 48 ÷ 6 )",
             firstVal: "8",
             ans: "30",
-            wrongHint: "右邊有 👑 VIP 括號 ( 48 ÷ 6 )，括號裡面要先算喔！",
+            wrongHint: "右邊有括號 ( 48 ÷ 6 )，就像打開神秘紙箱 📦，括號裡面要先算喔！",
           },
           {
             expr: "90 － 35 － 15",
@@ -1608,7 +1825,7 @@
             keepRight: "－ 15",
             firstVal: "55",
             ans: "40",
-            wrongHint: "只有減號而且沒有括號，火車從左邊開過來 🚂，先算 90 － 35！",
+            wrongHint: "只有減號而且沒有括號，要由左而右一步一步算，先算 90 － 35！",
           },
           {
             expr: "960 ÷ ( 12 × 4 )",
@@ -1619,7 +1836,7 @@
             firstExpr: "( 12 × 4 )",
             firstVal: "48",
             ans: "20",
-            wrongHint: "看到括號就像看到 👑 VIP！要先算右邊括號裡的 12 × 4！",
+            wrongHint: "看到括號 (　) 就像打開神秘紙箱 📦！要先算右邊括號裡的 12 × 4！",
           },
           {
             expr: "37 ＋ ( 37 － 14 )",
@@ -1630,7 +1847,7 @@
             firstExpr: "( 37 － 14 )",
             firstVal: "23",
             ans: "60",
-            wrongHint: "右邊有 👑 VIP 括號 ( 37 － 14 )，先把括號裡的算出來喔！",
+            wrongHint: "右邊有括號 ( 37 － 14 )，就像打開神秘紙箱 📦，先把括號裡的算出來喔！",
           },
           {
             expr: "480 ÷ 24 ÷ 2",
@@ -1641,7 +1858,7 @@
             keepRight: "÷ 2",
             firstVal: "20",
             ans: "10",
-            wrongHint: "沒有括號！火車從左邊開過來 🚂，先算左邊的 480 ÷ 24！",
+            wrongHint: "沒有括號！要由左而右一步一步算，先算左邊的 480 ÷ 24！",
           },
         ];
 
@@ -1740,7 +1957,6 @@
          * 導覽與事件綁定
          * ======================================================= */
         function switchTab(tab) {
-          clearAnimTimers();
           state.tab = tab;
           document.querySelectorAll(".tab-btn").forEach((b) => {
             b.classList.toggle("active", b.getAttribute("data-tab") === tab);
@@ -1776,82 +1992,36 @@
           } catch (_) {}
         });
 
-        // 分頁 1 事件
-        document.getElementById("panel-train").addEventListener("click", (e) => {
-          const tpick = e.target.closest("[data-train-pick]");
-          if (tpick) {
-            clearAnimTimers();
-            playSfx("click");
-            state.trainIdx = Number(tpick.getAttribute("data-train-pick"));
-            state.trainStep = 0;
-            state.trainRevOpen = false;
-            renderTrainPanel();
-            return;
-          }
-          const vpick = e.target.closest("[data-vip-pick]");
-          if (vpick) {
-            clearAnimTimers();
-            playSfx("click");
-            state.vipIdx = Number(vpick.getAttribute("data-vip-pick"));
-            state.vipStep = 0;
-            renderTrainPanel();
-            return;
-          }
-          if (e.target.id === "btnRunTrain") {
-            if (trainTimer) clearTimeout(trainTimer);
-            playSfx("click");
-            state.trainStep = 1;
-            renderTrainPanel();
-            trainTimer = setTimeout(() => {
-              state.trainStep = 2;
-              playSfx("ok");
-              renderTrainPanel();
-              trainTimer = null;
-            }, 850);
-            return;
-          }
-          if (e.target.id === "btnResetTrain") {
-            if (trainTimer) clearTimeout(trainTimer);
-            playSfx("click");
-            state.trainStep = 0;
-            state.trainRevOpen = false;
-            renderTrainPanel();
-            return;
-          }
-          if (e.target.id === "btnRevTrain") {
-            playSfx("bad");
-            state.trainRevOpen = !state.trainRevOpen;
-            renderTrainPanel();
-            return;
-          }
-          if (e.target.id === "btnRunVip") {
-            if (vipTimer) clearTimeout(vipTimer);
-            playSfx("click");
-            state.vipStep = 1;
-            renderTrainPanel();
-            vipTimer = setTimeout(() => {
-              state.vipStep = 2;
-              playSfx("ok");
-              renderTrainPanel();
-              vipTimer = null;
-            }, 850);
-            return;
-          }
-          if (e.target.id === "btnResetVip") {
-            if (vipTimer) clearTimeout(vipTimer);
-            playSfx("click");
-            state.vipStep = 0;
-            renderTrainPanel();
-          }
-        });
-
-        // 分頁 2 事件
+        // 分頁 1（神秘紙箱）事件
         document.getElementById("panel-box").addEventListener("click", (e) => {
-          const bpick = e.target.closest("[data-box-pick]");
+          const bgrp = e.target.closest("[data-box-group]");
+          if (bgrp) {
+            playSfx("click");
+            const groupKey = bgrp.getAttribute("data-box-group");
+            state.boxGroup = groupKey;
+            const firstInGroup = BOX_CASES.find((c) => c.group === groupKey);
+            if (firstInGroup) state.boxId = firstInGroup.id;
+            state.boxStep = 1;
+            state.boxOmitParen = false;
+            renderBoxPanel();
+            return;
+          }
+          const bpick = e.target.closest("[data-box-id]");
           if (bpick) {
             playSfx("click");
-            state.boxIdx = Number(bpick.getAttribute("data-box-pick"));
+            state.boxId = bpick.getAttribute("data-box-id");
             state.boxStep = 1;
+            state.boxOmitParen = false;
+            renderBoxPanel();
+            return;
+          }
+          const bvar = e.target.closest("[data-box-var]");
+          if (bvar) {
+            playSfx("click");
+            const activeCase = getActiveBoxCase();
+            state.boxVariants[activeCase.id] = bvar.getAttribute("data-box-var");
+            state.boxStep = 1;
+            state.boxOmitParen = false;
             renderBoxPanel();
             return;
           }
@@ -1859,6 +2029,7 @@
           if (bstep) {
             const val = Number(bstep.getAttribute("data-box-step"));
             state.boxStep = val;
+            if (val === 1) state.boxOmitParen = false;
             playSfx(val === 3 ? "ok" : "click");
             renderBoxPanel();
             return;
@@ -1866,6 +2037,7 @@
           if (e.target.id === "btnBoxPrev" && state.boxStep > 1) {
             playSfx("click");
             state.boxStep--;
+            if (state.boxStep === 1) state.boxOmitParen = false;
             renderBoxPanel();
             return;
           }
@@ -1875,14 +2047,21 @@
             renderBoxPanel();
             return;
           }
+          if (e.target.id === "btnToggleOmit") {
+            playSfx("click");
+            state.boxOmitParen = !state.boxOmitParen;
+            renderBoxPanel();
+            return;
+          }
           if (e.target.id === "btnBoxReset") {
             playSfx("click");
             state.boxStep = 1;
+            state.boxOmitParen = false;
             renderBoxPanel();
           }
         });
 
-        // 分頁 3 事件
+        // 分頁 2 事件
         document.getElementById("panel-toggle").addEventListener("click", (e) => {
           const pick = e.target.closest("[data-toggle-pick]");
           if (pick) {
@@ -1960,8 +2139,20 @@
           }
         });
 
+        // 支援 URL ?case=<tabId> 直接對應課本題目
+        const urlParams = new URLSearchParams(window.location.search);
+        const initCaseId = urlParams.get("case");
+        if (initCaseId) {
+          const matchedCase = BOX_CASES.find((c) => c.id === initCaseId);
+          if (matchedCase) {
+            state.boxGroup = matchedCase.group;
+            state.boxId = matchedCase.id;
+            state.tab = "box";
+          }
+        }
+
         // 初始繪製
-        renderTrainPanel();
+        switchTab(state.tab);
         renderBoxPanel();
         renderTogglePanel();
         renderGamePanel();
