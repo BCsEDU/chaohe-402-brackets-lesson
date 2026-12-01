@@ -8,7 +8,7 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>整數四則｜P.102–105</title>
+    <title>整數四則｜P.102–107</title>
     <style>
       :root {
         --bg: #eef4fb;
@@ -1158,12 +1158,13 @@
         <div class="hdr-top">
           <div class="brand">
             <span class="brand-badge">8</span>
-            <span>整數四則｜P.102–105</span>
+            <span>整數四則｜P.102–107</span>
           </div>
 
           <div class="act-switch" role="tablist" aria-label="活動切換">
-            <button id="actBtn1" class="act-switch-btn active" type="button" data-act-btn="1" aria-selected="true">活動 1｜加減併式</button>
-            <button id="actBtn2" class="act-switch-btn" type="button" data-act-btn="2" aria-selected="false">活動 2｜乘除併式</button>
+            <button id="actBtn1" class="act-switch-btn active" type="button" data-act-btn="1" aria-selected="true">活動 1｜P.102–103</button>
+            <button id="actBtn2" class="act-switch-btn" type="button" data-act-btn="2" aria-selected="false">活動 2｜P.104–105</button>
+            <button id="actBtn3" class="act-switch-btn" type="button" data-act-btn="3" aria-selected="false">活動 2｜P.106–107</button>
           </div>
 
           <div class="hdr-actions">
@@ -1186,6 +1187,13 @@
           <button class="tab-btn hidden-act" data-act="2" data-tab="a2_q2_2">②(2) 烤丸子</button>
           <button class="tab-btn hidden-act" data-act="2" data-tab="a2_try">做做看 棉花糖</button>
           <button class="tab-btn hidden-act" data-act="2" data-tab="a2_quiz">🏆 活動2 挑戰</button>
+
+          <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_q3">③ 買鉛筆</button>
+          <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_try">做做看 分色紙</button>
+          <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_q4">④ 分電池</button>
+          <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_q5">⑤ 糖葫蘆</button>
+          <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_q6">⑥ 算式比一比</button>
+          <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_quiz">🏆 P.106–107 挑戰</button>
         </nav>
       </header>
 
@@ -1230,6 +1238,24 @@
             <div id="a2QuizBody"></div>
           </div>
         </section>
+
+        <!-- 活動 3 分頁（P.106–107） -->
+        <section id="panel-a2b_q3" class="panel"></section>
+        <section id="panel-a2b_try" class="panel"></section>
+        <section id="panel-a2b_q4" class="panel"></section>
+        <section id="panel-a2b_q5" class="panel"></section>
+        <section id="panel-a2b_q6" class="panel"></section>
+
+        <!-- 活動 3 🏆：P.106–107 挑戰 -->
+        <section id="panel-a2b_quiz" class="panel">
+          <div class="card">
+            <div class="quiz-top">
+              <div id="a2bQuizDots" class="q-dots"></div>
+              <div id="a2bQuizScorePill" class="score-pill">已對完 0 / 4 題</div>
+            </div>
+            <div id="a2bQuizBody"></div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -1241,10 +1267,7 @@
           <span class="rule-modal-tag">📌 重點整理</span>
           <button id="btnCloseRule" class="rule-modal-close" type="button">✕ 關閉</button>
         </div>
-        <p class="rule-modal-text">
-          在加減混合的算式中，如果<span style="color:#86198f;">有括號時，就先算括號</span>的部分；<br />
-          如果<span style="color:#86198f;">沒有括號，就由左而右</span>一步一步算。
-        </p>
+        <p id="ruleModalText" class="rule-modal-text"></p>
       </div>
     </div>
 
@@ -1258,7 +1281,7 @@
         const params = new URLSearchParams(window.location.search);
         const state = {
           activity: 1,
-          lastTabByAct: { 1: "q5", 2: "a2_q1_1" },
+          lastTabByAct: { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3" },
           tab: "q5",
           sfxOn: true,
           cheatOpen: false,
@@ -1268,6 +1291,7 @@
           q5Step: 0,
           q5Extra: null, // "conflict" | null
           ruleModalOpen: false,
+          ruleModalMode: null, // "addsub" | "muldiv" | null
           q6Step: 0,
           q6Extra: false,
           q7Step: 0,
@@ -1285,9 +1309,24 @@
           bIdx: 0,
           bHintOpen: false,
           bAnswers: {},
-          // 活動 2 課本 P.104–105
-          a2Steps: { a2_q1_1: 0, a2_q1_2: 0, a2_q2_1: 0, a2_q2_2: 0, a2_try: 0 },
-          a2Variants: { a2_q1_1: "doudou", a2_q1_2: "boxes" },
+          // 活動 2（P.104–105）與活動 3（P.106–107）例題及做做看
+          a2Steps: {
+            a2_q1_1: 0,
+            a2_q1_2: 0,
+            a2_q2_1: 0,
+            a2_q2_2: 0,
+            a2_try: 0,
+            a2b_q3: 0,
+            a2b_try: 0,
+            a2b_q4: 0,
+            a2b_q5: 0,
+          },
+          a2Variants: {
+            a2_q1_1: "doudou",
+            a2_q1_2: "boxes",
+            a2b_q3: "qiqi",
+            a2b_try: "perGroup",
+          },
           a2Extras: {},
           // 活動 2 挑戰 4 題 / B 路線 3 題
           a2QuizIdx: 0,
@@ -1296,6 +1335,19 @@
           a2BIdx: 0,
           a2BHintOpen: false,
           a2BAnswers: {},
+          // 活動 3 課本 ⑥ 算式比一比
+          a2bQ6GroupIdx: 0,
+          a2bQ6Underline: false,
+          a2bQ6Solved: false,
+          a2bQ6Story: false,
+          // 活動 3 挑戰 4 題 / B 路線 3 題
+          a2bQuizIdx: 0,
+          a2bQuizSteps: {},
+          a2bQuizTrapOpen: false,
+          a2bQuizCmp: {},
+          a2bBIdx: 0,
+          a2bBHintOpen: false,
+          a2bBAnswers: {},
         };
 
         /* =========================================================
@@ -1571,6 +1623,73 @@
               ],
             },
           ],
+          a2b_q3: [
+            {
+              title: "🎯 關鍵提問（P.106 題 3）",
+              items: [
+                "奇奇先算「1 打幾元」144÷2＝72，再除以 12 枝；妮妮先算「2 打共幾枝」12×2＝24，再用 144÷24。",
+                "點「🔥 為什麼妮妮要加括號？」對比 144÷12×2＝24 元的荒謬，引出先算的裝進括號。",
+              ],
+            },
+            {
+              title: "📌 教學紅線",
+              items: [
+                "點「📌 乘除重點規則」統整 P.106：有括號先算括號，沒有括號由左而右一步一步算。",
+                "本單元僅建立括號先算與由左而右順序，暫不討論除數相乘合併等運算性質。",
+              ],
+            },
+          ],
+          a2b_try: [
+            {
+              title: "🎯 雙解法引導（P.106 做做看）",
+              items: [
+                "「先算每組幾張」90÷6÷5＝3 與「先算共有幾人」90÷(5×6)＝3 兩種想法都公開肯定。",
+                "引導比較：同樣都是求一人幾張，什麼時候需要加括號？",
+              ],
+            },
+          ],
+          a2b_q4: [
+            {
+              title: "🎯 關鍵提問（P.107 題 4）",
+              items: [
+                "240 顆電池要平分給各組，被平分的「240」必須放在最左邊！",
+                "強調沒畫底線的「240 ÷」直接垂直掉下來照抄，括號裡算出組數 (48÷6)＝8。",
+              ],
+            },
+            {
+              title: "⚠️ 常錯抓漏",
+              items: [
+                "點「🔥 沒加括號／寫反會怎樣？」破除照數字順序寫成 (48÷6)÷240 及漏括號 240÷48÷6 的錯法。",
+              ],
+            },
+          ],
+          a2b_q5: [
+            {
+              title: "🎯 關鍵提問（P.107 題 5）",
+              items: [
+                "先算串數 150÷5＝30，再乘單價 35×30＝1050；課本列 35×(150÷5) 時「35 ×」放左邊。",
+                "若學生寫 (150÷5)×35 或 150÷5×35 也完全正確，可開「💡 其他正確寫法」公開肯定。",
+              ],
+            },
+          ],
+          a2b_q6: [
+            {
+              title: "🚨 本頁隱藏陷阱（P.107 題 6）",
+              items: [
+                "課本 ① ② 全都是「不相同」，務必講解「★ 反例 ① ②」打破看到括號就猜不相同的迷思！",
+                "課本 ② 搭配故事：960÷(12×4)＝20 元 vs 960÷12×4＝320 元，差一個括號差 16 倍！",
+              ],
+            },
+          ],
+          a2b_quiz: [
+            {
+              title: "🏆 P.106–107 挑戰帶班流程",
+              items: [
+                "1–2 題請學生在簿子寫「一個算式」並算出答案；第 2 題特別抓漏「84 要放左邊、不能寫反」。",
+                "3–4 題先按「🔴 畫先算底線」讓學生目測，第 4 題 (360÷12)÷3 與 360÷12÷3 答案相同。",
+              ],
+            },
+          ],
         };
 
         function renderCheatDrawer() {
@@ -1772,7 +1891,7 @@
               state.q5Step,
               `
               <button class="act-btn danger ${state.q5Extra === "conflict" ? "active" : ""}" type="button" data-q5extra="conflict">🔥 為什麼妮妮要加括號？</button>
-              <button class="act-btn amber ${state.ruleModalOpen ? "active" : ""}" type="button" data-q5extra="rule">📌 重點規則</button>
+              <button class="act-btn amber ${state.ruleModalMode === "addsub" ? "active" : ""}" type="button" data-q5extra="rule">📌 重點規則</button>
             `
             )}
             ${extraHtml}
@@ -1942,31 +2061,33 @@
           `;
         }
 
-        function renderQ8() {
-          const grp = Q8_GROUPS[state.q8GroupIdx];
-          const grpBtns = Q8_GROUPS.map((g, i) => {
-            const cls = [g.bonus ? "bonus" : "", i === state.q8GroupIdx ? "active" : ""].join(" ");
-            return `<button class="grp-btn ${cls}" type="button" data-q8-grp="${i}">${g.label}</button>`;
-          }).join("");
+        function renderCompareStage({ panelId, badge, groups, groupIdx, underline, solved, story, attrPrefix }) {
+          const grp = groups[groupIdx];
+          const grpBtns = groups
+            .map((g, i) => {
+              const cls = [g.bonus ? "bonus" : "", i === groupIdx ? "active" : ""].join(" ");
+              return `<button class="grp-btn ${cls}" type="button" data-${attrPrefix}-grp="${i}">${g.label}</button>`;
+            })
+            .join("");
 
-          const verdictHtml = state.q8Solved
+          const verdictHtml = solved
             ? `<div class="verdict-banner ${grp.same ? "same" : "diff"}">
                  ${grp.same ? "✅ 答案相同" : "❌ 答案不相同"}（${grp.left.step2} ${grp.same ? "＝" : "≠"} ${grp.right.step2}）
                </div>`
             : "";
 
-          const storyHtml = state.q8Story
+          const storyHtml = story
             ? `<div class="extra-strip">
                  <div class="strip-card warn">📖 <b>算式 ①：</b>${grp.left.story}</div>
                  <div class="strip-card warn">📖 <b>算式 ②：</b>${grp.right.story}</div>
                </div>`
             : "";
 
-          document.getElementById("panel-q8").innerHTML = `
+          document.getElementById(panelId).innerHTML = `
             <div class="card q-card">
               <div class="q-row">
                 <div class="q-title-wrap">
-                  <span class="q-num-badge">8</span>
+                  <span class="q-num-badge">${badge}</span>
                   <p class="q-text">下面兩個算式算出來的答案會相同嗎？</p>
                 </div>
                 <button class="speak-btn" type="button" data-audio-id="${grp.id}" data-fallback="${grp.fallback}">🔊 念題目</button>
@@ -1977,11 +2098,11 @@
             <div class="dual-cards">
               <div class="formula-card left-card">
                 <div class="fc-head"><span class="fc-title">算式 ①</span></div>
-                ${renderQ8Side(grp.left, state.q8Underline, state.q8Solved)}
+                ${renderQ8Side(grp.left, underline, solved)}
               </div>
               <div class="formula-card right-card">
                 <div class="fc-head"><span class="fc-title">算式 ②</span></div>
-                ${renderQ8Side(grp.right, state.q8Underline, state.q8Solved)}
+                ${renderQ8Side(grp.right, underline, solved)}
               </div>
             </div>
 
@@ -1989,15 +2110,28 @@
 
             <div class="ctrl-bar">
               <div class="btn-group">
-                <button class="act-btn danger ${state.q8Underline ? "active" : ""}" type="button" data-q8act="underline">🔴 畫先算底線</button>
-                <button class="act-btn primary" type="button" data-q8act="solve">⚡ 逐次減項揭曉</button>
-                <button class="act-btn amber ${state.q8Story ? "active" : ""}" type="button" data-q8act="story">📖 生活故事</button>
-                <button class="act-btn" type="button" data-q8act="reset">↺ 重設</button>
+                <button class="act-btn danger ${underline ? "active" : ""}" type="button" data-${attrPrefix}act="underline">🔴 畫先算底線</button>
+                <button class="act-btn primary" type="button" data-${attrPrefix}act="solve">⚡ 逐次減項揭曉</button>
+                <button class="act-btn amber ${story ? "active" : ""}" type="button" data-${attrPrefix}act="story">📖 生活故事</button>
+                <button class="act-btn" type="button" data-${attrPrefix}act="reset">↺ 重設</button>
               </div>
             </div>
 
             ${storyHtml}
           `;
+        }
+
+        function renderQ8() {
+          renderCompareStage({
+            panelId: "panel-q8",
+            badge: "8",
+            groups: Q8_GROUPS,
+            groupIdx: state.q8GroupIdx,
+            underline: state.q8Underline,
+            solved: state.q8Solved,
+            story: state.q8Story,
+            attrPrefix: "q8",
+          });
         }
 
         /* =========================================================
@@ -2239,31 +2373,7 @@
             bodyContentHtml = renderGeneralWordQuizBody("quiz", q, step, state.quizTrapOpen);
           } else {
             const cmp = state.quizCmp[idx] || { underline: false, solved: false };
-            const verdictHtml = cmp.solved
-              ? `<div class="verdict-banner ${q.same ? "same" : "diff"}">
-                   ${q.same ? "✅ 答案相同" : "❌ 答案不相同"}（${q.left.step2} ${q.same ? "＝" : "≠"} ${q.right.step2}）
-                 </div>`
-              : "";
-            bodyContentHtml = `
-              <div class="dual-cards" style="margin-top:14px;">
-                <div class="formula-card left-card" style="min-height:200px;">
-                  <div class="fc-head"><span class="fc-title">算式甲</span></div>
-                  ${renderQ8Side(q.left, cmp.underline, cmp.solved)}
-                </div>
-                <div class="formula-card right-card" style="min-height:200px;">
-                  <div class="fc-head"><span class="fc-title">算式乙</span></div>
-                  ${renderQ8Side(q.right, cmp.underline, cmp.solved)}
-                </div>
-              </div>
-              ${verdictHtml}
-              <div class="ctrl-bar">
-                <div class="btn-group">
-                  <button class="act-btn danger ${cmp.underline ? "active" : ""}" type="button" data-qcmp="underline">🔴 畫先算底線</button>
-                  <button class="act-btn primary" type="button" data-qcmp="solve">⚡ 揭曉答案</button>
-                  <button class="act-btn" type="button" data-qcmp="reset">↺ 隱藏</button>
-                </div>
-              </div>
-            `;
+            bodyContentHtml = renderGeneralCompareQuizBody("data-qcmp", q, cmp);
           }
 
           const summaryHtml =
@@ -2311,6 +2421,34 @@
                </div>`
             : "";
           return `<div style="margin-top:14px;">${dualHtml}${ctrlHtml}${trapHtml}</div>`;
+        }
+
+        function renderGeneralCompareQuizBody(attrName, q, cmp) {
+          const verdictHtml = cmp.solved
+            ? `<div class="verdict-banner ${q.same ? "same" : "diff"}">
+                 ${q.same ? "✅ 答案相同" : "❌ 答案不相同"}（${q.left.step2} ${q.same ? "＝" : "≠"} ${q.right.step2}）
+               </div>`
+            : "";
+          return `
+            <div class="dual-cards" style="margin-top:14px;">
+              <div class="formula-card left-card" style="min-height:200px;">
+                <div class="fc-head"><span class="fc-title">算式甲</span></div>
+                ${renderQ8Side(q.left, cmp.underline, cmp.solved)}
+              </div>
+              <div class="formula-card right-card" style="min-height:200px;">
+                <div class="fc-head"><span class="fc-title">算式乙</span></div>
+                ${renderQ8Side(q.right, cmp.underline, cmp.solved)}
+              </div>
+            </div>
+            ${verdictHtml}
+            <div class="ctrl-bar">
+              <div class="btn-group">
+                <button class="act-btn danger ${cmp.underline ? "active" : ""}" type="button" ${attrName}="underline">🔴 畫先算底線</button>
+                <button class="act-btn primary" type="button" ${attrName}="solve">⚡ 揭曉答案</button>
+                <button class="act-btn" type="button" ${attrName}="reset">↺ 隱藏</button>
+              </div>
+            </div>
+          `;
         }
 
         function renderRouteBQuiz({ dotsId, scoreId, bodyId, list, idxKey, hintKey, ansKey, prefix }) {
@@ -2606,6 +2744,157 @@
               noteHtml: "先算 3 枝麥芽糖總價，再平分給 5 枝棉花糖",
             },
           },
+          a2b_q3: {
+            badge: "3",
+            badgePill: false,
+            prompt:
+              "一打鉛筆有 <span class='kw'>12 枝</span>，姐姐買了 <span class='kw'>2 打</span>，共付了 <span class='kw'>144 元</span>，一枝鉛筆要多少元？",
+            audioId: "tb_a2b_q3",
+            audioText:
+              "第三題。一打鉛筆有十二枝，姐姐買了兩打，共付了一百四十四元，一枝鉛筆要多少元？",
+            variants: [
+              {
+                key: "qiqi",
+                label: "👦 奇奇（不需括號）",
+                data: {
+                  split1: { label: "1 打鉛筆幾元", expr: "144 ÷ 2 ＝ 72" },
+                  split2: { label: "1 枝鉛筆幾元", expr: "72 ÷ 12 ＝ 6" },
+                  combined: { firstPart: "144 ÷ 2", keepRight: "÷ 12", firstVal: "72" },
+                  ans: "6",
+                  unit: "元",
+                  noteHtml: "由左而右算，不需括號",
+                },
+              },
+              {
+                key: "nini",
+                label: "👧 妮妮（引出括號）",
+                data: {
+                  split1: { label: "2 打共幾枝", expr: "12 × 2 ＝ 24" },
+                  split2: { label: "1 枝鉛筆幾元", expr: "144 ÷ 24 ＝ 6" },
+                  combined: { keepLeft: "144 ÷", firstPart: "( 12 × 2 )", firstVal: "24" },
+                  ans: "6",
+                  unit: "元",
+                  noteHtml: "用 (　) 表示要先算",
+                },
+              },
+            ],
+            extraToggle: {
+              btnLabel: "🔥 為什麼妮妮要加括號？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "❌ 沒加括號：144 ÷ 12 × 2",
+                  math: "<u>144 ÷ 12</u> × 2 ＝ 12 × 2 ＝ 24 元 😱",
+                },
+                {
+                  tone: "ok",
+                  title: "✅ 加上括號：144 ÷ ( 12 × 2 )",
+                  math: "144 ÷ <u>( 12 × 2 )</u> ＝ 144 ÷ 24 ＝ 6 元",
+                },
+              ],
+            },
+            extraRule: {
+              btnLabel: "📌 乘除重點規則",
+              mode: "muldiv",
+            },
+          },
+          a2b_try: {
+            badge: "做",
+            badgePill: false,
+            prompt:
+              "老師準備 <span class='kw'>90 張</span>色紙，平分給班上 <span class='kw'>6 組</span>學生，每組有 <span class='kw'>5 人</span>，每人分到的色紙一樣多，一人分到幾張色紙？",
+            audioId: "tb_a2b_try",
+            audioText:
+              "做做看。老師準備九十張色紙，平分給班上六組學生，每組有五人，每人分到的色紙一樣多，一人分到幾張色紙？把問題用一個算式記下來，再算算看。",
+            variants: [
+              {
+                key: "perGroup",
+                label: "👦 先算每組幾張",
+                data: {
+                  split1: { label: "每組分到幾張", expr: "90 ÷ 6 ＝ 15" },
+                  split2: { label: "每人分到幾張", expr: "15 ÷ 5 ＝ 3" },
+                  combined: { firstPart: "90 ÷ 6", keepRight: "÷ 5", firstVal: "15" },
+                  ans: "3",
+                  unit: "張",
+                  noteHtml: "由左而右算，不需括號",
+                },
+              },
+              {
+                key: "totalPeople",
+                label: "👧 先算共有幾人",
+                data: {
+                  split1: { label: "班上共有幾人", expr: "5 × 6 ＝ 30" },
+                  split2: { label: "每人分到幾張", expr: "90 ÷ 30 ＝ 3" },
+                  combined: { keepLeft: "90 ÷", firstPart: "( 5 × 6 )", firstVal: "30" },
+                  ans: "3",
+                  unit: "張",
+                  noteHtml: "用 (　) 表示要先算總人數",
+                },
+              },
+            ],
+          },
+          a2b_q4: {
+            badge: "4",
+            badgePill: false,
+            prompt:
+              "有 <span class='kw'>48 個小朋友</span>參加創客營，每 <span class='kw'>6 個小朋友</span>編成一組，老師準備 <span class='kw'>240 顆電池</span>，平分給每一組，每組可以分到幾顆電池？",
+            audioId: "tb_a2b_q4",
+            audioText:
+              "第四題。有四十八個小朋友參加創客營，每六個小朋友編成一組，老師準備兩百四十顆電池，平分給每一組，每組可以分到幾顆電池？",
+            dual: {
+              split1: { label: "共分成幾組", expr: "48 ÷ 6 ＝ 8" },
+              split2: { label: "每組分幾顆電池", expr: "240 ÷ 8 ＝ 30" },
+              combined: { keepLeft: "240 ÷", firstPart: "( 48 ÷ 6 )", firstVal: "8" },
+              ans: "30",
+              unit: "顆",
+              noteHtml: "240 ÷ 直接掉下來，組數裝進括號",
+            },
+            extraToggle: {
+              btnLabel: "🔥 沒加括號／寫反會怎樣？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "❌ 照順序寫反 (48 ÷ 6) ÷ 240",
+                  body: "被平分的 240 顆電池必須放最左邊！",
+                },
+                {
+                  tone: "bad",
+                  title: "❌ 漏括號 240 ÷ 48 ÷ 6 ＝ 5 ÷ 6",
+                  body: "除不盡，因為沒把「組數」包進括號！",
+                },
+              ],
+            },
+          },
+          a2b_q5: {
+            badge: "5",
+            badgePill: false,
+            prompt:
+              "老闆把 <span class='kw'>150 顆番茄</span>，每 <span class='kw'>5 顆</span>串成一串，做成糖葫蘆，每串賣 <span class='kw'>35 元</span>，全部賣完，共賣得多少元？",
+            audioId: "tb_a2b_q5",
+            audioText:
+              "第五題。老闆把一百五十顆番茄，每五顆串成一串，做成糖葫蘆，每串賣三十五元，全部賣完，共賣得多少元？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "共串成幾串", expr: "150 ÷ 5 ＝ 30" },
+              split2: { label: "共賣得幾元", expr: "35 × 30 ＝ 1050" },
+              combined: { keepLeft: "35 ×", firstPart: "( 150 ÷ 5 )", firstVal: "30" },
+              ans: "1050",
+              unit: "元",
+              noteHtml: "每串 35 元 × 串數 (150÷5)",
+            },
+            extraToggle: {
+              btnLabel: "💡 其他正確寫法",
+              btnStyle: "amber",
+              cards: [
+                {
+                  tone: "ok",
+                  title: "✅ 先算串數再乘單價也對！",
+                  body: "(150÷5)×35 ＝ 30×35 ＝ 1050 或 150÷5×35 ＝ 1050 也完全正確！",
+                },
+              ],
+            },
+          },
         };
 
         function renderA2Lesson(tabId) {
@@ -2633,9 +2922,19 @@
                </div>`
             : "";
 
-          const extraBtnHtml = cfg.extraToggle
-            ? `<button class="act-btn ${cfg.extraToggle.btnStyle} ${extraOpen ? "active" : ""}" type="button" data-a2extra="${tabId}">${cfg.extraToggle.btnLabel}</button>`
-            : "";
+          const extraBtns = [];
+          if (cfg.extraToggle) {
+            extraBtns.push(
+              `<button class="act-btn ${cfg.extraToggle.btnStyle} ${extraOpen ? "active" : ""}" type="button" data-a2extra="${tabId}">${cfg.extraToggle.btnLabel}</button>`
+            );
+          }
+          if (cfg.extraRule) {
+            const ruleActive = state.ruleModalMode === cfg.extraRule.mode;
+            extraBtns.push(
+              `<button class="act-btn amber ${ruleActive ? "active" : ""}" type="button" data-a2rule="${cfg.extraRule.mode}">${cfg.extraRule.btnLabel}</button>`
+            );
+          }
+          const extraBtnHtml = extraBtns.join("");
 
           const extraStripHtml =
             cfg.extraToggle && extraOpen
@@ -2956,7 +3255,339 @@
         }
 
         /* =========================================================
-         * 12. 事件綁定與活動切換
+         * 12. 活動 3：課本 ⑥ 算式比一比 & P.106–107 挑戰
+         * ======================================================= */
+        const A2B_Q6_GROUPS = [
+          {
+            id: "tb_a2b_q6_1",
+            label: "課本 ①",
+            bonus: false,
+            fallback: "第六題第一小題。四百八十除以二十四除以二，和四百八十除以，括號二十四除以二，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "",
+              first: "480 ÷ 24",
+              post: " ÷ 2",
+              step1: "20 ÷ 2",
+              step2: "10",
+              story: "480 張貼紙平分給 24 組，每組 2 人 → 每人分到 10 張",
+            },
+            right: {
+              pre: "480 ÷ ",
+              first: "(24 ÷ 2)",
+              post: "",
+              step1: "480 ÷ 12",
+              step2: "40",
+              story: "24 位同學每 2 人一組（共 12 組），480 張貼紙平分給各組 → 每組分到 40 張",
+            },
+            same: false,
+          },
+          {
+            id: "tb_a2b_q6_2",
+            label: "課本 ②",
+            bonus: false,
+            fallback: "第六題第二小題。九百六十除以，括號十二乘以四，和九百六十除以十二乘以四，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "960 ÷ ",
+              first: "(12 × 4)",
+              post: "",
+              step1: "960 ÷ 48",
+              step2: "20",
+              story: "妮妮買 4 盒 12 枝的鉛筆（共 48 枝）共付 960 元 → 每枝 20 元",
+            },
+            right: {
+              pre: "",
+              first: "960 ÷ 12",
+              post: " × 4",
+              step1: "80 × 4",
+              step2: "320",
+              story: "1 份 12 個賣 960 元（1 個 80 元），再買 4 份共付 320 元（差括號差 16 倍！）",
+            },
+            same: false,
+          },
+          {
+            id: "tb_a2b_q6_3",
+            label: "★ 反例 ①",
+            bonus: true,
+            fallback: "補充反例第一題。括號四百八十除以二十四，除以二，和四百八十除以二十四除以二，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "",
+              first: "(480 ÷ 24)",
+              post: " ÷ 2",
+              step1: "20 ÷ 2",
+              step2: "10",
+              story: "有括號：先算 480÷24＝20，再除以 2 → 10",
+            },
+            right: {
+              pre: "",
+              first: "480 ÷ 24",
+              post: " ÷ 2",
+              step1: "20 ÷ 2",
+              step2: "10",
+              story: "沒括號由左而右：先算 480÷24＝20，再除以 2 → 10",
+            },
+            same: true,
+          },
+          {
+            id: "tb_a2b_q6_4",
+            label: "★ 反例 ②",
+            bonus: true,
+            fallback: "補充反例第二題。括號九百六十除以十二，乘以四，和九百六十除以十二乘以四，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "",
+              first: "(960 ÷ 12)",
+              post: " × 4",
+              step1: "80 × 4",
+              step2: "320",
+              story: "有括號：先算 960÷12＝80，再乘以 4 → 320",
+            },
+            right: {
+              pre: "",
+              first: "960 ÷ 12",
+              post: " × 4",
+              step1: "80 × 4",
+              step2: "320",
+              story: "沒括號由左而右：先算 960÷12＝80，再乘以 4 → 320",
+            },
+            same: true,
+          },
+        ];
+
+        function renderA2bQ6() {
+          renderCompareStage({
+            panelId: "panel-a2b_q6",
+            badge: "6",
+            groups: A2B_Q6_GROUPS,
+            groupIdx: state.a2bQ6GroupIdx,
+            underline: state.a2bQ6Underline,
+            solved: state.a2bQ6Solved,
+            story: state.a2bQ6Story,
+            attrPrefix: "a2bq6",
+          });
+        }
+
+        const A2B_QUIZ_GENERAL = [
+          {
+            id: "a2b_c1",
+            type: "word",
+            prompt:
+              "有 <span class='kw'>576 顆</span>珠子，平分成 <span class='kw'>6 堆</span>，每堆再平分串成 <span class='kw'>8 條</span>鍊子，每條鍊子有多少顆珠子？",
+            audioId: "a2b_c1_q",
+            audioText:
+              "活動二挑戰第一題。有五百七十六顆珠子，平分成六堆，每堆再平分串成八條鍊子，每條鍊子有多少顆珠子？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 誤先算 6÷8（只有除法沒括號要由左而右計算）",
+              "❌ 漏括號寫成 576÷8×6＝72×6＝432（若先算總條數 8×6，一定要加括號！）",
+            ],
+            dual: {
+              split1: { label: "1 堆有幾顆珠子", expr: "576 ÷ 6 ＝ 96" },
+              split2: { label: "1 條鍊子幾顆", expr: "96 ÷ 8 ＝ 12" },
+              combined: { firstPart: "576 ÷ 6", keepRight: "÷ 8", firstVal: "96" },
+              ans: "12",
+              unit: "顆",
+              noteHtml: "亦可寫成 576÷(8×6)",
+            },
+          },
+          {
+            id: "a2b_c2",
+            type: "word",
+            prompt:
+              "有 <span class='kw'>132 顆</span>青蘋果，每 <span class='kw'>11 顆</span>分成一堆，再將 <span class='kw'>84 顆</span>紅蘋果平分到各堆，每堆有幾顆紅蘋果？",
+            audioId: "a2b_c2_q",
+            audioText:
+              "活動二挑戰第二題。有一百三十二顆青蘋果，每十一顆分成一堆，再將八十四顆紅蘋果平分到各堆，每堆有幾顆紅蘋果？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 寫反成 (132÷11)÷84（84 顆紅蘋果要被分，84 必須放最左邊！）",
+              "❌ 漏括號 84÷132÷11（84 不夠除以 132，沒把堆數裝進括號）",
+            ],
+            dual: {
+              split1: { label: "共分成幾堆", expr: "132 ÷ 11 ＝ 12" },
+              split2: { label: "每堆有幾顆紅蘋果", expr: "84 ÷ 12 ＝ 7" },
+              combined: { keepLeft: "84 ÷", firstPart: "( 132 ÷ 11 )", firstVal: "12" },
+              ans: "7",
+              unit: "顆",
+              noteHtml: "84 ÷ 放左邊，堆數裝進括號",
+            },
+          },
+          {
+            id: "a2b_c3",
+            type: "compare",
+            prompt: "下面兩個算式的答案會相同嗎？先算算看再對答案！",
+            audioId: "a2b_c3_q",
+            audioText:
+              "活動二挑戰第三題。想想看，四百八十除以，括號十二乘以四，和四百八十除以十二乘以四，這兩個算式的答案相同嗎？",
+            left: { pre: "480 ÷ ", first: "(12 × 4)", post: "", step1: "480 ÷ 48", step2: "10" },
+            right: { pre: "", first: "480 ÷ 12", post: " × 4", step1: "40 × 4", step2: "160" },
+            same: false,
+          },
+          {
+            id: "a2b_c4",
+            type: "compare",
+            prompt: "下面兩個算式的答案會相同嗎？先算算看再對答案！",
+            audioId: "a2b_c4_q",
+            audioText:
+              "活動二挑戰第四題。想想看，括號三百六十除以十二，除以三，和三百六十除以十二除以三，這兩個算式的答案相同嗎？",
+            left: { pre: "", first: "(360 ÷ 12)", post: " ÷ 3", step1: "30 ÷ 3", step2: "10" },
+            right: { pre: "", first: "360 ÷ 12", post: " ÷ 3", step1: "30 ÷ 3", step2: "10" },
+            same: true,
+          },
+        ];
+
+        const A2B_QUIZ_B = [
+          {
+            id: "a2b_s1",
+            lines: [
+              "有 <span class='kw'>60 張</span>色紙，平分給 <span class='kw'>3 組</span>。",
+              "每組有 <span class='kw'>2 個人</span>。",
+              "一個人分到幾張？",
+            ],
+            dual: {
+              split1: { label: "一組幾張", expr: "60 ÷ 3 ＝ [ ？ ]" },
+              split2: { label: "一人幾張", expr: "[ ？ ] ÷ 2" },
+              combined: { firstPart: "60 ÷ 3", keepRight: "÷ 2" },
+              ans: "10",
+              unit: "張",
+            },
+            hint: "先算一組分到幾張：60 ÷ 3 ＝ 20 張，再平分給 2 個人：20 ÷ 2。",
+            audioId: "a2b_s1_q",
+            audioText: "第一題。有六十張色紙，平分給三組。每組有兩個人。一個人分到幾張？",
+            hintAudioId: "a2b_s1_h",
+            hintAudioText: "小提示。先算一組分到幾張：六十除以三等於二十張。再平分給兩個人：二十除以二。",
+            correctIdx: 0,
+            options: [
+              { text: "10 張", audioId: "a2b_s1_o0", audioText: "十張", fb: "答對了！60÷3＝20 張，20÷2＝10 張！" },
+              { text: "20 張", audioId: "a2b_s1_o1", audioText: "二十張", fb: "20 張是一組的色紙，還要平分給 2 個人：20÷2＝10 張喔！" },
+            ],
+          },
+          {
+            id: "a2b_s2",
+            lines: [
+              "有 <span class='kw'>20 個</span>小朋友，每 <span class='kw'>5 人</span>一組。",
+              "老師把 <span class='kw'>40 顆</span>糖果平分給各組。",
+              "每一組分到幾顆？",
+            ],
+            dual: {
+              split1: { label: "分成幾組", expr: "20 ÷ 5 ＝ [ ？ ]" },
+              split2: { label: "每組幾顆", expr: "40 ÷ [ ？ ]" },
+              combined: { keepLeft: "40 ÷", firstPart: "( 20 ÷ 5 )" },
+              ans: "10",
+              unit: "顆",
+            },
+            hint: "先算分成幾組：20 ÷ 5 ＝ 4 組，再把 40 顆糖果平分給這 4 組。",
+            audioId: "a2b_s2_q",
+            audioText: "第二題。有二十個小朋友，每五人一組。老師把四十顆糖果平分給各組。每一組分到幾顆？",
+            hintAudioId: "a2b_s2_h",
+            hintAudioText: "小提示。先算分成幾組：二十除以五等於四組。再把四十顆糖果平分給這四組。",
+            correctIdx: 0,
+            options: [
+              { text: "10 顆", audioId: "a2b_s2_o0", audioText: "十顆", fb: "太棒了！共 20÷5＝4 組，40÷4＝10 顆！" },
+              { text: "4 顆", audioId: "a2b_s2_o1", audioText: "四顆", fb: "4 是組數，要把 40 顆平分給 4 組：40÷4＝10 顆喔！" },
+            ],
+          },
+          {
+            id: "a2b_s3",
+            lines: [
+              "看算式：<span class='kw'>40 ÷ ( 4 × 2 )</span>",
+              "有括號時，要先算哪裡？",
+              "答案是多少？",
+            ],
+            ruleCard: "有 <b>(　)</b> 先算括號裡面！　<b>40 ÷ <span class='underline-red'>( 4 × 2 )</span></b>",
+            hint: "看到有括號，一定要先算括號裡面的 4 × 2 ＝ 8，再用 40 ÷ 8。",
+            audioId: "a2b_s3_q",
+            audioText: "第三題。看算式，四十除以，括號四乘以二。有括號時要先算哪裡？答案是多少？",
+            hintAudioId: "a2b_s3_h",
+            hintAudioText: "小提示。看到有括號，一定要先算括號裡面的四乘以二等於八。再用四十除以八。",
+            correctIdx: 0,
+            options: [
+              {
+                text: "先算 4 × 2，答案是 5",
+                audioId: "a2b_s3_o0",
+                audioText: "先算四乘以二，答案是五",
+                fb: "完全正確！先算 (4×2)＝8，再算 40÷8＝5！",
+              },
+              {
+                text: "先算 40 ÷ 4，答案是 20",
+                audioId: "a2b_s3_o1",
+                audioText: "先算四十除以四，答案是二十",
+                fb: "看到有括號 (　) 要先算括號裡面喔！",
+              },
+            ],
+          },
+        ];
+
+        function isA2bQuizDone(item, i) {
+          if (item.type === "word") return (state.a2bQuizSteps[i] || 0) >= 4;
+          return Boolean(state.a2bQuizCmp[i] && state.a2bQuizCmp[i].solved);
+        }
+
+        function renderA2bQuizB() {
+          renderRouteBQuiz({
+            dotsId: "a2bQuizDots",
+            scoreId: "a2bQuizScorePill",
+            bodyId: "a2bQuizBody",
+            list: A2B_QUIZ_B,
+            idxKey: "a2bBIdx",
+            hintKey: "a2bBHintOpen",
+            ansKey: "a2bBAnswers",
+            prefix: "b3",
+          });
+        }
+
+        function renderA2bQuiz() {
+          if (state.modeB) {
+            renderA2bQuizB();
+            return;
+          }
+          const list = A2B_QUIZ_GENERAL;
+          const idx = state.a2bQuizIdx;
+          const q = list[idx];
+          const doneCount = list.reduce((acc, item, i) => acc + (isA2bQuizDone(item, i) ? 1 : 0), 0);
+
+          document.getElementById("a2bQuizScorePill").textContent = `已對完 ${doneCount} / ${list.length} 題`;
+          document.getElementById("a2bQuizDots").innerHTML = list
+            .map((item, i) => {
+              let cls = i === idx ? "cur" : "";
+              if (isA2bQuizDone(item, i)) cls += " right";
+              return `<button class="q-dot ${cls}" type="button" data-a2bqdot="${i}">${i + 1}</button>`;
+            })
+            .join("");
+
+          let bodyContentHtml = "";
+          if (q.type === "word") {
+            const step = state.a2bQuizSteps[idx] || 0;
+            bodyContentHtml = renderGeneralWordQuizBody("a2bquiz", q, step, state.a2bQuizTrapOpen);
+          } else {
+            const cmp = state.a2bQuizCmp[idx] || { underline: false, solved: false };
+            bodyContentHtml = renderGeneralCompareQuizBody("data-a2bqcmp", q, cmp);
+          }
+
+          const summaryHtml =
+            doneCount === list.length
+              ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                   <span>🎉 4 題全部對完答案！</span>
+                   <button id="btnResetA2bQuiz" class="act-btn" type="button">↺ 全部隱藏重來</button>
+                 </div>`
+              : "";
+
+          document.getElementById("a2bQuizBody").innerHTML = `
+            <div class="q-row">
+              <div class="q-title-wrap">
+                <span class="q-num-badge">${idx + 1}</span>
+                <p class="q-text">${q.prompt}</p>
+              </div>
+              <button class="speak-btn" type="button" data-audio-id="${q.audioId}" data-fallback="${q.audioText}">🔊 念題目</button>
+            </div>
+            ${bodyContentHtml}
+            ${summaryHtml}
+            <div class="quiz-footer">
+              <button id="btnA2bQuizPrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${list.length} 題</span>
+              <button id="btnA2bQuizNext" class="act-btn primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+            </div>
+          `;
+        }
+
+        /* =========================================================
+         * 13. 事件綁定與活動切換
          * ======================================================= */
         const TAB_ACTIVITY = {
           q5: 1,
@@ -2970,6 +3601,12 @@
           a2_q2_2: 2,
           a2_try: 2,
           a2_quiz: 2,
+          a2b_q3: 3,
+          a2b_try: 3,
+          a2b_q4: 3,
+          a2b_q5: 3,
+          a2b_q6: 3,
+          a2b_quiz: 3,
         };
 
         function switchTab(tab) {
@@ -2977,8 +3614,8 @@
           state.activity = act;
           state.lastTabByAct[act] = tab;
           state.tab = tab;
-          if (state.ruleModalOpen) {
-            state.ruleModalOpen = false;
+          if (state.ruleModalMode) {
+            state.ruleModalMode = null;
             renderRuleModal();
           }
           SupportAudio.stop();
@@ -2998,11 +3635,13 @@
           renderCheatDrawer();
           if (tab === "quiz") renderQuiz();
           if (tab === "a2_quiz") renderA2Quiz();
+          if (tab === "a2b_quiz") renderA2bQuiz();
         }
 
         function switchActivity(act) {
           if (state.activity === act) return;
-          const targetTab = state.lastTabByAct[act] || (act === 2 ? "a2_q1_1" : "q5");
+          const fallbackTabs = { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3" };
+          const targetTab = state.lastTabByAct[act] || fallbackTabs[act] || "q5";
           switchTab(targetTab);
         }
 
@@ -3078,7 +3717,7 @@
               state[key] = 0;
               if (prefix === "q5") {
                 state.q5Extra = null;
-                state.ruleModalOpen = false;
+                state.ruleModalMode = null;
                 renderRuleModal();
               }
               if (prefix === "q6") state.q6Extra = false;
@@ -3104,7 +3743,7 @@
             playSfx("click");
             const mode = q5ex.getAttribute("data-q5extra");
             if (mode === "rule") {
-              state.ruleModalOpen = !state.ruleModalOpen;
+              state.ruleModalMode = state.ruleModalMode === "addsub" ? null : "addsub";
               renderRuleModal();
             } else {
               state.q5Extra = state.q5Extra === mode ? null : mode;
@@ -3183,6 +3822,16 @@
             playSfx("click");
             state.a2Extras[tabId] = !state.a2Extras[tabId];
             renderA2Lesson(tabId);
+            return;
+          }
+
+          const rbtn = e.target.closest("[data-a2rule]");
+          if (rbtn) {
+            const mode = rbtn.getAttribute("data-a2rule");
+            playSfx("click");
+            state.ruleModalMode = state.ruleModalMode === mode ? null : mode;
+            renderRuleModal();
+            renderA2Lesson(state.tab);
           }
         }
 
@@ -3190,41 +3839,63 @@
           document.getElementById(`panel-${tabId}`).addEventListener("click", handleA2LessonClick);
         });
 
-        // 活動 1：⑧ 事件委託
-        document.getElementById("panel-q8").addEventListener("click", (e) => {
-          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
-          const grp = e.target.closest("[data-q8-grp]");
-          if (grp) {
-            playSfx("click");
-            SupportAudio.stop();
-            state.q8GroupIdx = Number(grp.getAttribute("data-q8-grp"));
-            state.q8Underline = false;
-            state.q8Solved = false;
-            state.q8Story = false;
-            renderQ8();
-            return;
-          }
-          const act = e.target.closest("[data-q8act]");
-          if (act) {
-            const cmd = act.getAttribute("data-q8act");
-            if (cmd === "underline") {
+        // 活動 1 ⑧ & 活動 3 ⑥ 算式比一比共用事件委託
+        function bindCompareStageEvents({ panelId, attrPrefix, grpKey, ulKey, solKey, storyKey, renderFn }) {
+          document.getElementById(panelId).addEventListener("click", (e) => {
+            if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+            const grp = e.target.closest(`[data-${attrPrefix}-grp]`);
+            if (grp) {
               playSfx("click");
-              state.q8Underline = !state.q8Underline;
-            } else if (cmd === "solve") {
-              playSfx("ok");
-              state.q8Underline = true;
-              state.q8Solved = true;
-            } else if (cmd === "story") {
-              playSfx("click");
-              state.q8Story = !state.q8Story;
-            } else if (cmd === "reset") {
-              playSfx("click");
-              state.q8Underline = false;
-              state.q8Solved = false;
-              state.q8Story = false;
+              SupportAudio.stop();
+              state[grpKey] = Number(grp.getAttribute(`data-${attrPrefix}-grp`));
+              state[ulKey] = false;
+              state[solKey] = false;
+              state[storyKey] = false;
+              renderFn();
+              return;
             }
-            renderQ8();
-          }
+            const act = e.target.closest(`[data-${attrPrefix}act]`);
+            if (act) {
+              const cmd = act.getAttribute(`data-${attrPrefix}act`);
+              if (cmd === "underline") {
+                playSfx("click");
+                state[ulKey] = !state[ulKey];
+              } else if (cmd === "solve") {
+                playSfx("ok");
+                state[ulKey] = true;
+                state[solKey] = true;
+              } else if (cmd === "story") {
+                playSfx("click");
+                state[storyKey] = !state[storyKey];
+              } else if (cmd === "reset") {
+                playSfx("click");
+                state[ulKey] = false;
+                state[solKey] = false;
+                state[storyKey] = false;
+              }
+              renderFn();
+            }
+          });
+        }
+
+        bindCompareStageEvents({
+          panelId: "panel-q8",
+          attrPrefix: "q8",
+          grpKey: "q8GroupIdx",
+          ulKey: "q8Underline",
+          solKey: "q8Solved",
+          storyKey: "q8Story",
+          renderFn: renderQ8,
+        });
+
+        bindCompareStageEvents({
+          panelId: "panel-a2b_q6",
+          attrPrefix: "a2bq6",
+          grpKey: "a2bQ6GroupIdx",
+          ulKey: "a2bQ6Underline",
+          solKey: "a2bQ6Solved",
+          storyKey: "a2bQ6Story",
+          renderFn: renderA2bQ6,
         });
 
         // 共用 B 路線互動處理
@@ -3499,17 +4170,135 @@
           }
         });
 
-        // 重點規則彈窗控制
+        // 活動 3 挑戰區事件委託
+        document.getElementById("panel-a2b_quiz").addEventListener("click", (e) => {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          if (
+            handleRouteBClick(e, {
+              list: A2B_QUIZ_B,
+              idxKey: "a2bBIdx",
+              hintKey: "a2bBHintOpen",
+              ansKey: "a2bBAnswers",
+              prefix: "b3",
+              renderFn: renderA2bQuiz,
+            })
+          ) {
+            return;
+          }
+
+          const qdot = e.target.closest("[data-a2bqdot]");
+          if (qdot) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a2bQuizIdx = Number(qdot.getAttribute("data-a2bqdot"));
+            state.a2bQuizTrapOpen = false;
+            renderA2bQuiz();
+            return;
+          }
+          const qstep = e.target.closest('[data-pstep^="a2bquiz:"]');
+          if (qstep) {
+            const val = Number(qstep.getAttribute("data-pstep").split(":")[1]);
+            state.a2bQuizSteps[state.a2bQuizIdx] = val;
+            playSfx(val === 4 ? "ok" : "click");
+            renderA2bQuiz();
+            return;
+          }
+          const qnav = e.target.closest('[data-pnav^="a2bquiz:"]');
+          if (qnav) {
+            const act = qnav.getAttribute("data-pnav").split(":")[1];
+            const cur = state.a2bQuizSteps[state.a2bQuizIdx] || 0;
+            if (act === "prev" && cur > 0) {
+              playSfx("click");
+              state.a2bQuizSteps[state.a2bQuizIdx] = cur - 1;
+            } else if (act === "next" && cur < 4) {
+              const nextVal = cur + 1;
+              state.a2bQuizSteps[state.a2bQuizIdx] = nextVal;
+              playSfx(nextVal === 4 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state.a2bQuizSteps[state.a2bQuizIdx] = 4;
+            } else if (act === "reset") {
+              playSfx("click");
+              state.a2bQuizSteps[state.a2bQuizIdx] = 0;
+              state.a2bQuizTrapOpen = false;
+            }
+            renderA2bQuiz();
+            return;
+          }
+          if (e.target.closest('[data-qtrap="a2bquiz"]')) {
+            playSfx("click");
+            state.a2bQuizTrapOpen = !state.a2bQuizTrapOpen;
+            renderA2bQuiz();
+            return;
+          }
+          const qcmp = e.target.closest("[data-a2bqcmp]");
+          if (qcmp) {
+            const cmd = qcmp.getAttribute("data-a2bqcmp");
+            const cur = state.a2bQuizCmp[state.a2bQuizIdx] || { underline: false, solved: false };
+            if (cmd === "underline") {
+              playSfx("click");
+              state.a2bQuizCmp[state.a2bQuizIdx] = { underline: !cur.underline, solved: cur.solved };
+            } else if (cmd === "solve") {
+              playSfx("ok");
+              state.a2bQuizCmp[state.a2bQuizIdx] = { underline: true, solved: true };
+            } else if (cmd === "reset") {
+              playSfx("click");
+              state.a2bQuizCmp[state.a2bQuizIdx] = { underline: false, solved: false };
+            }
+            renderA2bQuiz();
+            return;
+          }
+          if (e.target.id === "btnA2bQuizPrev" && state.a2bQuizIdx > 0) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a2bQuizIdx--;
+            state.a2bQuizTrapOpen = false;
+            renderA2bQuiz();
+            return;
+          }
+          if (e.target.id === "btnA2bQuizNext" && state.a2bQuizIdx < A2B_QUIZ_GENERAL.length - 1) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a2bQuizIdx++;
+            state.a2bQuizTrapOpen = false;
+            renderA2bQuiz();
+            return;
+          }
+          if (e.target.id === "btnResetA2bQuiz") {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a2bQuizIdx = 0;
+            state.a2bQuizSteps = {};
+            state.a2bQuizCmp = {};
+            state.a2bQuizTrapOpen = false;
+            renderA2bQuiz();
+          }
+        });
+
+        // 重點規則彈窗控制（依活動動態切換加減／乘除文案）
+        const RULE_TEXTS = {
+          addsub:
+            '在加減混合的算式中，如果<span style="color:#86198f;">有括號時，就先算括號</span>的部分；<br />如果<span style="color:#86198f;">沒有括號，就由左而右</span>一步一步算。',
+          muldiv:
+            '在乘除混合的算式中，如果<span style="color:#86198f;">有括號時，就先算括號</span>的部分，<br />如果<span style="color:#86198f;">沒有括號，就由左而右</span>一步一步算。',
+        };
         const ruleModal = document.getElementById("ruleModal");
+        const ruleModalText = document.getElementById("ruleModalText");
         function renderRuleModal() {
+          state.ruleModalOpen = Boolean(state.ruleModalMode);
+          if (state.ruleModalMode && RULE_TEXTS[state.ruleModalMode]) {
+            ruleModalText.innerHTML = RULE_TEXTS[state.ruleModalMode];
+          }
           ruleModal.classList.toggle("open", state.ruleModalOpen);
         }
         function closeRuleModal() {
-          if (!state.ruleModalOpen) return;
+          if (!state.ruleModalMode) return;
           playSfx("click");
-          state.ruleModalOpen = false;
+          state.ruleModalMode = null;
           renderRuleModal();
-          renderQ5();
+          if (state.tab === "q5") renderQ5();
+          if (state.tab === "a2b_q3") renderA2Lesson("a2b_q3");
         }
         document.getElementById("btnCloseRule").addEventListener("click", closeRuleModal);
         ruleModal.addEventListener("click", (e) => {
@@ -3529,7 +4318,13 @@
           SupportAudio.stop();
           state.modeB = !state.modeB;
           syncVerDot();
-          if (state.activity === 2) {
+          if (state.activity === 3) {
+            if (state.tab !== "a2b_quiz") {
+              switchTab("a2b_quiz");
+            } else {
+              renderA2bQuiz();
+            }
+          } else if (state.activity === 2) {
             if (state.tab !== "a2_quiz") {
               switchTab("a2_quiz");
             } else {
@@ -3554,6 +4349,8 @@
         renderQuiz();
         Object.keys(A2_LESSONS).forEach(renderA2Lesson);
         renderA2Quiz();
+        renderA2bQ6();
+        renderA2bQuiz();
       })();
     </script>
   </body>
