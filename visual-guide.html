@@ -951,6 +951,7 @@
       </main>
     </div>
 
+    <script src="p106-diagrams.js"></script>
     <script>
       (() => {
         "use strict";
@@ -958,12 +959,15 @@
         const state = {
           tab: "box",
           sfxOn: true,
-          // 分頁 1：神秘紙箱（預設納入活動二全 9 題 + 活動一 3 題）
-          boxGroup: "a2a",
-          boxId: "a2_q1_1",
+          // 分頁 1：神秘紙箱（預設進入活動二 P.106–107 圖解）
+          boxGroup: "a2b",
+          boxId: "a2b_q3",
           boxVariants: {},
           boxStep: 1, // 1=神秘紙箱, 2=打開變括號, 3=搭電梯算完
           boxOmitParen: false,
+          boxCmpGroupIdx: 0,
+          boxCmpUnderline: false,
+          boxCmpSolved: false,
           // 分頁 2：括號開關
           toggleIdx: 0,
           toggleOn: false,
@@ -1020,8 +1024,8 @@
          * 分頁 1：📦 神秘紙箱（納入活動二全 9 題 ＋ 活動一 3 題）
          * ======================================================= */
         const BOX_GROUPS = [
+          { key: "a2b", label: "活動 2｜P.106–107 🖼️" },
           { key: "a2a", label: "活動 2｜P.104–105" },
-          { key: "a2b", label: "活動 2｜P.106–107" },
           { key: "a1", label: "活動 1｜P.102–103" },
         ];
 
@@ -1310,6 +1314,13 @@
             ],
           },
           {
+            id: "a2b_q6",
+            group: "a2b",
+            btnLabel: "⑥ 算式比一比",
+            type: "compare",
+            story: "下面兩個算式算出來的答案會相同嗎？用圖解看一看，差一個括號差多少！",
+          },
+          {
             id: "q5",
             group: "a1",
             btnLabel: "⑤ 買水與熱狗",
@@ -1425,13 +1436,71 @@
 
         function renderBoxPanel() {
           const activeCase = getActiveBoxCase();
-          const bc = getActiveBoxConfig(activeCase);
-          const s = state.boxStep;
-          const omit = Boolean(bc.canOmitParen && state.boxOmitParen);
           const groupCases = BOX_CASES.filter((c) => c.group === state.boxGroup);
 
           const backBtn = document.getElementById("btnBackLesson");
           if (backBtn) backBtn.href = `index.html?tab=${activeCase.id}`;
+
+          const headerControlsHtml = `
+            <div class="stage-head">
+              <span class="stage-title">📦 神秘紙箱：先想清楚誰要放哪裡，再決定要不要括號！</span>
+              <span class="stage-sub">每一題都能用「實物圖解＋神秘紙箱」看懂</span>
+            </div>
+            <div>
+              <div class="act-switch" role="tablist" aria-label="單元活動切換">
+                ${BOX_GROUPS.map(
+                  (g) =>
+                    `<button class="act-switch-btn ${g.key === state.boxGroup ? "active" : ""}" type="button" data-box-group="${g.key}">${g.label}</button>`
+                ).join("")}
+              </div>
+            </div>
+            <div class="pill-row">
+              ${groupCases
+                .map(
+                  (c) =>
+                    `<button class="pick-btn ${c.id === activeCase.id ? "active" : ""}" type="button" data-box-id="${c.id}">${c.btnLabel}</button>`
+                )
+                .join("")}
+            </div>
+          `;
+
+          if (activeCase.type === "compare") {
+            const cmpGroups = window.P106Diagrams ? window.P106Diagrams.COMPARE_GROUPS : [];
+            const cmpBtnsHtml = cmpGroups
+              .map(
+                (g, i) =>
+                  `<button class="strat-btn ${i === state.boxCmpGroupIdx ? "active" : ""}" type="button" data-box-cmp-grp="${i}">${g.label}</button>`
+              )
+              .join("");
+            const cmpDiagramHtml = window.P106Diagrams
+              ? window.P106Diagrams.renderCompareDiagram({
+                  groupIdx: state.boxCmpGroupIdx,
+                  underline: state.boxCmpUnderline,
+                  solved: state.boxCmpSolved,
+                })
+              : "";
+
+            document.getElementById("panel-box").innerHTML = `
+              <div class="card">
+                ${headerControlsHtml}
+                <div class="story-banner">📖 ${activeCase.story}</div>
+                <div class="strategy-switch">${cmpBtnsHtml}</div>
+                <div class="box-stage" style="padding:16px;">${cmpDiagramHtml}</div>
+                <div class="ctrl-bar">
+                  <div class="btn-group">
+                    <button class="act-btn danger ${state.boxCmpUnderline ? "active" : ""}" type="button" data-box-cmp-act="underline">🔴 圈出先算</button>
+                    <button class="act-btn primary" type="button" data-box-cmp-act="solve">⚡ 揭曉答案與長條</button>
+                    <button class="act-btn" type="button" data-box-cmp-act="reset">↺ 重設</button>
+                  </div>
+                </div>
+              </div>
+            `;
+            return;
+          }
+
+          const bc = getActiveBoxConfig(activeCase);
+          const s = state.boxStep;
+          const omit = Boolean(bc.canOmitParen && state.boxOmitParen);
 
           const chipHtml = activeCase.chipBar
             ? `<div class="chip-bar"><span class="chip-pill">🏷️ ${activeCase.chipBar}</span></div>`
@@ -1447,6 +1516,16 @@
                    .join("")}
                </div>`
             : "";
+
+          const diagramHtml =
+            activeCase.group === "a2b" && window.P106Diagrams
+              ? window.P106Diagrams.renderWordDiagram({
+                  id: activeCase.id,
+                  variant: bc.key || "default",
+                  phase: s === 1 ? 0 : s === 2 ? 1 : 3,
+                  omitParen: omit,
+                })
+              : "";
 
           const posBadgeHtml =
             bc.boxPos === "left"
@@ -1464,6 +1543,7 @@
                 ? `<span class="mystery-box">${bc.boxName}</span><span>${bc.op}</span><span class="total-left-pill">${bc.otherIcon}</span>`
                 : `<span class="total-left-pill">${bc.otherIcon}</span><span>${bc.op}</span><span class="mystery-box">${bc.boxName}</span>`;
             stageHtml = `
+              ${diagramHtml}
               ${posBadgeHtml}
               <div class="math-big">${rowHtml}</div>
               <div class="strip-card warn">${bc.step1Note}</div>
@@ -1477,6 +1557,7 @@
               ? `<div class="strip-card ok">✂️ 括號拆掉了！因為在最左邊，由左而右先算的還是 <b>${bc.innerExpr}</b>，寫成 <b>${bc.noParenExpr}</b> 也完全正確！</div>`
               : `<div class="strip-card warn">${bc.step2Note}</div>`;
             stageHtml = `
+              ${diagramHtml}
               ${posBadgeHtml}
               <div class="math-big">${rowHtml}</div>
               ${noteHtml}
@@ -1491,6 +1572,7 @@
                 ? `<span>＝</span><span class="calc-pop">${bc.innerVal}</span><span class="drop-keep drop-anim">${bc.keepOther} <span class="elevator-badge">⬇️ 搭電梯降落</span></span>`
                 : `<span>＝</span><span class="drop-keep drop-anim">${bc.keepOther} <span class="elevator-badge">⬇️ 原位照抄不搬家！</span></span><span class="calc-pop">${bc.innerVal}</span>`;
             stageHtml = `
+              ${diagramHtml}
               ${posBadgeHtml}
               <div class="math-big">${line1}</div>
               <div class="math-big">${line2}</div>
@@ -1518,26 +1600,7 @@
 
           document.getElementById("panel-box").innerHTML = `
             <div class="card">
-              <div class="stage-head">
-                <span class="stage-title">📦 神秘紙箱：先想清楚誰要放哪裡，再決定要不要括號！</span>
-                <span class="stage-sub">每一題都能用「大架構＋神秘紙箱」看懂</span>
-              </div>
-              <div>
-                <div class="act-switch" role="tablist" aria-label="單元活動切換">
-                  ${BOX_GROUPS.map(
-                    (g) =>
-                      `<button class="act-switch-btn ${g.key === state.boxGroup ? "active" : ""}" type="button" data-box-group="${g.key}">${g.label}</button>`
-                  ).join("")}
-                </div>
-              </div>
-              <div class="pill-row">
-                ${groupCases
-                  .map(
-                    (c) =>
-                      `<button class="pick-btn ${c.id === activeCase.id ? "active" : ""}" type="button" data-box-id="${c.id}">${c.btnLabel}</button>`
-                  )
-                  .join("")}
-              </div>
+              ${headerControlsHtml}
               ${chipHtml}
               <div class="story-banner">📖 ${activeCase.story}</div>
               ${variantsHtml}
@@ -2050,6 +2113,33 @@
           if (e.target.id === "btnToggleOmit") {
             playSfx("click");
             state.boxOmitParen = !state.boxOmitParen;
+            renderBoxPanel();
+            return;
+          }
+          const bcmpGrp = e.target.closest("[data-box-cmp-grp]");
+          if (bcmpGrp) {
+            playSfx("click");
+            state.boxCmpGroupIdx = Number(bcmpGrp.getAttribute("data-box-cmp-grp"));
+            state.boxCmpUnderline = false;
+            state.boxCmpSolved = false;
+            renderBoxPanel();
+            return;
+          }
+          const bcmpAct = e.target.closest("[data-box-cmp-act]");
+          if (bcmpAct) {
+            const cmd = bcmpAct.getAttribute("data-box-cmp-act");
+            if (cmd === "underline") {
+              playSfx("click");
+              state.boxCmpUnderline = !state.boxCmpUnderline;
+            } else if (cmd === "solve") {
+              playSfx("ok");
+              state.boxCmpUnderline = true;
+              state.boxCmpSolved = true;
+            } else if (cmd === "reset") {
+              playSfx("click");
+              state.boxCmpUnderline = false;
+              state.boxCmpSolved = false;
+            }
             renderBoxPanel();
             return;
           }

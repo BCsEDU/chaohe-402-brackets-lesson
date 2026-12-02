@@ -1272,6 +1272,7 @@
       </div>
     </div>
 
+    <script src="p106-diagrams.js"></script>
     <script>
       (() => {
         "use strict";
@@ -1349,6 +1350,14 @@
           a2bBIdx: 0,
           a2bBHintOpen: false,
           a2bBAnswers: {},
+          // P.106–107 互動圖解展開狀態
+          a2DiagramOpen: {
+            a2b_q3: false,
+            a2b_try: false,
+            a2b_q4: false,
+            a2b_q5: false,
+            a2b_q6: false,
+          },
         };
 
         /* =========================================================
@@ -2084,6 +2093,20 @@
                </div>`
             : "";
 
+          const compareDiagramHtml =
+            attrPrefix === "a2bq6" && state.a2DiagramOpen.a2b_q6 && window.P106Diagrams
+              ? `<div class="card" style="margin-bottom:14px;">${window.P106Diagrams.renderCompareDiagram({
+                  groupIdx,
+                  underline,
+                  solved,
+                })}</div>`
+              : "";
+
+          const compareDiagBtnHtml =
+            attrPrefix === "a2bq6" && window.P106Diagrams
+              ? `<button class="act-btn ${state.a2DiagramOpen.a2b_q6 ? "primary" : ""}" type="button" data-a2bq6act="diagram">🖼️ ${state.a2DiagramOpen.a2b_q6 ? "收合圖解" : "看互動圖解"}</button>`
+              : "";
+
           document.getElementById(panelId).innerHTML = `
             <div class="card q-card">
               <div class="q-row">
@@ -2095,6 +2118,8 @@
               </div>
               <div class="grp-row">${grpBtns}</div>
             </div>
+
+            ${compareDiagramHtml}
 
             <div class="dual-cards">
               <div class="formula-card left-card">
@@ -2114,6 +2139,7 @@
                 <button class="act-btn danger ${underline ? "active" : ""}" type="button" data-${attrPrefix}act="underline">🔴 畫先算底線</button>
                 <button class="act-btn primary" type="button" data-${attrPrefix}act="solve">⚡ 逐次減項揭曉</button>
                 <button class="act-btn amber ${story ? "active" : ""}" type="button" data-${attrPrefix}act="story">📖 生活故事</button>
+                ${compareDiagBtnHtml}
                 <button class="act-btn" type="button" data-${attrPrefix}act="reset">↺ 重設</button>
               </div>
             </div>
@@ -2898,6 +2924,8 @@
           },
         };
 
+        const P106_WORD_DIAGRAM_TABS = new Set(["a2b_q3", "a2b_try", "a2b_q4", "a2b_q5"]);
+
         function renderA2Lesson(tabId) {
           const cfg = A2_LESSONS[tabId];
           if (!cfg) return;
@@ -2923,7 +2951,14 @@
                </div>`
             : "";
 
+          const hasWordDiag = P106_WORD_DIAGRAM_TABS.has(tabId) && window.P106Diagrams;
+          const diagOpen = Boolean(state.a2DiagramOpen[tabId]);
           const extraBtns = [];
+          if (hasWordDiag) {
+            extraBtns.push(
+              `<button class="act-btn ${diagOpen ? "primary" : ""}" type="button" data-a2diag="${tabId}">🖼️ ${diagOpen ? "收合圖解" : "看互動圖解"}</button>`
+            );
+          }
           if (cfg.extraToggle) {
             extraBtns.push(
               `<button class="act-btn ${cfg.extraToggle.btnStyle} ${extraOpen ? "active" : ""}" type="button" data-a2extra="${tabId}">${cfg.extraToggle.btnLabel}</button>`
@@ -2936,6 +2971,17 @@
             );
           }
           const extraBtnHtml = extraBtns.join("");
+
+          const diagPhase = step === 0 ? 0 : step === 1 ? 2 : 3;
+          const diagHtml =
+            hasWordDiag && diagOpen
+              ? `<div class="card" style="margin-bottom:14px;">${window.P106Diagrams.renderWordDiagram({
+                  id: tabId,
+                  variant: activeVarKey || "default",
+                  phase: diagPhase,
+                  omitParen: false,
+                })}</div>`
+              : "";
 
           const extraStripHtml =
             cfg.extraToggle && extraOpen
@@ -2965,6 +3011,7 @@
               ${chipHtml}
               ${switchHtml}
             </div>
+            ${diagHtml}
             ${buildDualCardsHtml({ step, ...dualData })}
             ${buildStepControls(tabId, step, extraBtnHtml)}
             ${extraStripHtml}
@@ -3623,6 +3670,7 @@
           "a2b_try",
           "a2b_q4",
           "a2b_q5",
+          "a2b_q6",
         ]);
 
         function syncVisualGuideHref(tab) {
@@ -3839,6 +3887,15 @@
             return;
           }
 
+          const diagbtn = e.target.closest("[data-a2diag]");
+          if (diagbtn) {
+            const tabId = diagbtn.getAttribute("data-a2diag");
+            playSfx("click");
+            state.a2DiagramOpen[tabId] = !state.a2DiagramOpen[tabId];
+            renderA2Lesson(tabId);
+            return;
+          }
+
           const exbtn = e.target.closest("[data-a2extra]");
           if (exbtn) {
             const tabId = exbtn.getAttribute("data-a2extra");
@@ -3890,6 +3947,9 @@
               } else if (cmd === "story") {
                 playSfx("click");
                 state[storyKey] = !state[storyKey];
+              } else if (cmd === "diagram" && attrPrefix === "a2bq6") {
+                playSfx("click");
+                state.a2DiagramOpen.a2b_q6 = !state.a2DiagramOpen.a2b_q6;
               } else if (cmd === "reset") {
                 playSfx("click");
                 state[ulKey] = false;
