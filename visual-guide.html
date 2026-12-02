@@ -943,7 +943,7 @@
           <div class="card">
             <div class="quiz-top">
               <div id="gameDots" class="q-dots"></div>
-              <div id="gameScorePill" class="score-pill">已過關 0 / 8 題</div>
+              <div id="gameScorePill" class="score-pill">已過關 0 / 10 題</div>
             </div>
             <div id="gameBody"></div>
           </div>
@@ -952,6 +952,7 @@
     </div>
 
     <script src="p106-diagrams.js"></script>
+    <script src="p108-diagrams.js"></script>
     <script>
       (() => {
         "use strict";
@@ -959,9 +960,9 @@
         const state = {
           tab: "box",
           sfxOn: true,
-          // 分頁 1：神秘紙箱（預設進入活動二 P.106–107 圖解）
-          boxGroup: "a2b",
-          boxId: "a2b_q3",
+          // 分頁 1：神秘紙箱（預設進入活動 3 P.108–109 圖解）
+          boxGroup: "a3",
+          boxId: "a3_q1_1",
           boxVariants: {},
           boxStep: 1, // 1=神秘紙箱, 2=打開變括號, 3=搭電梯算完
           boxOmitParen: false,
@@ -1024,12 +1025,171 @@
          * 分頁 1：📦 神秘紙箱（納入活動二全 9 題 ＋ 活動一 3 題）
          * ======================================================= */
         const BOX_GROUPS = [
+          { key: "a3", label: "活動 3｜P.108–109 🖼️" },
           { key: "a2b", label: "活動 2｜P.106–107 🖼️" },
           { key: "a2a", label: "活動 2｜P.104–105" },
           { key: "a1", label: "活動 1｜P.102–103" },
         ];
 
         const BOX_CASES = [
+          {
+            id: "a3_q1_1",
+            group: "a3",
+            btnLabel: "①(1) 動物園買票",
+            chipBar: "學生票一張 30 元｜成人票一張 60 元",
+            story: "品妍和爸爸、媽媽共三人去動物園玩。爸爸買了 1 張學生票和 2 張成人票，共要付多少元？",
+            boxPos: "right",
+            otherIcon: "🎫 學生票 30 元",
+            keepOther: "30 ＋",
+            op: "＋",
+            boxName: "📦 2 張成人票幾元",
+            innerExpr: "60 × 2",
+            innerVal: "120",
+            ans: "150",
+            unit: "元",
+            canOmitParen: true,
+            mulPriority: true,
+            noParenExpr: "30 ＋ 60 × 2",
+            step1Note: "💡 1 張學生票 30 元放左邊，加上右邊「2 張成人票幾元」的神秘紙箱！",
+            step2Note: "📦 紙箱打開變 ( 60 × 2 )！因為同時有加和乘時乘法本來就先算，這題括號也可以拆掉喔！",
+          },
+          {
+            id: "a3_q1_2",
+            group: "a3",
+            btnLabel: "①(2) 冰淇淋找錢",
+            chipBar: "冰淇淋一個 65 元",
+            story: "爸爸給品妍一張 500 元鈔票，買了 3 個冰淇淋後，會找回多少元？",
+            boxPos: "right",
+            otherIcon: "💵 付 500 元",
+            keepOther: "500 －",
+            op: "－",
+            boxName: "📦 3 個冰淇淋幾元",
+            innerExpr: "65 × 3",
+            innerVal: "195",
+            ans: "305",
+            unit: "元",
+            canOmitParen: true,
+            mulPriority: true,
+            noParenExpr: "500 － 65 × 3",
+            step1Note: "💡 付出去的「500 元」一定要站最左邊！再減掉右邊「3 個冰淇淋幾元」的紙箱。",
+            step2Note: "📦 紙箱打開變 ( 65 × 3 )，因為減和乘在一起時先算乘法，括號可省略寫成 500 － 65 × 3！",
+          },
+          {
+            id: "a3_try",
+            group: "a3",
+            btnLabel: "做做看 紀念T恤",
+            story: "每件紀念 T 恤 249 元，媽媽買了 3 件，付了一張 1000 元鈔票後，可以找回幾元？",
+            boxPos: "right",
+            otherIcon: "💵 付 1000 元",
+            keepOther: "1000 －",
+            op: "－",
+            boxName: "📦 3 件 T 恤幾元",
+            innerExpr: "249 × 3",
+            innerVal: "747",
+            ans: "253",
+            unit: "元",
+            canOmitParen: true,
+            mulPriority: true,
+            noParenExpr: "1000 － 249 × 3",
+            step1Note: "💡 付出去的「1000 元」站最左邊，減掉右邊「3 件 T 恤幾元」的紙箱！",
+            step2Note: "📦 乘法本來就比減法先算，所以拆掉括號寫成 1000 － 249 × 3 完全正確！",
+          },
+          {
+            id: "a3_q1_3",
+            group: "a3",
+            btnLabel: "①(3) 便當和果汁",
+            chipBar: "鮭魚便當 85 元｜果汁 30 元",
+            story: "中午吃飯，媽媽買了 3 個相同的鮭魚便當和 3 瓶相同的果汁，一共花了多少元？",
+            variants: [
+              {
+                key: "qiqi",
+                label: "👦 奇奇｜分開算（雙紙箱・可省括號）",
+                boxPos: "both",
+                boxName1: "📦 3 個便當幾元",
+                op: "＋",
+                boxName2: "📦 3 瓶果汁幾元",
+                innerExpr1: "85 × 3",
+                innerExpr2: "30 × 3",
+                innerVal1: "255",
+                innerVal2: "90",
+                ans: "345",
+                unit: "元",
+                canOmitParen: true,
+                mulPriority: true,
+                noParenExpr: "85 × 3 ＋ 30 × 3",
+                step1Note: "💡 奇奇分兩個紙箱算：左邊算「3 個便當」，右邊算「3 瓶果汁」，再加起來！",
+                step2Note: "📦 兩邊都是乘法！因為先乘後加，兩個括號都可以拆掉寫成 85 × 3 ＋ 30 × 3！",
+              },
+              {
+                key: "nini",
+                label: "👧 妮妮｜先配套餐（必留括號）",
+                boxPos: "left",
+                boxName: "📦 1 份便當＋果汁幾元",
+                op: "×",
+                otherIcon: "🎁 買 3 份",
+                keepOther: "× 3",
+                innerExpr: "85 ＋ 30",
+                innerVal: "115",
+                ans: "345",
+                unit: "元",
+                canOmitParen: false,
+                step1Note: "💡 妮妮先把「1 個便當＋1 瓶果汁」裝進紙箱當成 1 份套餐，再乘以 3 份！",
+                step2Note: "🚨 紙箱裡是加法 ( 85 ＋ 30 )！如果拆掉括號會變成先算 30 × 3（只買 1 便當＋3 果汁），絕對不能省！",
+              },
+            ],
+          },
+          {
+            id: "a3_q1_4",
+            group: "a3",
+            btnLabel: "①(4) 鑰匙圈特價",
+            chipBar: "原價一個 69 元｜今日特價一個 54 元",
+            story: "今天鑰匙圈特價，品妍買了 4 個，今天買鑰匙圈花的錢比用原價買省了多少元？",
+            variants: [
+              {
+                key: "one",
+                label: "👧 課本解法｜先算 1 個省幾元（必留括號）",
+                boxPos: "left",
+                boxName: "📦 1 個省幾元",
+                op: "×",
+                otherIcon: "🎁 買 4 個",
+                keepOther: "× 4",
+                innerExpr: "69 － 54",
+                innerVal: "15",
+                ans: "60",
+                unit: "元",
+                canOmitParen: false,
+                step1Note: "💡 先算出「1 個便宜幾元」放紙箱裡，買了 4 個再乘以 4！",
+                step2Note: "🚨 紙箱裡是減法 ( 69 － 54 )！想先算減法再乘以 4，括號一定要留著！",
+              },
+              {
+                key: "total",
+                label: "👦 另法｜分開算 4 個原價和特價（雙紙箱）",
+                boxPos: "both",
+                boxName1: "📦 原價 4 個幾元",
+                op: "－",
+                boxName2: "📦 特價 4 個幾元",
+                innerExpr1: "69 × 4",
+                innerExpr2: "54 × 4",
+                innerVal1: "276",
+                innerVal2: "216",
+                ans: "60",
+                unit: "元",
+                canOmitParen: true,
+                mulPriority: true,
+                noParenExpr: "69 × 4 － 54 × 4",
+                step1Note: "💡 也可以先算「4 個原價」與「4 個特價」，兩個紙箱相減！",
+                step2Note: "📦 兩邊都是乘法！先乘後減，括號可以拆掉寫成 69 × 4 － 54 × 4！",
+              },
+            ],
+          },
+          {
+            id: "a3_q2",
+            group: "a3",
+            btnLabel: "② 算式比一比",
+            type: "compare",
+            compareLib: "p108",
+            story: "下面兩個算式算出來的答案會相同嗎？用 3 關順序＋圖解長條一看就懂！",
+          },
           {
             id: "a2_q1_1",
             group: "a2a",
@@ -1465,15 +1625,16 @@
           `;
 
           if (activeCase.type === "compare") {
-            const cmpGroups = window.P106Diagrams ? window.P106Diagrams.COMPARE_GROUPS : [];
+            const cmpLib = activeCase.compareLib === "p108" ? window.P108Diagrams : window.P106Diagrams;
+            const cmpGroups = cmpLib ? cmpLib.COMPARE_GROUPS : [];
             const cmpBtnsHtml = cmpGroups
               .map(
                 (g, i) =>
                   `<button class="strat-btn ${i === state.boxCmpGroupIdx ? "active" : ""}" type="button" data-box-cmp-grp="${i}">${g.label}</button>`
               )
               .join("");
-            const cmpDiagramHtml = window.P106Diagrams
-              ? window.P106Diagrams.renderCompareDiagram({
+            const cmpDiagramHtml = cmpLib
+              ? cmpLib.renderCompareDiagram({
                   groupIdx: state.boxCmpGroupIdx,
                   underline: state.boxCmpUnderline,
                   solved: state.boxCmpSolved,
@@ -1517,27 +1678,83 @@
                </div>`
             : "";
 
-          const diagramHtml =
+          const diagLib =
             activeCase.group === "a2b" && window.P106Diagrams
-              ? window.P106Diagrams.renderWordDiagram({
-                  id: activeCase.id,
-                  variant: bc.key || "default",
-                  phase: s === 1 ? 0 : s === 2 ? 1 : 3,
-                  omitParen: omit,
-                })
-              : "";
+              ? window.P106Diagrams
+              : activeCase.group === "a3" && window.P108Diagrams
+              ? window.P108Diagrams
+              : null;
+          const diagramHtml = diagLib
+            ? diagLib.renderWordDiagram({
+                id: activeCase.id,
+                variant: bc.key || "default",
+                phase: s === 1 ? 0 : s === 2 ? 1 : 3,
+                omitParen: omit,
+              })
+            : "";
 
-          const posBadgeHtml =
-            bc.boxPos === "left"
-              ? `<span class="pos-badge left">⬅️ 紙箱在最左邊｜由左而右原本就會先算（括號可省略）</span>`
-              : `<span class="pos-badge right">➡️ 紙箱在右邊｜為了讓它先算，一定要留紅括號 (　)</span>`;
+          let posBadgeHtml = "";
+          if (bc.boxPos === "both") {
+            posBadgeHtml = `<span class="pos-badge left">✨ 兩邊都是乘法先算！拆掉括號照樣先算乘法（括號可省略）</span>`;
+          } else if (bc.boxPos === "right" && bc.canOmitParen) {
+            posBadgeHtml = `<span class="pos-badge left">✨ 乘法天生自帶先算！就算在右邊，括號也可以省略</span>`;
+          } else if (bc.boxPos === "left" && !bc.canOmitParen) {
+            posBadgeHtml = `<span class="pos-badge right">⚠️ 想先算加／減再乘，就算在左邊也一定要留紅括號 (　)！</span>`;
+          } else if (bc.boxPos === "left") {
+            posBadgeHtml = `<span class="pos-badge left">⬅️ 紙箱在最左邊｜由左而右原本就會先算（括號可省略）</span>`;
+          } else {
+            posBadgeHtml = `<span class="pos-badge right">➡️ 紙箱在右邊｜為了讓它先算，一定要留紅括號 (　)</span>`;
+          }
 
-          const parenExprHtml = omit
-            ? `<span class="opened-brackets omitted">${bc.innerExpr}</span>`
-            : `<span class="opened-brackets">( ${bc.innerExpr} )</span>`;
+          const wrapParen = (expr) =>
+            omit
+              ? `<span class="opened-brackets omitted">${expr}</span>`
+              : `<span class="opened-brackets">( ${expr} )</span>`;
+          const parenExprHtml = bc.boxPos !== "both" ? wrapParen(bc.innerExpr) : "";
 
           let stageHtml = "";
-          if (s === 1) {
+          if (bc.boxPos === "both") {
+            const rowOpen = `${wrapParen(bc.innerExpr1)}<span>${bc.op}</span>${wrapParen(bc.innerExpr2)}`;
+            if (s === 1) {
+              stageHtml = `
+                ${diagramHtml}
+                ${posBadgeHtml}
+                <div class="math-big">
+                  <span class="mystery-box">${bc.boxName1}</span>
+                  <span>${bc.op}</span>
+                  <span class="mystery-box">${bc.boxName2}</span>
+                </div>
+                <div class="strip-card warn">${bc.step1Note}</div>
+              `;
+            } else if (s === 2) {
+              const noteHtml = omit
+                ? `<div class="strip-card ok">✂️ 括號拆掉了！因為同時有加減和乘法時「先算乘法」，寫成 <b>${bc.noParenExpr}</b> 算出的答案完全一樣！</div>`
+                : `<div class="strip-card warn">${bc.step2Note}</div>`;
+              stageHtml = `
+                ${diagramHtml}
+                ${posBadgeHtml}
+                <div class="math-big">${rowOpen}</div>
+                ${noteHtml}
+              `;
+            } else {
+              stageHtml = `
+                ${diagramHtml}
+                ${posBadgeHtml}
+                <div class="math-big">${rowOpen}</div>
+                <div class="math-big">
+                  <span>＝</span>
+                  <span class="calc-pop">${bc.innerVal1}</span>
+                  <span>${bc.op}</span>
+                  <span class="calc-pop">${bc.innerVal2}</span>
+                </div>
+                <div class="math-big">
+                  <span>＝</span>
+                  <span class="calc-pop">${bc.ans}</span>
+                  <span class="ans-pill">答：${bc.ans} ${bc.unit}</span>
+                </div>
+              `;
+            }
+          } else if (s === 1) {
             const rowHtml =
               bc.boxPos === "left"
                 ? `<span class="mystery-box">${bc.boxName}</span><span>${bc.op}</span><span class="total-left-pill">${bc.otherIcon}</span>`
@@ -1553,9 +1770,10 @@
               bc.boxPos === "left"
                 ? `${parenExprHtml}<span>${bc.op}</span><span class="total-left-pill">${bc.otherIcon}</span>`
                 : `<span class="total-left-pill">${bc.otherIcon}</span><span>${bc.op}</span>${parenExprHtml}`;
-            const noteHtml = omit
-              ? `<div class="strip-card ok">✂️ 括號拆掉了！因為在最左邊，由左而右先算的還是 <b>${bc.innerExpr}</b>，寫成 <b>${bc.noParenExpr}</b> 也完全正確！</div>`
-              : `<div class="strip-card warn">${bc.step2Note}</div>`;
+            const omitMsg = bc.mulPriority
+              ? `✂️ 括號拆掉了！因為同時有加減和乘法時「先算乘法」，寫成 <b>${bc.noParenExpr}</b> 算出的答案完全一樣！`
+              : `✂️ 括號拆掉了！因為在最左邊，由左而右先算的還是 <b>${bc.innerExpr}</b>，寫成 <b>${bc.noParenExpr}</b> 也完全正確！`;
+            const noteHtml = omit ? `<div class="strip-card ok">${omitMsg}</div>` : `<div class="strip-card warn">${bc.step2Note}</div>`;
             stageHtml = `
               ${diagramHtml}
               ${posBadgeHtml}
@@ -1718,6 +1936,38 @@
             offAns: 10,
             onAns: 10,
           },
+          {
+            label: "7. 30＋60×2（乘法先算・可省）",
+            a: "30",
+            op1: "＋",
+            b: "60",
+            op2: "×",
+            c: "2",
+            parenSide: "right",
+            offFirst: "right",
+            onFirst: "right",
+            same: true,
+            offSteps: ["30 ＋ 60 × 2", "30 ＋ 120", "150"],
+            onSteps: ["30 ＋ ( 60 × 2 )", "30 ＋ 120", "150"],
+            offAns: 150,
+            onAns: 150,
+          },
+          {
+            label: "8. 20＋3×5（加號在左・有差）",
+            a: "20",
+            op1: "＋",
+            b: "3",
+            op2: "×",
+            c: "5",
+            parenSide: "left",
+            offFirst: "right",
+            onFirst: "left",
+            same: false,
+            offSteps: ["20 ＋ 3 × 5", "20 ＋ 15", "35"],
+            onSteps: ["( 20 ＋ 3 ) × 5", "23 × 5", "115"],
+            offAns: 35,
+            onAns: 115,
+          },
         ];
 
         function renderTogglePanel() {
@@ -1727,10 +1977,17 @@
 
           let exprHtml = "";
           if (!isOn) {
-            exprHtml = `
-              <span class="underline-red">${tc.a} ${tc.op1} ${tc.b}</span>
-              <span>${tc.op2} ${tc.c}</span>
-            `;
+            if (tc.offFirst === "right") {
+              exprHtml = `
+                <span>${tc.a} ${tc.op1}</span>
+                <span class="underline-red">${tc.b} ${tc.op2} ${tc.c}</span>
+              `;
+            } else {
+              exprHtml = `
+                <span class="underline-red">${tc.a} ${tc.op1} ${tc.b}</span>
+                <span>${tc.op2} ${tc.c}</span>
+              `;
+            }
           } else if (tc.parenSide === "left") {
             exprHtml = `
               <span class="underline-red">( ${tc.a} ${tc.op1} ${tc.b} )</span>
@@ -1743,9 +2000,14 @@
             `;
           }
 
+          const offRuleMsg =
+            tc.offFirst === "right"
+              ? "現在是 <b>括號 OFF</b>（有加和乘沒括號 → 要先算乘法！），點上方開關加上括號試試看！"
+              : "現在是 <b>括號 OFF</b>（由左而右先算左邊），點上方開關加上括號試試看！";
+
           const verdictHtml = !isOn
             ? `<div class="strip-card warn" style="width:100%; text-align:center;">
-                 現在是 <b>括號 OFF</b>（由左而右先算左邊），點上方開關加上括號試試看！
+                 ${offRuleMsg}
                </div>`
             : tc.same
             ? `<div class="strip-card ok" style="width:100%; text-align:center;">
@@ -1923,6 +2185,28 @@
             ans: "10",
             wrongHint: "沒有括號！要由左而右一步一步算，先算左邊的 480 ÷ 24！",
           },
+          {
+            expr: "500 － 65 × 3",
+            leftPair: "500 － 65",
+            rightPair: "65 × 3",
+            correctSide: "right",
+            keepLeft: "500 －",
+            firstExpr: "65 × 3",
+            firstVal: "195",
+            ans: "305",
+            wrongHint: "同時有減法和乘法、沒有括號時，要先算右邊的乘法 65 × 3 喔！",
+          },
+          {
+            expr: "( 20 ＋ 3 ) × 5",
+            leftPair: "( 20 ＋ 3 )",
+            rightPair: "3 × 5",
+            correctSide: "left",
+            firstExpr: "( 20 ＋ 3 )",
+            keepRight: "× 5",
+            firstVal: "23",
+            ans: "115",
+            wrongHint: "左邊有括號 ( 20 ＋ 3 )，就像打開神秘紙箱 📦，一定要最先算括號裡面！",
+          },
         ];
 
         function renderGamePanel() {
@@ -1984,7 +2268,7 @@
           const summaryHtml =
             solvedCount === GAME_QUESTIONS.length
               ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                   <span>🎉 太強了！8 題「1 號先算」全部找對！</span>
+                   <span>🎉 太強了！${GAME_QUESTIONS.length} 題「1 號先算」全部找對！</span>
                    <button id="btnResetGame" class="act-btn" type="button">↺ 再玩一次</button>
                  </div>`
               : "";
@@ -2066,6 +2350,9 @@
             if (firstInGroup) state.boxId = firstInGroup.id;
             state.boxStep = 1;
             state.boxOmitParen = false;
+            state.boxCmpGroupIdx = 0;
+            state.boxCmpUnderline = false;
+            state.boxCmpSolved = false;
             renderBoxPanel();
             return;
           }
@@ -2075,6 +2362,9 @@
             state.boxId = bpick.getAttribute("data-box-id");
             state.boxStep = 1;
             state.boxOmitParen = false;
+            state.boxCmpGroupIdx = 0;
+            state.boxCmpUnderline = false;
+            state.boxCmpSolved = false;
             renderBoxPanel();
             return;
           }

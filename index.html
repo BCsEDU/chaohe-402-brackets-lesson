@@ -8,7 +8,7 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>整數四則｜P.102–107</title>
+    <title>整數四則｜P.102–109</title>
     <style>
       :root {
         --bg: #eef4fb;
@@ -1158,13 +1158,14 @@
         <div class="hdr-top">
           <div class="brand">
             <span class="brand-badge">8</span>
-            <span>整數四則｜P.102–107</span>
+            <span>整數四則｜P.102–109</span>
           </div>
 
           <div class="act-switch" role="tablist" aria-label="活動切換">
             <button id="actBtn1" class="act-switch-btn active" type="button" data-act-btn="1" aria-selected="true">活動 1｜P.102–103</button>
             <button id="actBtn2" class="act-switch-btn" type="button" data-act-btn="2" aria-selected="false">活動 2｜P.104–105</button>
             <button id="actBtn3" class="act-switch-btn" type="button" data-act-btn="3" aria-selected="false">活動 2｜P.106–107</button>
+            <button id="actBtn4" class="act-switch-btn" type="button" data-act-btn="4" aria-selected="false">活動 3｜P.108–109</button>
           </div>
 
           <div class="hdr-actions">
@@ -1195,6 +1196,14 @@
           <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_q5">⑤ 糖葫蘆</button>
           <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_q6">⑥ 算式比一比</button>
           <button class="tab-btn hidden-act" data-act="3" data-tab="a2b_quiz">🏆 P.106–107 挑戰</button>
+
+          <button class="tab-btn hidden-act" data-act="4" data-tab="a3_q1_1">①(1) 動物園買票</button>
+          <button class="tab-btn hidden-act" data-act="4" data-tab="a3_q1_2">①(2) 冰淇淋找錢</button>
+          <button class="tab-btn hidden-act" data-act="4" data-tab="a3_try">做做看 紀念T恤</button>
+          <button class="tab-btn hidden-act" data-act="4" data-tab="a3_q1_3">①(3) 便當和果汁</button>
+          <button class="tab-btn hidden-act" data-act="4" data-tab="a3_q1_4">①(4) 鑰匙圈特價</button>
+          <button class="tab-btn hidden-act" data-act="4" data-tab="a3_q2">② 算式比一比</button>
+          <button class="tab-btn hidden-act" data-act="4" data-tab="a3_quiz">🏆 活動3 挑戰</button>
         </nav>
       </header>
 
@@ -1257,6 +1266,25 @@
             <div id="a2bQuizBody"></div>
           </div>
         </section>
+
+        <!-- 活動 4 分頁（P.108–109 加減與乘） -->
+        <section id="panel-a3_q1_1" class="panel"></section>
+        <section id="panel-a3_q1_2" class="panel"></section>
+        <section id="panel-a3_try" class="panel"></section>
+        <section id="panel-a3_q1_3" class="panel"></section>
+        <section id="panel-a3_q1_4" class="panel"></section>
+        <section id="panel-a3_q2" class="panel"></section>
+
+        <!-- 活動 4 🏆：活動3 挑戰 -->
+        <section id="panel-a3_quiz" class="panel">
+          <div class="card">
+            <div class="quiz-top">
+              <div id="a3QuizDots" class="q-dots"></div>
+              <div id="a3QuizScorePill" class="score-pill">已對完 0 / 4 題</div>
+            </div>
+            <div id="a3QuizBody"></div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -1273,6 +1301,7 @@
     </div>
 
     <script src="p106-diagrams.js"></script>
+    <script src="p108-diagrams.js"></script>
     <script>
       (() => {
         "use strict";
@@ -1283,7 +1312,7 @@
         const params = new URLSearchParams(window.location.search);
         const state = {
           activity: 1,
-          lastTabByAct: { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3" },
+          lastTabByAct: { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1" },
           tab: "q5",
           sfxOn: true,
           cheatOpen: false,
@@ -1322,12 +1351,20 @@
             a2b_try: 0,
             a2b_q4: 0,
             a2b_q5: 0,
+            a3_q1_1: 0,
+            a3_q1_2: 0,
+            a3_try: 0,
+            a3_q1_3: 0,
+            a3_q1_4: 0,
           },
           a2Variants: {
             a2_q1_1: "doudou",
             a2_q1_2: "boxes",
             a2b_q3: "qiqi",
             a2b_try: "perGroup",
+            a3_q1_1: "paren",
+            a3_q1_3: "qiqi",
+            a3_q1_4: "one",
           },
           a2Extras: {},
           // 活動 2 挑戰 4 題 / B 路線 3 題
@@ -1350,14 +1387,32 @@
           a2bBIdx: 0,
           a2bBHintOpen: false,
           a2bBAnswers: {},
-          // P.106–107 互動圖解展開狀態
+          // P.106–109 互動圖解展開狀態
           a2DiagramOpen: {
             a2b_q3: false,
             a2b_try: false,
             a2b_q4: false,
             a2b_q5: false,
             a2b_q6: false,
+            a3_q1_1: false,
+            a3_q1_2: false,
+            a3_try: false,
+            a3_q1_3: false,
+            a3_q1_4: false,
+            a3_q2: false,
           },
+          // 活動 4（P.108–109 加減與乘）：算式比一比 & 挑戰
+          a3Q2GroupIdx: 0,
+          a3Q2Underline: false,
+          a3Q2Solved: false,
+          a3Q2Story: false,
+          a3QuizIdx: 0,
+          a3QuizSteps: {},
+          a3QuizTrapOpen: false,
+          a3QuizCmp: {},
+          a3BIdx: 0,
+          a3BHintOpen: false,
+          a3BAnswers: {},
         };
 
         /* =========================================================
@@ -1700,6 +1755,74 @@
               ],
             },
           ],
+          a3_q1_1: [
+            {
+              title: "🎯 關鍵轉折（P.108 題 1(1)）",
+              items: [
+                "先從 30＋(60×2) 認識先算「2 張成人票」，再引出「同時有加減和乘時，要先算乘的部分」。",
+                "學生寫 30＋(60×2) 或省略寫 30＋60×2 都算對！提醒乘法好像天生自帶「隱形括號」。",
+              ],
+            },
+            {
+              title: "📌 防止回燒昨天活動 2",
+              items: [
+                "照課本先講「先算乘，再算加減」，先不急著背「先乘除後加減」，避免學生把 48÷3×2 誤先算乘！",
+              ],
+            },
+          ],
+          a3_q1_2: [
+            {
+              title: "🎯 關鍵抓漏（P.108 題 1(2)）",
+              items: [
+                "先算右邊 65×3＝195 後，最容易寫反成「＝195－500」！強調沒算到的「500 －」要直接搭電梯照抄在左邊。",
+                "討論：如果學生寫 500－(65×3) 答案一樣，先肯定再說明乘法本來就先算可省括號。",
+              ],
+            },
+          ],
+          a3_try: [
+            {
+              title: "⚠️ 計算門檻提醒（P.108 做做看）",
+              items: [
+                "249×3＝747（連續進位乘）與 1000－747＝253（連續退位減）計算門檻高，可先肯定正確列式 1000－249×3。",
+              ],
+            },
+          ],
+          a3_q1_3: [
+            {
+              title: "🚨 課綱紅線＆靈魂提問（P.109 題 1(3)）",
+              items: [
+                "本題呈現 (85×3)＋(30×3) 與 (85＋30)×3 兩種解法讓學生體會都對；五年級才教「分配律」，此處不提名詞！",
+                "必問：誰的 (　) 可省？奇奇可省變 85×3＋30×3；妮妮絕不能省（85＋30×3 會變成 1 個便當＋3 瓶果汁＝175 元）！",
+              ],
+            },
+          ],
+          a3_q1_4: [
+            {
+              title: "🎯 雙解法引導（P.109 題 1(4)）",
+              items: [
+                "課本 (69－54)×4 先算 1 個省幾元再×4（想先算減，括號必留）；另法 69×4－54×4 也對且不用括號。",
+                "提醒對圖看標價（原價 69 元、特價 54 元），別只算出 1 個便宜 15 元就停下來。",
+              ],
+            },
+          ],
+          a3_q2: [
+            {
+              title: "🎯 3 關檢查（P.109 題 2）",
+              items: [
+                "先按「🔴 畫先算底線」帶學生口念 3 關：① 有 (　) 先算 → ② 沒括號先算 × → ③ 剩下才由左而右。",
+                "題 ② 100－2×42 與 100－(2×42) 相同，打破盲猜；最後務必跑「★ 防呆複習 48÷3×2」防範誤先算乘！",
+              ],
+            },
+          ],
+          a3_quiz: [
+            {
+              title: "🏆 活動3 挑戰帶班流程",
+              items: [
+                "1–3 題請學生自己在簿子寫「一個算式」並算出答案；1、3 題可討論分開算 vs 湊套餐括號哪裡不同。",
+                "第 2 題特別檢查 3000－990×3 是否把「3000 －」照抄左邊；第 4 題比較 (60－9)×3 與 60－9×3。",
+              ],
+            },
+          ],
         };
 
         function renderCheatDrawer() {
@@ -1741,6 +1864,7 @@
                 <div class="split-row">
                   <div class="split-lbl"><span class="step-tag">先算</span><span>${split1.label}</span></div>
                   <div class="math-big">${split1.expr}</div>
+                  ${split1.expr2 ? `<div class="math-big">${split1.expr2}</div>` : ""}
                 </div>
                 ${
                   step >= 2
@@ -1756,20 +1880,34 @@
           let rightHtml = `<div class="fc-placeholder">${placeholderRight}</div>`;
           if (step >= 3) {
             const c = combined;
-            const line1 = c.keepLeft
-              ? `<span class="drop-keep">${c.keepLeft}</span><span class="underline-red">${c.firstPart}</span>`
-              : `<span class="underline-red">${c.firstPart}</span><span>${c.keepRight}</span>`;
+            let line1 = "";
+            let midRow = "";
+            if (c.bothParts) {
+              const bp = c.bothParts;
+              line1 = `<span class="underline-red">${bp.part1}</span><span>${bp.op}</span><span class="underline-red">${bp.part2}</span>`;
+              midRow = `<div class="math-big">
+                          <span>＝</span>
+                          <span class="calc-pop">${bp.val1}</span>
+                          <span>${bp.op}</span>
+                          <span class="calc-pop">${bp.val2}</span>
+                        </div>`;
+            } else {
+              line1 = c.keepLeft
+                ? `<span class="drop-keep">${c.keepLeft}</span><span class="underline-red">${c.firstPart}</span>`
+                : `<span class="underline-red">${c.firstPart}</span><span>${c.keepRight}</span>`;
+              midRow = `<div class="math-big">
+                          <span>＝</span>
+                          ${
+                            c.keepLeft
+                              ? `<span class="drop-keep drop-anim">${c.keepLeft}</span><span class="calc-pop">${c.firstVal}</span>`
+                              : `<span class="calc-pop">${c.firstVal}</span><span>${c.keepRight}</span>`
+                          }
+                        </div>`;
+            }
 
             const line2 =
               step >= 4
-                ? `<div class="math-big">
-                     <span>＝</span>
-                     ${
-                       c.keepLeft
-                         ? `<span class="drop-keep drop-anim">${c.keepLeft}</span><span class="calc-pop">${c.firstVal}</span>`
-                         : `<span class="calc-pop">${c.firstVal}</span><span>${c.keepRight}</span>`
-                     }
-                   </div>
+                ? `${midRow}
                    <div class="math-big">
                      <span>＝</span>
                      <span class="calc-pop">${ans}</span>
@@ -2093,9 +2231,14 @@
                </div>`
             : "";
 
+          const COMPARE_DIAGRAM_CFG = {
+            a2bq6: { stateKey: "a2b_q6", lib: window.P106Diagrams },
+            a3q2: { stateKey: "a3_q2", lib: window.P108Diagrams },
+          };
+          const cmpCfg = COMPARE_DIAGRAM_CFG[attrPrefix];
           const compareDiagramHtml =
-            attrPrefix === "a2bq6" && state.a2DiagramOpen.a2b_q6 && window.P106Diagrams
-              ? `<div class="card" style="margin-bottom:14px;">${window.P106Diagrams.renderCompareDiagram({
+            cmpCfg && state.a2DiagramOpen[cmpCfg.stateKey] && cmpCfg.lib
+              ? `<div class="card" style="margin-bottom:14px;">${cmpCfg.lib.renderCompareDiagram({
                   groupIdx,
                   underline,
                   solved,
@@ -2103,8 +2246,8 @@
               : "";
 
           const compareDiagBtnHtml =
-            attrPrefix === "a2bq6" && window.P106Diagrams
-              ? `<button class="act-btn ${state.a2DiagramOpen.a2b_q6 ? "primary" : ""}" type="button" data-a2bq6act="diagram">🖼️ ${state.a2DiagramOpen.a2b_q6 ? "收合圖解" : "看互動圖解"}</button>`
+            cmpCfg && cmpCfg.lib
+              ? `<button class="act-btn ${state.a2DiagramOpen[cmpCfg.stateKey] ? "primary" : ""}" type="button" data-${attrPrefix}act="diagram">🖼️ ${state.a2DiagramOpen[cmpCfg.stateKey] ? "收合圖解" : "看互動圖解"}</button>`
               : "";
 
           document.getElementById(panelId).innerHTML = `
@@ -2922,9 +3065,212 @@
               ],
             },
           },
+          a3_q1_1: {
+            badge: "1(1)",
+            badgePill: true,
+            chipBar: "學生票一張 30 元｜成人票一張 60 元",
+            prompt:
+              "品妍和爸爸、媽媽共三人去動物園玩。爸爸買了 <span class='kw'>1 張學生票</span>和 <span class='kw'>2 張成人票</span>，共要付多少元？",
+            audioId: "tb_a3_q1_1",
+            audioText:
+              "第一題第一小題。品妍和爸爸、媽媽共三人去動物園玩。學生票一張三十元，成人票一張六十元。爸爸買了一張學生票和兩張成人票，共要付多少元？把問題用一個算式記下來，再算算看。",
+            variants: [
+              {
+                key: "paren",
+                label: "👦 有寫括號（課本寫法）",
+                data: {
+                  split1: { label: "2 張成人票幾元", expr: "60 × 2 ＝ 120" },
+                  split2: { label: "共付多少元", expr: "30 ＋ 120 ＝ 150" },
+                  combined: { keepLeft: "30 ＋", firstPart: "( 60 × 2 )", firstVal: "120" },
+                  ans: "150",
+                  unit: "元",
+                  noteHtml: "乘法要先算，也可以省掉括號寫成 30＋60×2",
+                },
+              },
+              {
+                key: "noparen",
+                label: "👧 省略括號（先乘後加）",
+                data: {
+                  split1: { label: "2 張成人票幾元", expr: "60 × 2 ＝ 120" },
+                  split2: { label: "共付多少元", expr: "30 ＋ 120 ＝ 150" },
+                  combined: { keepLeft: "30 ＋", firstPart: "60 × 2", firstVal: "120" },
+                  ans: "150",
+                  unit: "元",
+                  noteHtml: "算式中同時有加和乘，先算乘的部分",
+                },
+              },
+            ],
+            extraToggle: {
+              btnLabel: "💡 括號可以省略嗎？",
+              btnStyle: "amber",
+              cards: [
+                {
+                  tone: "ok",
+                  title: "✅ 因為乘法要先算，兩種寫法答案都相同！",
+                  math: "30 ＋ (60 × 2) ＝ 30 ＋ 60 × 2 ＝ 150 元",
+                },
+              ],
+            },
+            extraRule: {
+              btnLabel: "📌 加減與乘重點規則",
+              mode: "addsubmul",
+            },
+          },
+          a3_q1_2: {
+            badge: "1(2)",
+            badgePill: true,
+            chipBar: "冰淇淋一個 65 元",
+            prompt:
+              "爸爸給品妍一張 <span class='kw'>500 元</span>鈔票，買了 <span class='kw'>3 個冰淇淋</span>後，會找回多少元？",
+            audioId: "tb_a3_q1_2",
+            audioText:
+              "第一題第二小題。冰淇淋一個六十五元，爸爸給品妍一張五百元鈔票，買了三個冰淇淋後，會找回多少元？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "3 個冰淇淋幾元", expr: "65 × 3 ＝ 195" },
+              split2: { label: "找回多少元", expr: "500 － 195 ＝ 305" },
+              combined: { keepLeft: "500 －", firstPart: "65 × 3", firstVal: "195" },
+              ans: "305",
+              unit: "元",
+              noteHtml: "500 － 原位照抄，先算乘法 65×3",
+            },
+            extraToggle: {
+              btnLabel: "🔥 有加括號／寫反會怎樣？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "ok",
+                  title: "✅ 寫成 500 － (65 × 3) 答案一樣",
+                  math: "500 － (65 × 3) ＝ 500 － 195 ＝ 305 元",
+                },
+                {
+                  tone: "bad",
+                  title: "❌ 常見錯寫：＝ 195 － 500",
+                  body: "先算完右邊 65×3＝195 後，沒算的「500 －」要直接掉下來放左邊，不能搬家！",
+                },
+              ],
+            },
+          },
+          a3_try: {
+            badge: "做",
+            badgePill: false,
+            prompt:
+              "每件紀念 T 恤 <span class='kw'>249 元</span>，媽媽買了 <span class='kw'>3 件</span>，付了一張 <span class='kw'>1000 元</span>鈔票後，可以找回幾元？",
+            audioId: "tb_a3_try",
+            audioText:
+              "做做看。每件紀念踢恤兩百四十九元，媽媽買了三件，付了一張一千元鈔票後，可以找回幾元？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "3 件 T 恤幾元", expr: "249 × 3 ＝ 747" },
+              split2: { label: "找回幾元", expr: "1000 － 747 ＝ 253" },
+              combined: { keepLeft: "1000 －", firstPart: "249 × 3", firstVal: "747" },
+              ans: "253",
+              unit: "元",
+              noteHtml: "有減和乘，先算乘法 249×3",
+            },
+          },
+          a3_q1_3: {
+            badge: "1(3)",
+            badgePill: true,
+            chipBar: "鮭魚便當 85 元｜果汁 30 元",
+            prompt:
+              "中午吃飯，媽媽買了 <span class='kw'>3 個相同的鮭魚便當</span>和 <span class='kw'>3 瓶相同的果汁</span>，一共花了多少元？",
+            audioId: "tb_a3_q1_3",
+            audioText:
+              "第一題第三小題。中午吃飯，鮭魚便當一個八十五元，果汁一瓶三十元。媽媽買了三個相同的鮭魚便當和三瓶相同的果汁，一共花了多少元？把問題用一個算式記下來，再算算看。",
+            variants: [
+              {
+                key: "qiqi",
+                label: "👦 奇奇（分開算 3 份）",
+                data: {
+                  split1: {
+                    label: "先分別算出 3 個便當和 3 瓶果汁",
+                    expr: "85 × 3 ＝ 255",
+                    expr2: "30 × 3 ＝ 90",
+                  },
+                  split2: { label: "一共花幾元", expr: "255 ＋ 90 ＝ 345" },
+                  combined: {
+                    bothParts: { part1: "( 85 × 3 )", op: "＋", part2: "( 30 × 3 )", val1: "255", val2: "90" },
+                  },
+                  ans: "345",
+                  unit: "元",
+                  noteHtml: "奇奇的 (　) 可省略，寫成 85×3＋30×3",
+                },
+              },
+              {
+                key: "nini",
+                label: "👧 妮妮（1 份組合 × 3）",
+                data: {
+                  split1: { label: "1 個便當＋1 瓶果汁幾元", expr: "85 ＋ 30 ＝ 115" },
+                  split2: { label: "買 3 組共幾元", expr: "115 × 3 ＝ 345" },
+                  combined: { firstPart: "( 85 ＋ 30 )", keepRight: "× 3", firstVal: "115" },
+                  ans: "345",
+                  unit: "元",
+                  noteHtml: "想先算加法，妮妮的 (　) 不可以省略！",
+                },
+              },
+            ],
+            extraToggle: {
+              btnLabel: "💡 兩人的括號可以省略嗎？",
+              btnStyle: "amber",
+              cards: [
+                {
+                  tone: "ok",
+                  title: "✅ 奇奇的 (　) 可以省略！",
+                  math: "85 × 3 ＋ 30 × 3 ＝ 255 ＋ 90 ＝ 345 元",
+                },
+                {
+                  tone: "bad",
+                  title: "❌ 妮妮的 (　) 絕對不能省！",
+                  math: "85 ＋ 30 × 3 ＝ 85 ＋ 90 ＝ 175 元（變 1 便當＋3 果汁 😱）",
+                },
+              ],
+            },
+          },
+          a3_q1_4: {
+            badge: "1(4)",
+            badgePill: true,
+            chipBar: "原價一個 69 元｜今日特價一個 54 元",
+            prompt:
+              "今天鑰匙圈特價，品妍買了 <span class='kw'>4 個</span>，今天買鑰匙圈花的錢比用原價買省了多少元？",
+            audioId: "tb_a3_q1_4",
+            audioText:
+              "第一題第四小題。鑰匙圈原價一個六十九元，今日特價一個五十四元。品妍買了四個，今天買鑰匙圈花的錢比用原價買省了多少元？把問題用一個算式記下來，再算算看。",
+            variants: [
+              {
+                key: "one",
+                label: "👧 先算 1 個省幾元（課本寫法）",
+                data: {
+                  split1: { label: "1 個鑰匙圈便宜幾元", expr: "69 － 54 ＝ 15" },
+                  split2: { label: "買 4 個共省幾元", expr: "15 × 4 ＝ 60" },
+                  combined: { firstPart: "( 69 － 54 )", keepRight: "× 4", firstVal: "15" },
+                  ans: "60",
+                  unit: "元",
+                  noteHtml: "想先算減法，必須用 (　) 包起來",
+                },
+              },
+              {
+                key: "total",
+                label: "👦 分開算 4 個原價和特價",
+                data: {
+                  split1: {
+                    label: "分別算出 4 個原價和 4 個特價",
+                    expr: "69 × 4 ＝ 276",
+                    expr2: "54 × 4 ＝ 216",
+                  },
+                  split2: { label: "相差（省了）幾元", expr: "276 － 216 ＝ 60" },
+                  combined: {
+                    bothParts: { part1: "69 × 4", op: "－", part2: "54 × 4", val1: "276", val2: "216" },
+                  },
+                  ans: "60",
+                  unit: "元",
+                  noteHtml: "先算乘法再相減，兩種寫法都對！",
+                },
+              },
+            ],
+          },
         };
 
         const P106_WORD_DIAGRAM_TABS = new Set(["a2b_q3", "a2b_try", "a2b_q4", "a2b_q5"]);
+        const P108_WORD_DIAGRAM_TABS = new Set(["a3_q1_1", "a3_q1_2", "a3_try", "a3_q1_3", "a3_q1_4"]);
 
         function renderA2Lesson(tabId) {
           const cfg = A2_LESSONS[tabId];
@@ -2951,7 +3297,13 @@
                </div>`
             : "";
 
-          const hasWordDiag = P106_WORD_DIAGRAM_TABS.has(tabId) && window.P106Diagrams;
+          const wordDiagLib =
+            P106_WORD_DIAGRAM_TABS.has(tabId) && window.P106Diagrams
+              ? window.P106Diagrams
+              : P108_WORD_DIAGRAM_TABS.has(tabId) && window.P108Diagrams
+              ? window.P108Diagrams
+              : null;
+          const hasWordDiag = Boolean(wordDiagLib);
           const diagOpen = Boolean(state.a2DiagramOpen[tabId]);
           const extraBtns = [];
           if (hasWordDiag) {
@@ -2975,7 +3327,7 @@
           const diagPhase = step === 0 ? 0 : step === 1 ? 2 : 3;
           const diagHtml =
             hasWordDiag && diagOpen
-              ? `<div class="card" style="margin-bottom:14px;">${window.P106Diagrams.renderWordDiagram({
+              ? `<div class="card" style="margin-bottom:14px;">${wordDiagLib.renderWordDiagram({
                   id: tabId,
                   variant: activeVarKey || "default",
                   phase: diagPhase,
@@ -3635,6 +3987,348 @@
         }
 
         /* =========================================================
+         * 12B. 活動 4（P.108–109 加減與乘）：課本 ② 算式比一比 & 挑戰
+         * ======================================================= */
+        const A3_Q2_GROUPS = [
+          {
+            id: "tb_a3_q2_1",
+            label: "課本 ①",
+            bonus: false,
+            fallback: "第二題第一小題。括號二十加三，乘以五，和二十加三乘以五，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "",
+              first: "(20 ＋ 3)",
+              post: " × 5",
+              step1: "23 × 5",
+              step2: "115",
+              story: "一份「20＋3」買 5 份 → 共 115",
+            },
+            right: {
+              pre: "20 ＋ ",
+              first: "3 × 5",
+              post: "",
+              step1: "20 ＋ 15",
+              step2: "35",
+              story: "1 個 20 元加 5 個 3 元 → 共 35",
+            },
+            same: false,
+          },
+          {
+            id: "tb_a3_q2_2",
+            label: "課本 ②",
+            bonus: false,
+            fallback: "第二題第二小題。一百減二乘以四十二，和一百減，括號二乘以四十二，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "100 － ",
+              first: "2 × 42",
+              post: "",
+              step1: "100 － 84",
+              step2: "16",
+              story: "沒括號先算乘法 2×42＝84 → 100－84＝16",
+            },
+            right: {
+              pre: "100 － ",
+              first: "(2 × 42)",
+              post: "",
+              step1: "100 － 84",
+              step2: "16",
+              story: "有括號先算 (2×42)＝84 → 100－84＝16（乘法括號可省）",
+            },
+            same: true,
+          },
+          {
+            id: "tb_a3_q2_3",
+            label: "課本 ③",
+            bonus: false,
+            fallback: "第二題第三小題。括號五十減十八，乘以二，和五十減十八乘以二，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "",
+              first: "(50 － 18)",
+              post: " × 2",
+              step1: "32 × 2",
+              step2: "64",
+              story: "有括號先算 50－18＝32，再乘以 2 → 64",
+            },
+            right: {
+              pre: "50 － ",
+              first: "18 × 2",
+              post: "",
+              step1: "50 － 36",
+              step2: "14",
+              story: "沒括號先算 18×2＝36，再用 50 減 36 → 14",
+            },
+            same: false,
+          },
+          {
+            id: "tb_a3_q2_4",
+            label: "★ 防呆複習",
+            bonus: true,
+            fallback: "補充防呆複習題。四十八除以三乘以二，和四十八除以，括號三乘以二，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "",
+              first: "48 ÷ 3",
+              post: " × 2",
+              step1: "16 × 2",
+              step2: "32",
+              story: "沒有加減！只有乘除且沒括號，由左而右先算 48÷3＝16 → 32",
+            },
+            right: {
+              pre: "48 ÷ ",
+              first: "(3 × 2)",
+              post: "",
+              step1: "48 ÷ 6",
+              step2: "8",
+              story: "有括號才先算 3×2＝6 → 48÷6＝8（別把先乘除誤會成乘法先於除法！）",
+            },
+            same: false,
+          },
+        ];
+
+        function renderA3Q2() {
+          renderCompareStage({
+            panelId: "panel-a3_q2",
+            badge: "2",
+            groups: A3_Q2_GROUPS,
+            groupIdx: state.a3Q2GroupIdx,
+            underline: state.a3Q2Underline,
+            solved: state.a3Q2Solved,
+            story: state.a3Q2Story,
+            attrPrefix: "a3q2",
+          });
+        }
+
+        const A3_QUIZ_GENERAL = [
+          {
+            id: "a3_c1",
+            type: "word",
+            prompt:
+              "一個漢堡 <span class='kw'>45 元</span>，一杯鮮奶 <span class='kw'>25 元</span>，媽媽買了 <span class='kw'>7 個漢堡</span>和 <span class='kw'>7 杯鮮奶</span>，總共要花多少元？",
+            audioId: "a3_c1_q",
+            audioText:
+              "活動三挑戰第一題。一個漢堡四十五元，一杯鮮奶二十五元，媽媽買了七個漢堡和七杯鮮奶，總共要花多少元？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 漏括號寫成 45 ＋ 25 × 7 ＝ 45 ＋ 175 ＝ 220 元（變 1 個漢堡＋7 杯鮮奶！）",
+              "💡 分開算 45×7 ＋ 25×7 ＝ 315 ＋ 175 ＝ 490 元也完全正確！",
+            ],
+            dual: {
+              split1: { label: "1 組漢堡＋鮮奶幾元", expr: "45 ＋ 25 ＝ 70" },
+              split2: { label: "買 7 組共花幾元", expr: "70 × 7 ＝ 490" },
+              combined: { firstPart: "( 45 ＋ 25 )", keepRight: "× 7", firstVal: "70" },
+              ans: "490",
+              unit: "元",
+              noteHtml: "亦可分開寫成 45×7＋25×7",
+            },
+          },
+          {
+            id: "a3_c2",
+            type: "word",
+            prompt:
+              "百貨公司週年慶，一條牛仔褲賣 <span class='kw'>990 元</span>，媽媽有 <span class='kw'>3000 元</span>，買 <span class='kw'>3 條牛仔褲</span>後，還剩下多少元？",
+            audioId: "a3_c2_q",
+            audioText:
+              "活動三挑戰第二題。百貨公司週年慶，一條牛仔褲賣九百九十元，媽媽有三千元，買三條牛仔褲後，還剩下多少元？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 算完 990×3＝2970 後寫反成 ＝ 2970 － 3000（3000 － 要留在左邊！）",
+              "❌ 先減再乘：3000 － 990 × 3 算成 2010 × 3（要記得先算乘法！）",
+            ],
+            dual: {
+              split1: { label: "3 條牛仔褲幾元", expr: "990 × 3 ＝ 2970" },
+              split2: { label: "剩下多少元", expr: "3000 － 2970 ＝ 30" },
+              combined: { keepLeft: "3000 －", firstPart: "990 × 3", firstVal: "2970" },
+              ans: "30",
+              unit: "元",
+              noteHtml: "先算乘法 990×3，3000 － 照抄左邊",
+            },
+          },
+          {
+            id: "a3_c3",
+            type: "word",
+            prompt:
+              "一枝自動鉛筆 <span class='kw'>28 元</span>，一枝木頭鉛筆 <span class='kw'>8 元</span>，買 <span class='kw'>5 枝木頭鉛筆</span>比買 <span class='kw'>5 枝自動鉛筆</span>便宜多少元？",
+            audioId: "a3_c3_q",
+            audioText:
+              "活動三挑戰第三題。一枝自動鉛筆二十八元，一枝木頭鉛筆八元，買五枝木頭鉛筆比買五枝自動鉛筆便宜多少元？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 沒加括號寫成 28 － 8 × 5（不夠減，想先算減法一定要用括號！）",
+              "💡 分開算 28×5 － 8×5 ＝ 140 － 40 ＝ 100 元也完全正確！",
+            ],
+            dual: {
+              split1: { label: "1 枝便宜幾元", expr: "28 － 8 ＝ 20" },
+              split2: { label: "5 枝共便宜幾元", expr: "20 × 5 ＝ 100" },
+              combined: { firstPart: "( 28 － 8 )", keepRight: "× 5", firstVal: "20" },
+              ans: "100",
+              unit: "元",
+              noteHtml: "亦可分開寫成 28×5－8×5",
+            },
+          },
+          {
+            id: "a3_c4",
+            type: "compare",
+            prompt: "下面兩個算式的答案會相同嗎？先算算看再對答案！",
+            audioId: "a3_c4_q",
+            audioText:
+              "活動三挑戰第四題。想想看，括號六十減九，乘以三，和六十減九乘以三，這兩個算式的答案相同嗎？",
+            left: { pre: "", first: "(60 － 9)", post: " × 3", step1: "51 × 3", step2: "153" },
+            right: { pre: "60 － ", first: "9 × 3", post: "", step1: "60 － 27", step2: "33" },
+            same: false,
+          },
+        ];
+
+        const A3_QUIZ_B = [
+          {
+            id: "a3_s1",
+            lines: [
+              "包子一個 <span class='kw'>20 元</span>，豆漿一杯 <span class='kw'>10 元</span>。",
+              "買 <span class='kw'>1 個包子</span>和 <span class='kw'>2 杯豆漿</span>。",
+              "共要付幾元？",
+            ],
+            dual: {
+              split1: { label: "2 杯豆漿幾元", expr: "10 × 2 ＝ [ ？ ]" },
+              split2: { label: "共付幾元", expr: "20 ＋ [ ？ ]" },
+              combined: { keepLeft: "20 ＋", firstPart: "10 × 2" },
+              ans: "40",
+              unit: "元",
+            },
+            hint: "先算 2 杯豆漿：10 × 2 ＝ 20 元，再加上 1 個包子 20 元。",
+            audioId: "a3_s1_q",
+            audioText: "第一題。包子一個二十元，豆漿一杯十元。買一個包子和兩杯豆漿，共要付幾元？",
+            hintAudioId: "a3_s1_h",
+            hintAudioText: "小提示。先算兩杯豆漿多少元：十乘以二，等於二十元。再加上一個包子二十元。",
+            correctIdx: 0,
+            options: [
+              { text: "40 元", audioId: "a3_s1_o0", audioText: "四十元", fb: "答對了！10×2＝20 元，20＋20＝40 元！" },
+              { text: "60 元", audioId: "a3_s1_o1", audioText: "六十元", fb: "要先把 10×2＝20 算出來，不能先算 20＋10 喔！" },
+            ],
+          },
+          {
+            id: "a3_s2",
+            lines: [
+              "小華有 <span class='kw'>100 元</span>。",
+              "買了 <span class='kw'>3 枝</span> 10 元的鉛筆。",
+              "還剩下幾元？",
+            ],
+            dual: {
+              split1: { label: "3 枝鉛筆幾元", expr: "10 × 3 ＝ [ ？ ]" },
+              split2: { label: "還剩下幾元", expr: "100 － [ ？ ]" },
+              combined: { keepLeft: "100 －", firstPart: "10 × 3" },
+              ans: "70",
+              unit: "元",
+            },
+            hint: "先算 3 枝鉛筆：10 × 3 ＝ 30 元，再用 100 － 30。",
+            audioId: "a3_s2_q",
+            audioText: "第二題。小華有一百元。買了三枝十元的鉛筆。還剩下幾元？",
+            hintAudioId: "a3_s2_h",
+            hintAudioText: "小提示。先算三枝鉛筆多少元：十乘以三，等於三十元。再用一百減三十。",
+            correctIdx: 0,
+            options: [
+              { text: "70 元", audioId: "a3_s2_o0", audioText: "七十元", fb: "太棒了！10×3＝30 元，100－30＝70 元！" },
+              { text: "270 元", audioId: "a3_s2_o1", audioText: "兩百七十元", fb: "270 是先減再乘了，有減和乘要先算乘法 10×3＝30 喔！" },
+            ],
+          },
+          {
+            id: "a3_s3",
+            lines: [
+              "看算式：<span class='kw'>20 ＋ 3 × 5</span>",
+              "沒有括號時，要先算哪裡？",
+              "答案是多少？",
+            ],
+            ruleCard: "同時有加和乘、沒有括號 → 先算乘！　<b>20 ＋ <span class='underline-red'>3 × 5</span></b>",
+            hint: "同時有加法和乘法、沒有括號時，要先算乘法：3 × 5 ＝ 15，再算 20 ＋ 15。",
+            audioId: "a3_s3_q",
+            audioText: "第三題。看算式，二十加三乘以五。沒有括號的時候，要先算哪裡？答案是多少？",
+            hintAudioId: "a3_s3_h",
+            hintAudioText: "小提示。同時有加法和乘法，沒有括號時，要先算乘法：三乘以五，等於十五。再算二十加十五。",
+            correctIdx: 0,
+            options: [
+              {
+                text: "先算 3 × 5，答案是 35",
+                audioId: "a3_s3_o0",
+                audioText: "先算三乘以五，答案是三十五",
+                fb: "完全正確！有加和乘時先算乘法 3×5＝15，再算 20＋15＝35！",
+              },
+              {
+                text: "先算 20 ＋ 3，答案是 115",
+                audioId: "a3_s3_o1",
+                audioText: "先算二十加三，答案是一百一十五",
+                fb: "沒有括號時要先算乘法 3×5，不能先加喔！",
+              },
+            ],
+          },
+        ];
+
+        function isA3QuizDone(item, i) {
+          if (item.type === "word") return (state.a3QuizSteps[i] || 0) >= 4;
+          return Boolean(state.a3QuizCmp[i] && state.a3QuizCmp[i].solved);
+        }
+
+        function renderA3QuizB() {
+          renderRouteBQuiz({
+            dotsId: "a3QuizDots",
+            scoreId: "a3QuizScorePill",
+            bodyId: "a3QuizBody",
+            list: A3_QUIZ_B,
+            idxKey: "a3BIdx",
+            hintKey: "a3BHintOpen",
+            ansKey: "a3BAnswers",
+            prefix: "b4",
+          });
+        }
+
+        function renderA3Quiz() {
+          if (state.modeB) {
+            renderA3QuizB();
+            return;
+          }
+          const list = A3_QUIZ_GENERAL;
+          const idx = state.a3QuizIdx;
+          const q = list[idx];
+          const doneCount = list.reduce((acc, item, i) => acc + (isA3QuizDone(item, i) ? 1 : 0), 0);
+
+          document.getElementById("a3QuizScorePill").textContent = `已對完 ${doneCount} / ${list.length} 題`;
+          document.getElementById("a3QuizDots").innerHTML = list
+            .map((item, i) => {
+              let cls = i === idx ? "cur" : "";
+              if (isA3QuizDone(item, i)) cls += " right";
+              return `<button class="q-dot ${cls}" type="button" data-a3qdot="${i}">${i + 1}</button>`;
+            })
+            .join("");
+
+          let bodyContentHtml = "";
+          if (q.type === "word") {
+            const step = state.a3QuizSteps[idx] || 0;
+            bodyContentHtml = renderGeneralWordQuizBody("a3quiz", q, step, state.a3QuizTrapOpen);
+          } else {
+            const cmp = state.a3QuizCmp[idx] || { underline: false, solved: false };
+            bodyContentHtml = renderGeneralCompareQuizBody("data-a3qcmp", q, cmp);
+          }
+
+          const summaryHtml =
+            doneCount === list.length
+              ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                   <span>🎉 4 題全部對完答案！</span>
+                   <button id="btnResetA3Quiz" class="act-btn" type="button">↺ 全部隱藏重來</button>
+                 </div>`
+              : "";
+
+          document.getElementById("a3QuizBody").innerHTML = `
+            <div class="q-row">
+              <div class="q-title-wrap">
+                <span class="q-num-badge">${idx + 1}</span>
+                <p class="q-text">${q.prompt}</p>
+              </div>
+              <button class="speak-btn" type="button" data-audio-id="${q.audioId}" data-fallback="${q.audioText}">🔊 念題目</button>
+            </div>
+            ${bodyContentHtml}
+            ${summaryHtml}
+            <div class="quiz-footer">
+              <button id="btnA3QuizPrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${list.length} 題</span>
+              <button id="btnA3QuizNext" class="act-btn primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+            </div>
+          `;
+        }
+
+        /* =========================================================
          * 13. 事件綁定與活動切換
          * ======================================================= */
         const TAB_ACTIVITY = {
@@ -3655,6 +4349,13 @@
           a2b_q5: 3,
           a2b_q6: 3,
           a2b_quiz: 3,
+          a3_q1_1: 4,
+          a3_q1_2: 4,
+          a3_try: 4,
+          a3_q1_3: 4,
+          a3_q1_4: 4,
+          a3_q2: 4,
+          a3_quiz: 4,
         };
 
         const VISUAL_CASE_TABS = new Set([
@@ -3671,6 +4372,12 @@
           "a2b_q4",
           "a2b_q5",
           "a2b_q6",
+          "a3_q1_1",
+          "a3_q1_2",
+          "a3_try",
+          "a3_q1_3",
+          "a3_q1_4",
+          "a3_q2",
         ]);
 
         function syncVisualGuideHref(tab) {
@@ -3706,12 +4413,13 @@
           if (tab === "quiz") renderQuiz();
           if (tab === "a2_quiz") renderA2Quiz();
           if (tab === "a2b_quiz") renderA2bQuiz();
+          if (tab === "a3_quiz") renderA3Quiz();
           syncVisualGuideHref(tab);
         }
 
         function switchActivity(act) {
           if (state.activity === act) return;
-          const fallbackTabs = { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3" };
+          const fallbackTabs = { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1" };
           const targetTab = state.lastTabByAct[act] || fallbackTabs[act] || "q5";
           switchTab(targetTab);
         }
@@ -3947,9 +4655,10 @@
               } else if (cmd === "story") {
                 playSfx("click");
                 state[storyKey] = !state[storyKey];
-              } else if (cmd === "diagram" && attrPrefix === "a2bq6") {
+              } else if (cmd === "diagram" && (attrPrefix === "a2bq6" || attrPrefix === "a3q2")) {
                 playSfx("click");
-                state.a2DiagramOpen.a2b_q6 = !state.a2DiagramOpen.a2b_q6;
+                const key = attrPrefix === "a2bq6" ? "a2b_q6" : "a3_q2";
+                state.a2DiagramOpen[key] = !state.a2DiagramOpen[key];
               } else if (cmd === "reset") {
                 playSfx("click");
                 state[ulKey] = false;
@@ -3979,6 +4688,16 @@
           solKey: "a2bQ6Solved",
           storyKey: "a2bQ6Story",
           renderFn: renderA2bQ6,
+        });
+
+        bindCompareStageEvents({
+          panelId: "panel-a3_q2",
+          attrPrefix: "a3q2",
+          grpKey: "a3Q2GroupIdx",
+          ulKey: "a3Q2Underline",
+          solKey: "a3Q2Solved",
+          storyKey: "a3Q2Story",
+          renderFn: renderA3Q2,
         });
 
         // 共用 B 路線互動處理
@@ -4359,12 +5078,120 @@
           }
         });
 
+        // 活動 4（P.108–109 加減與乘）挑戰區事件委託
+        document.getElementById("panel-a3_quiz").addEventListener("click", (e) => {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          if (
+            handleRouteBClick(e, {
+              list: A3_QUIZ_B,
+              idxKey: "a3BIdx",
+              hintKey: "a3BHintOpen",
+              ansKey: "a3BAnswers",
+              prefix: "b4",
+              renderFn: renderA3Quiz,
+            })
+          ) {
+            return;
+          }
+
+          const qdot = e.target.closest("[data-a3qdot]");
+          if (qdot) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a3QuizIdx = Number(qdot.getAttribute("data-a3qdot"));
+            state.a3QuizTrapOpen = false;
+            renderA3Quiz();
+            return;
+          }
+          const qstep = e.target.closest('[data-pstep^="a3quiz:"]');
+          if (qstep) {
+            const val = Number(qstep.getAttribute("data-pstep").split(":")[1]);
+            state.a3QuizSteps[state.a3QuizIdx] = val;
+            playSfx(val === 4 ? "ok" : "click");
+            renderA3Quiz();
+            return;
+          }
+          const qnav = e.target.closest('[data-pnav^="a3quiz:"]');
+          if (qnav) {
+            const act = qnav.getAttribute("data-pnav").split(":")[1];
+            const cur = state.a3QuizSteps[state.a3QuizIdx] || 0;
+            if (act === "prev" && cur > 0) {
+              playSfx("click");
+              state.a3QuizSteps[state.a3QuizIdx] = cur - 1;
+            } else if (act === "next" && cur < 4) {
+              const nextVal = cur + 1;
+              state.a3QuizSteps[state.a3QuizIdx] = nextVal;
+              playSfx(nextVal === 4 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state.a3QuizSteps[state.a3QuizIdx] = 4;
+            } else if (act === "reset") {
+              playSfx("click");
+              state.a3QuizSteps[state.a3QuizIdx] = 0;
+              state.a3QuizTrapOpen = false;
+            }
+            renderA3Quiz();
+            return;
+          }
+          if (e.target.closest('[data-qtrap="a3quiz"]')) {
+            playSfx("click");
+            state.a3QuizTrapOpen = !state.a3QuizTrapOpen;
+            renderA3Quiz();
+            return;
+          }
+          const qcmp = e.target.closest("[data-a3qcmp]");
+          if (qcmp) {
+            const cmd = qcmp.getAttribute("data-a3qcmp");
+            const cur = state.a3QuizCmp[state.a3QuizIdx] || { underline: false, solved: false };
+            if (cmd === "underline") {
+              playSfx("click");
+              state.a3QuizCmp[state.a3QuizIdx] = { underline: !cur.underline, solved: cur.solved };
+            } else if (cmd === "solve") {
+              playSfx("ok");
+              state.a3QuizCmp[state.a3QuizIdx] = { underline: true, solved: true };
+            } else if (cmd === "reset") {
+              playSfx("click");
+              state.a3QuizCmp[state.a3QuizIdx] = { underline: false, solved: false };
+            }
+            renderA3Quiz();
+            return;
+          }
+          if (e.target.id === "btnA3QuizPrev" && state.a3QuizIdx > 0) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a3QuizIdx--;
+            state.a3QuizTrapOpen = false;
+            renderA3Quiz();
+            return;
+          }
+          if (e.target.id === "btnA3QuizNext" && state.a3QuizIdx < A3_QUIZ_GENERAL.length - 1) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a3QuizIdx++;
+            state.a3QuizTrapOpen = false;
+            renderA3Quiz();
+            return;
+          }
+          if (e.target.id === "btnResetA3Quiz") {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a3QuizIdx = 0;
+            state.a3QuizSteps = {};
+            state.a3QuizCmp = {};
+            state.a3QuizTrapOpen = false;
+            renderA3Quiz();
+          }
+        });
+
         // 重點規則彈窗控制（依活動動態切換加減／乘除文案）
         const RULE_TEXTS = {
           addsub:
             '在加減混合的算式中，如果<span style="color:#86198f;">有括號時，就先算括號</span>的部分；<br />如果<span style="color:#86198f;">沒有括號，就由左而右</span>一步一步算。',
           muldiv:
             '在乘除混合的算式中，如果<span style="color:#86198f;">有括號時，就先算括號</span>的部分，<br />如果<span style="color:#86198f;">沒有括號，就由左而右</span>一步一步算。',
+          addsubmul:
+            '當算式中<span style="color:#86198f;">同時有加、減和乘</span>時，要<span style="color:#86198f;">先算乘的部分，再算加、減</span>。<br /><span style="font-size:0.78em; color:#64748b;">（如果有括號 (　)，一樣要最先算括號裡面！）</span>',
         };
         const ruleModal = document.getElementById("ruleModal");
         const ruleModalText = document.getElementById("ruleModalText");
@@ -4382,6 +5209,7 @@
           renderRuleModal();
           if (state.tab === "q5") renderQ5();
           if (state.tab === "a2b_q3") renderA2Lesson("a2b_q3");
+          if (state.tab === "a3_q1_1") renderA2Lesson("a3_q1_1");
         }
         document.getElementById("btnCloseRule").addEventListener("click", closeRuleModal);
         ruleModal.addEventListener("click", (e) => {
@@ -4401,7 +5229,13 @@
           SupportAudio.stop();
           state.modeB = !state.modeB;
           syncVerDot();
-          if (state.activity === 3) {
+          if (state.activity === 4) {
+            if (state.tab !== "a3_quiz") {
+              switchTab("a3_quiz");
+            } else {
+              renderA3Quiz();
+            }
+          } else if (state.activity === 3) {
             if (state.tab !== "a2b_quiz") {
               switchTab("a2b_quiz");
             } else {
@@ -4434,6 +5268,8 @@
         renderA2Quiz();
         renderA2bQ6();
         renderA2bQuiz();
+        renderA3Q2();
+        renderA3Quiz();
 
         const initTab = params.get("tab");
         if (initTab && Object.prototype.hasOwnProperty.call(TAB_ACTIVITY, initTab)) {
