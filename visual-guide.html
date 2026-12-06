@@ -472,6 +472,8 @@
         align-items: center;
         flex-wrap: wrap;
         gap: 4px;
+        max-width: 100%;
+        overflow-x: auto;
         background: #e2e8f0;
         padding: 4px;
         border-radius: 12px;
@@ -480,12 +482,12 @@
 
       .act-switch-btn {
         min-height: 38px;
-        padding: 5px 15px;
+        padding: 5px 12px;
         border-radius: 9px;
         border: none;
         background: transparent;
         color: #334155;
-        font-size: 15.5px;
+        font-size: 14.5px;
         font-weight: 900;
         cursor: pointer;
         white-space: nowrap;
@@ -943,7 +945,7 @@
           <div class="card">
             <div class="quiz-top">
               <div id="gameDots" class="q-dots"></div>
-              <div id="gameScorePill" class="score-pill">已過關 0 / 10 題</div>
+              <div id="gameScorePill" class="score-pill">已過關 0 / 12 題</div>
             </div>
             <div id="gameBody"></div>
           </div>
@@ -953,6 +955,7 @@
 
     <script src="p106-diagrams.js"></script>
     <script src="p108-diagrams.js"></script>
+    <script src="p110-diagrams.js"></script>
     <script>
       (() => {
         "use strict";
@@ -960,9 +963,9 @@
         const state = {
           tab: "box",
           sfxOn: true,
-          // 分頁 1：神秘紙箱（預設進入活動 3 P.108–109 圖解）
-          boxGroup: "a3",
-          boxId: "a3_q1_1",
+          // 分頁 1：神秘紙箱（預設進入活動 4 P.110–111 圖解）
+          boxGroup: "a4",
+          boxId: "a4_q1",
           boxVariants: {},
           boxStep: 1, // 1=神秘紙箱, 2=打開變括號, 3=搭電梯算完
           boxOmitParen: false,
@@ -1025,6 +1028,7 @@
          * 分頁 1：📦 神秘紙箱（納入活動二全 9 題 ＋ 活動一 3 題）
          * ======================================================= */
         const BOX_GROUPS = [
+          { key: "a4", label: "活動 4｜P.110–111 🖼️" },
           { key: "a3", label: "活動 3｜P.108–109 🖼️" },
           { key: "a2b", label: "活動 2｜P.106–107 🖼️" },
           { key: "a2a", label: "活動 2｜P.104–105" },
@@ -1032,6 +1036,113 @@
         ];
 
         const BOX_CASES = [
+          {
+            id: "a4_q1",
+            group: "a4",
+            btnLabel: "① 哈密瓜裝箱",
+            chipBar: "每 8 個哈密瓜裝成一箱",
+            story: "王伯伯採收哈密瓜，每 8 個裝成一箱，昨天採收了 36 箱，今天採收了 400 個，兩天共採收了幾箱哈密瓜？",
+            boxPos: "right",
+            otherIcon: "📦 昨天 36 箱",
+            keepOther: "36 ＋",
+            op: "＋",
+            boxName: "📦 今天 400 個裝幾箱",
+            innerExpr: "400 ÷ 8",
+            innerVal: "50",
+            ans: "86",
+            unit: "箱",
+            canOmitParen: true,
+            divPriority: true,
+            noParenExpr: "36 ＋ 400 ÷ 8",
+            step1Note: "💡 單位不同！36 箱不能直接加 400 個，先把今天「400 個能裝成幾箱」放紙箱！",
+            step2Note: "📦 紙箱打開變 ( 400 ÷ 8 )！因為同時有加和除時「先算除的部分」，括號也可以拆掉喔！",
+          },
+          {
+            id: "a4_q2",
+            group: "a4",
+            btnLabel: "② 生日蛋糕找錢",
+            story: "宇翔有 500 元，和姐姐合買一個 360 元的生日蛋糕，兩人出的錢一樣多，宇翔還剩下多少元？",
+            boxPos: "right",
+            otherIcon: "💵 宇翔 500 元",
+            keepOther: "500 －",
+            op: "－",
+            boxName: "📦 1 人出幾元（兩人＝÷2）",
+            innerExpr: "360 ÷ 2",
+            innerVal: "180",
+            ans: "320",
+            unit: "元",
+            canOmitParen: true,
+            divPriority: true,
+            noParenExpr: "500 － 360 ÷ 2",
+            step1Note: "💡 「兩人出的錢一樣多」就是 ÷ 2！宇翔原本的 500 元站最左邊，減掉右邊紙箱「1 人出幾元」。",
+            step2Note: "📦 紙箱打開變 ( 360 ÷ 2 )，因為減和除在一起時先算除法，可直接寫成 500 － 360 ÷ 2！",
+          },
+          {
+            id: "a4_try",
+            group: "a4",
+            btnLabel: "做做看 小餐包",
+            story: "84 個小餐包新鮮出爐，每 6 個裝成一袋，賣出 11 袋後，還剩下幾袋？",
+            boxPos: "left",
+            boxName: "📦 84 個共裝幾袋",
+            op: "－",
+            otherIcon: "🛍️ 賣出 11 袋",
+            keepOther: "－ 11",
+            innerExpr: "84 ÷ 6",
+            innerVal: "14",
+            ans: "3",
+            unit: "袋",
+            canOmitParen: true,
+            divPriority: true,
+            noParenExpr: "84 ÷ 6 － 11",
+            step1Note: "💡 84 個還不是袋！先把「84 個共裝幾袋」放紙箱算成袋數，再減賣出的 11 袋。",
+            step2Note: "📦 除法本來就先算，又站在最左邊！拆掉括號寫成 84 ÷ 6 － 11 就好！",
+          },
+          {
+            id: "a4_q3",
+            group: "a4",
+            btnLabel: "③ 聖誕老公公",
+            chipBar: "甲班 24 人｜乙班 26 人｜共摺 300 個",
+            story: "四年級甲、乙兩班共要摺 300 個聖誕老公公，送給一、二年級小朋友，甲班 24 人、乙班 26 人，每人摺一樣多，每人摺幾個？",
+            boxPos: "right",
+            otherIcon: "🎅 共摺 300 個",
+            keepOther: "300 ÷",
+            op: "÷",
+            boxName: "📦 兩班共有幾人",
+            innerExpr: "24 ＋ 26",
+            innerVal: "50",
+            ans: "6",
+            unit: "個",
+            canOmitParen: false,
+            step1Note: "💡 被平分的「300 個」一定要站最左邊！右邊紙箱裝著「甲乙兩班總人數」（一、二年級不用算）。",
+            step2Note: "🚨 紙箱裡是加法 ( 24 ＋ 26 )！想先算總人數再除，紅括號絕對不能省！（漏括號會先算 300÷24 除不盡！）",
+          },
+          {
+            id: "a4_q4",
+            group: "a4",
+            btnLabel: "④ 雞蛋裝盒",
+            story: "一箱雞蛋有 170 顆，不小心打破 8 顆，剩下的每 6 顆裝成一盒，一共可以裝成幾盒？",
+            boxPos: "left",
+            boxName: "📦 扣掉破掉剩幾顆",
+            op: "÷",
+            otherIcon: "🥚 每 6 顆裝一盒",
+            keepOther: "÷ 6",
+            innerExpr: "170 － 8",
+            innerVal: "162",
+            ans: "27",
+            unit: "盒",
+            canOmitParen: false,
+            divPriority: true,
+            step1Note: "💡 打破的 8 顆不能賣！先在左邊紙箱算出「剩下幾顆好蛋」，再除以每盒 6 顆。",
+            step2Note: "🚨 小心！雖然減法在最左邊，但後面有「÷ 6」，不加紅括號 ( 170 － 8 ) 會變成先算 8 ÷ 6 喔！",
+          },
+          {
+            id: "a4_q5",
+            group: "a4",
+            btnLabel: "⑤ 算式比一比",
+            type: "compare",
+            compareLib: "p110",
+            story: "下面兩個算式算出來的答案會相同嗎？用「1. 找括號 → 2. 找除號 ÷」對比結果長條！",
+          },
           {
             id: "a3_q1_1",
             group: "a3",
@@ -1625,7 +1736,12 @@
           `;
 
           if (activeCase.type === "compare") {
-            const cmpLib = activeCase.compareLib === "p108" ? window.P108Diagrams : window.P106Diagrams;
+            const cmpLib =
+              activeCase.compareLib === "p110"
+                ? window.P110Diagrams
+                : activeCase.compareLib === "p108"
+                ? window.P108Diagrams
+                : window.P106Diagrams;
             const cmpGroups = cmpLib ? cmpLib.COMPARE_GROUPS : [];
             const cmpBtnsHtml = cmpGroups
               .map(
@@ -1683,6 +1799,8 @@
               ? window.P106Diagrams
               : activeCase.group === "a3" && window.P108Diagrams
               ? window.P108Diagrams
+              : activeCase.group === "a4" && window.P110Diagrams
+              ? window.P110Diagrams
               : null;
           const diagramHtml = diagLib
             ? diagLib.renderWordDiagram({
@@ -1697,9 +1815,19 @@
           if (bc.boxPos === "both") {
             posBadgeHtml = `<span class="pos-badge left">✨ 兩邊都是乘法先算！拆掉括號照樣先算乘法（括號可省略）</span>`;
           } else if (bc.boxPos === "right" && bc.canOmitParen) {
-            posBadgeHtml = `<span class="pos-badge left">✨ 乘法天生自帶先算！就算在右邊，括號也可以省略</span>`;
+            posBadgeHtml = `<span class="pos-badge left">${
+              bc.divPriority
+                ? "✨ 除法天生自帶先算！就算在右邊，括號也可以省略"
+                : "✨ 乘法天生自帶先算！就算在右邊，括號也可以省略"
+            }</span>`;
+          } else if (bc.boxPos === "left" && bc.canOmitParen && bc.divPriority) {
+            posBadgeHtml = `<span class="pos-badge left">✨ 除法天生自帶先算（又在最左邊），括號可以省略！</span>`;
           } else if (bc.boxPos === "left" && !bc.canOmitParen) {
-            posBadgeHtml = `<span class="pos-badge right">⚠️ 想先算加／減再乘，就算在左邊也一定要留紅括號 (　)！</span>`;
+            posBadgeHtml = `<span class="pos-badge right">${
+              bc.divPriority
+                ? "⚠️ 想先算加／減再除，就算在左邊也一定要留紅括號 (　)！"
+                : "⚠️ 想先算加／減再乘，就算在左邊也一定要留紅括號 (　)！"
+            }</span>`;
           } else if (bc.boxPos === "left") {
             posBadgeHtml = `<span class="pos-badge left">⬅️ 紙箱在最左邊｜由左而右原本就會先算（括號可省略）</span>`;
           } else {
@@ -1770,7 +1898,9 @@
               bc.boxPos === "left"
                 ? `${parenExprHtml}<span>${bc.op}</span><span class="total-left-pill">${bc.otherIcon}</span>`
                 : `<span class="total-left-pill">${bc.otherIcon}</span><span>${bc.op}</span>${parenExprHtml}`;
-            const omitMsg = bc.mulPriority
+            const omitMsg = bc.divPriority
+              ? `✂️ 括號拆掉了！因為同時有加減和除法時「先算除法」，寫成 <b>${bc.noParenExpr}</b> 算出的答案完全一樣！`
+              : bc.mulPriority
               ? `✂️ 括號拆掉了！因為同時有加減和乘法時「先算乘法」，寫成 <b>${bc.noParenExpr}</b> 算出的答案完全一樣！`
               : `✂️ 括號拆掉了！因為在最左邊，由左而右先算的還是 <b>${bc.innerExpr}</b>，寫成 <b>${bc.noParenExpr}</b> 也完全正確！`;
             const noteHtml = omit ? `<div class="strip-card ok">${omitMsg}</div>` : `<div class="strip-card warn">${bc.step2Note}</div>`;
@@ -1968,6 +2098,38 @@
             offAns: 35,
             onAns: 115,
           },
+          {
+            label: "9. 60＋120÷4（除法先算・可省）",
+            a: "60",
+            op1: "＋",
+            b: "120",
+            op2: "÷",
+            c: "4",
+            parenSide: "right",
+            offFirst: "right",
+            onFirst: "right",
+            same: true,
+            offSteps: ["60 ＋ 120 ÷ 4", "60 ＋ 30", "90"],
+            onSteps: ["60 ＋ ( 120 ÷ 4 )", "60 ＋ 30", "90"],
+            offAns: 90,
+            onAns: 90,
+          },
+          {
+            label: "10. 52－16÷4（減號在左・有差）",
+            a: "52",
+            op1: "－",
+            b: "16",
+            op2: "÷",
+            c: "4",
+            parenSide: "left",
+            offFirst: "right",
+            onFirst: "left",
+            same: false,
+            offSteps: ["52 － 16 ÷ 4", "52 － 4", "48"],
+            onSteps: ["( 52 － 16 ) ÷ 4", "36 ÷ 4", "9"],
+            offAns: 48,
+            onAns: 9,
+          },
         ];
 
         function renderTogglePanel() {
@@ -2002,7 +2164,9 @@
 
           const offRuleMsg =
             tc.offFirst === "right"
-              ? "現在是 <b>括號 OFF</b>（有加和乘沒括號 → 要先算乘法！），點上方開關加上括號試試看！"
+              ? `現在是 <b>括號 OFF</b>（有加／減和${tc.op2 === "÷" ? "除" : "乘"}沒括號 → 要先算${
+                  tc.op2 === "÷" ? "除法" : "乘法"
+                }！），點上方開關加上括號試試看！`
               : "現在是 <b>括號 OFF</b>（由左而右先算左邊），點上方開關加上括號試試看！";
 
           const verdictHtml = !isOn
@@ -2206,6 +2370,28 @@
             firstVal: "23",
             ans: "115",
             wrongHint: "左邊有括號 ( 20 ＋ 3 )，就像打開神秘紙箱 📦，一定要最先算括號裡面！",
+          },
+          {
+            expr: "500 － 360 ÷ 2",
+            leftPair: "500 － 360",
+            rightPair: "360 ÷ 2",
+            correctSide: "right",
+            keepLeft: "500 －",
+            firstExpr: "360 ÷ 2",
+            firstVal: "180",
+            ans: "320",
+            wrongHint: "同時有減法和除法、沒有括號時，要先算右邊的除法 360 ÷ 2 喔！",
+          },
+          {
+            expr: "( 170 － 8 ) ÷ 6",
+            leftPair: "( 170 － 8 )",
+            rightPair: "8 ÷ 6",
+            correctSide: "left",
+            firstExpr: "( 170 － 8 )",
+            keepRight: "÷ 6",
+            firstVal: "162",
+            ans: "27",
+            wrongHint: "左邊有括號 ( 170 － 8 )，有括號最大，要先算括號裡面喔！",
           },
         ];
 

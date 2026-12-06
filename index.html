@@ -8,7 +8,7 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>整數四則｜P.102–109</title>
+    <title>整數四則｜P.102–111</title>
     <style>
       :root {
         --bg: #eef4fb;
@@ -78,19 +78,26 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
         background: #e2e8f0;
         padding: 3px;
         border-radius: 12px;
       }
 
+      .act-switch::-webkit-scrollbar {
+        display: none;
+      }
+
       .act-switch-btn {
         min-height: 34px;
-        padding: 4px 14px;
+        padding: 4px 11px;
         border-radius: 9px;
         border: none;
         background: transparent;
         color: #334155;
-        font-size: 14.5px;
+        font-size: 14px;
         font-weight: 900;
         cursor: pointer;
         white-space: nowrap;
@@ -1158,7 +1165,7 @@
         <div class="hdr-top">
           <div class="brand">
             <span class="brand-badge">8</span>
-            <span>整數四則｜P.102–109</span>
+            <span>整數四則｜P.102–111</span>
           </div>
 
           <div class="act-switch" role="tablist" aria-label="活動切換">
@@ -1166,6 +1173,7 @@
             <button id="actBtn2" class="act-switch-btn" type="button" data-act-btn="2" aria-selected="false">活動 2｜P.104–105</button>
             <button id="actBtn3" class="act-switch-btn" type="button" data-act-btn="3" aria-selected="false">活動 2｜P.106–107</button>
             <button id="actBtn4" class="act-switch-btn" type="button" data-act-btn="4" aria-selected="false">活動 3｜P.108–109</button>
+            <button id="actBtn5" class="act-switch-btn" type="button" data-act-btn="5" aria-selected="false">活動 4｜P.110–111</button>
           </div>
 
           <div class="hdr-actions">
@@ -1204,6 +1212,14 @@
           <button class="tab-btn hidden-act" data-act="4" data-tab="a3_q1_4">①(4) 鑰匙圈特價</button>
           <button class="tab-btn hidden-act" data-act="4" data-tab="a3_q2">② 算式比一比</button>
           <button class="tab-btn hidden-act" data-act="4" data-tab="a3_quiz">🏆 活動3 挑戰</button>
+
+          <button class="tab-btn hidden-act" data-act="5" data-tab="a4_q1">① 哈密瓜裝箱</button>
+          <button class="tab-btn hidden-act" data-act="5" data-tab="a4_q2">② 生日蛋糕找錢</button>
+          <button class="tab-btn hidden-act" data-act="5" data-tab="a4_try">做做看 小餐包</button>
+          <button class="tab-btn hidden-act" data-act="5" data-tab="a4_q3">③ 聖誕老公公</button>
+          <button class="tab-btn hidden-act" data-act="5" data-tab="a4_q4">④ 雞蛋裝盒</button>
+          <button class="tab-btn hidden-act" data-act="5" data-tab="a4_q5">⑤ 算式比一比</button>
+          <button class="tab-btn hidden-act" data-act="5" data-tab="a4_quiz">🏆 活動4 挑戰</button>
         </nav>
       </header>
 
@@ -1285,6 +1301,25 @@
             <div id="a3QuizBody"></div>
           </div>
         </section>
+
+        <!-- 活動 5 分頁（課本活動 4 P.110–111 加減與除） -->
+        <section id="panel-a4_q1" class="panel"></section>
+        <section id="panel-a4_q2" class="panel"></section>
+        <section id="panel-a4_try" class="panel"></section>
+        <section id="panel-a4_q3" class="panel"></section>
+        <section id="panel-a4_q4" class="panel"></section>
+        <section id="panel-a4_q5" class="panel"></section>
+
+        <!-- 活動 5 🏆：活動4 挑戰 -->
+        <section id="panel-a4_quiz" class="panel">
+          <div class="card">
+            <div class="quiz-top">
+              <div id="a4QuizDots" class="q-dots"></div>
+              <div id="a4QuizScorePill" class="score-pill">已對完 0 / 4 題</div>
+            </div>
+            <div id="a4QuizBody"></div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -1302,6 +1337,7 @@
 
     <script src="p106-diagrams.js"></script>
     <script src="p108-diagrams.js"></script>
+    <script src="p110-diagrams.js"></script>
     <script>
       (() => {
         "use strict";
@@ -1312,7 +1348,7 @@
         const params = new URLSearchParams(window.location.search);
         const state = {
           activity: 1,
-          lastTabByAct: { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1" },
+          lastTabByAct: { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1", 5: "a4_q1" },
           tab: "q5",
           sfxOn: true,
           cheatOpen: false,
@@ -1356,6 +1392,11 @@
             a3_try: 0,
             a3_q1_3: 0,
             a3_q1_4: 0,
+            a4_q1: 0,
+            a4_q2: 0,
+            a4_try: 0,
+            a4_q3: 0,
+            a4_q4: 0,
           },
           a2Variants: {
             a2_q1_1: "doudou",
@@ -1365,6 +1406,7 @@
             a3_q1_1: "paren",
             a3_q1_3: "qiqi",
             a3_q1_4: "one",
+            a4_q1: "paren",
           },
           a2Extras: {},
           // 活動 2 挑戰 4 題 / B 路線 3 題
@@ -1400,6 +1442,12 @@
             a3_q1_3: false,
             a3_q1_4: false,
             a3_q2: false,
+            a4_q1: false,
+            a4_q2: false,
+            a4_try: false,
+            a4_q3: false,
+            a4_q4: false,
+            a4_q5: false,
           },
           // 活動 4（P.108–109 加減與乘）：算式比一比 & 挑戰
           a3Q2GroupIdx: 0,
@@ -1413,6 +1461,18 @@
           a3BIdx: 0,
           a3BHintOpen: false,
           a3BAnswers: {},
+          // 活動 5（課本活動 4 P.110–111 加減與除）：算式比一比 & 挑戰
+          a4Q5GroupIdx: 0,
+          a4Q5Underline: false,
+          a4Q5Solved: false,
+          a4Q5Story: false,
+          a4QuizIdx: 0,
+          a4QuizSteps: {},
+          a4QuizTrapOpen: false,
+          a4QuizCmp: {},
+          a4BIdx: 0,
+          a4BHintOpen: false,
+          a4BAnswers: {},
         };
 
         /* =========================================================
@@ -1820,6 +1880,66 @@
               items: [
                 "1–3 題請學生自己在簿子寫「一個算式」並算出答案；1、3 題可討論分開算 vs 湊套餐括號哪裡不同。",
                 "第 2 題特別檢查 3000－990×3 是否把「3000 －」照抄左邊；第 4 題比較 (60－9)×3 與 60－9×3。",
+              ],
+            },
+          ],
+          a4_q1: [
+            {
+              title: "🎯 關鍵切入（P.110 題 1）",
+              items: [
+                "提問：「36 箱和 400 個能直接 36＋400 嗎？」單位不同！一定要先把 400 個換成幾箱（400÷8＝50 箱），自然體會要先算除。",
+                "學生寫 36＋(400÷8) 或 36＋400÷8 都算對；按「📌 加減與除重點規則」彈出課本粉紅歸納框。",
+              ],
+            },
+          ],
+          a4_q2: [
+            {
+              title: "🚨 兩大陷阱抓漏（P.110 題 2）",
+              items: [
+                "隱藏數字：題幹沒有阿拉伯數字 2，「宇翔和姐姐、兩人出的錢一樣多」就是 ÷2！",
+                "先算 360÷2＝180 後，極易寫反成「＝180－500」；強調「500 －」沒算到要原位照抄在左邊。",
+              ],
+            },
+          ],
+          a4_try: [
+            {
+              title: "🎯 做做看（P.110）",
+              items: [
+                "「84 個」還不是「袋」，先算 84÷6＝14 袋，再減賣出的 11 袋；除法站左邊本來就先算，直接寫 84÷6－11。",
+              ],
+            },
+          ],
+          a4_q3: [
+            {
+              title: "🚨 干擾資訊＆括號必留（P.111 題 3）",
+              items: [
+                "先抓出「送給一、二年級的小朋友」只是故事裝飾，不可拿 1、2 來算！甲 24 人＋乙 26 人＝50 人。",
+                "被平分的「300 個」站最左邊；想先算總人數再除，寫成 300÷(24＋26) 括號絕不能省！",
+              ],
+            },
+          ],
+          a4_q4: [
+            {
+              title: "🔥 最左邊也要留括號！（P.111 題 4）",
+              items: [
+                "打破「在最左邊就不用括號」誤會！原本減法在左可省括號，但後面遇到「÷ 6」時，沒括號 (170－8) 會變成先算 8÷6！",
+              ],
+            },
+          ],
+          a4_q5: [
+            {
+              title: "🎯 3 關檢查口訣（P.111 題 5）",
+              items: [
+                "上台口念 3 層樓：① 找 (　) 優先 → ② 沒括號找 ×、÷ 優先 → ③ 剩下只有同級才由左而右。（四年級不教分配律、連除性質等名詞）",
+                "題 ① 60＋(120÷4) 與 60＋120÷4 答案「相同」；題 ② ③ 及 ★ 類似題因為先算換人，答案「不相同」。",
+              ],
+            },
+          ],
+          a4_quiz: [
+            {
+              title: "🏆 活動4 挑戰帶班流程",
+              items: [
+                "1–3 題取自 P.110–111 類似題，請學生先寫「一個算式」；第 2 題抓漏 122÷(35＋26) 被除數位置，第 3 題抓漏 (470－2)÷12 括號必留。",
               ],
             },
           ],
@@ -2234,6 +2354,7 @@
           const COMPARE_DIAGRAM_CFG = {
             a2bq6: { stateKey: "a2b_q6", lib: window.P106Diagrams },
             a3q2: { stateKey: "a3_q2", lib: window.P108Diagrams },
+            a4q5: { stateKey: "a4_q5", lib: window.P110Diagrams },
           };
           const cmpCfg = COMPARE_DIAGRAM_CFG[attrPrefix];
           const compareDiagramHtml =
@@ -3267,10 +3388,184 @@
               },
             ],
           },
+          a4_q1: {
+            badge: "1",
+            badgePill: false,
+            chipBar: "每 8 個哈密瓜裝成一箱",
+            prompt:
+              "王伯伯到果園採收哈密瓜，每 <span class='kw'>8 個</span>裝成一箱，昨天採收了 <span class='kw'>36 箱</span>，今天採收了 <span class='kw'>400 個</span>，兩天共採收了幾箱哈密瓜？",
+            audioId: "tb_a4_q1",
+            audioText:
+              "第一題。王伯伯到果園採收哈密瓜，每八個裝成一箱，昨天採收了三十六箱，今天採收了四百個，兩天共採收了幾箱哈密瓜？把問題用一個算式記下來，再算算看。",
+            variants: [
+              {
+                key: "paren",
+                label: "👦 有寫括號（課本寫法）",
+                data: {
+                  split1: { label: "今天 400 個可裝成幾箱", expr: "400 ÷ 8 ＝ 50" },
+                  split2: { label: "兩天共採收幾箱", expr: "36 ＋ 50 ＝ 86" },
+                  combined: { keepLeft: "36 ＋", firstPart: "( 400 ÷ 8 )", firstVal: "50" },
+                  ans: "86",
+                  unit: "箱",
+                  noteHtml: "除法本來就先算，也可以省掉括號寫成 36＋400÷8",
+                },
+              },
+              {
+                key: "omit",
+                label: "👧 省略括號（先除後加）",
+                data: {
+                  split1: { label: "今天 400 個可裝成幾箱", expr: "400 ÷ 8 ＝ 50" },
+                  split2: { label: "兩天共採收幾箱", expr: "36 ＋ 50 ＝ 86" },
+                  combined: { keepLeft: "36 ＋", firstPart: "400 ÷ 8", firstVal: "50" },
+                  ans: "86",
+                  unit: "箱",
+                  noteHtml: "算式中同時有加和除，先算除的部分，答 86 箱一樣對！",
+                },
+              },
+            ],
+            extraToggle: {
+              btnLabel: "💡 為什麼不能直接 36＋400？",
+              btnStyle: "amber",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "❌ 單位不同！「箱」不能直接加「個」",
+                  body: "36 是「箱」，400 是「個」，要先用 400 ÷ 8 ＝ 50 箱，變成同單位才能加！",
+                },
+                {
+                  tone: "ok",
+                  title: "✅ 因為除法要先算，兩種寫法答案相同！",
+                  math: "36 ＋ (400 ÷ 8) ＝ 36 ＋ 400 ÷ 8 ＝ 86 箱",
+                },
+              ],
+            },
+            extraRule: {
+              btnLabel: "📌 加減與除重點規則",
+              mode: "addsubdiv",
+            },
+          },
+          a4_q2: {
+            badge: "2",
+            badgePill: false,
+            prompt:
+              "宇翔有 <span class='kw'>500 元</span>，和姐姐合買一個 <span class='kw'>360 元</span>的生日蛋糕，兩人出的錢一樣多，宇翔還剩下多少元？",
+            audioId: "tb_a4_q2",
+            audioText:
+              "第二題。宇翔有五百元，和姐姐合買一個三百六十元的生日蛋糕，兩人出的錢一樣多，宇翔還剩下多少元？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "1 人要出多少元（兩人＝÷2）", expr: "360 ÷ 2 ＝ 180" },
+              split2: { label: "宇翔還剩下多少元", expr: "500 － 180 ＝ 320" },
+              combined: { keepLeft: "500 －", firstPart: "360 ÷ 2", firstVal: "180" },
+              ans: "320",
+              unit: "元",
+              noteHtml: "「兩人」隱藏了除以 2！沒算到的 500 － 原位照抄左邊",
+            },
+            extraToggle: {
+              btnLabel: "🔥 隱藏數字／寫反會怎樣？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "ok",
+                  title: "✅ 寫成 500 － (360 ÷ 2) 答案一樣",
+                  math: "500 － (360 ÷ 2) ＝ 500 － 180 ＝ 320 元",
+                },
+                {
+                  tone: "bad",
+                  title: "❌ 常見錯寫：＝ 180 － 500",
+                  body: "先算完右邊 360÷2＝180 後，「500 －」要直接掉下來放左邊，不能搬家！",
+                },
+              ],
+            },
+          },
+          a4_try: {
+            badge: "做",
+            badgePill: false,
+            prompt:
+              "<span class='kw'>84 個</span>小餐包新鮮出爐，每 <span class='kw'>6 個</span>裝成一袋，賣出 <span class='kw'>11 袋</span>後，還剩下幾袋？",
+            audioId: "tb_a4_try",
+            audioText:
+              "做做看。八十四個小餐包新鮮出爐，每六個裝成一袋，賣出十一袋後，還剩下幾袋？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "84 個共裝成幾袋", expr: "84 ÷ 6 ＝ 14" },
+              split2: { label: "賣出後還剩下幾袋", expr: "14 － 11 ＝ 3" },
+              combined: { firstPart: "84 ÷ 6", keepRight: "－ 11", firstVal: "14" },
+              ans: "3",
+              unit: "袋",
+              noteHtml: "除法在左又本來就先算，直接寫 84÷6－11",
+            },
+          },
+          a4_q3: {
+            badge: "3",
+            badgePill: false,
+            chipBar: "甲班 24 人｜乙班 26 人｜共摺 300 個",
+            prompt:
+              "四年級甲、乙兩班共要摺 <span class='kw'>300 個</span>聖誕老公公，送給一、二年級的小朋友，甲班有 <span class='kw'>24 人</span>，乙班有 <span class='kw'>26 人</span>，每人都要摺一樣多，每人要摺幾個聖誕老公公？",
+            audioId: "tb_a4_q3",
+            audioText:
+              "第三題。四年級甲、乙兩班共要摺三百個聖誕老公公，送給一、二年級的小朋友，甲班有二十四人，乙班有二十六人，每人都要摺一樣多，每人要摺幾個聖誕老公公？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "甲、乙兩班共有幾人", expr: "24 ＋ 26 ＝ 50" },
+              split2: { label: "每人要摺幾個", expr: "300 ÷ 50 ＝ 6" },
+              combined: { keepLeft: "300 ÷", firstPart: "( 24 ＋ 26 )", firstVal: "50" },
+              ans: "6",
+              unit: "個",
+              noteHtml: "想先算總人數，( 24＋26 ) 的紅括號絕不能省！",
+            },
+            extraToggle: {
+              btnLabel: "🔥 漏括號／看錯數字會怎樣？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "❌ 漏括號 300 ÷ 24 ＋ 26（除不盡！）",
+                  body: "沒加括號會變成先算 300÷24！想先算加法再除，一定要用 ( 24 ＋ 26 ) 鎖住！",
+                },
+                {
+                  tone: "ok",
+                  title: "👀 「一、二年級」不是算式裡的數字！",
+                  body: "「送給一、二年級的小朋友」只是告訴我們禮物送給誰，不要把 1、2 拿進算式裡算喔。",
+                },
+              ],
+            },
+          },
+          a4_q4: {
+            badge: "4",
+            badgePill: false,
+            prompt:
+              "一箱雞蛋有 <span class='kw'>170 顆</span>，在搬運過程中，不小心打破 <span class='kw'>8 顆</span>，剩下的每 <span class='kw'>6 顆</span>裝成一盒，一共可以裝成幾盒？",
+            audioId: "tb_a4_q4",
+            audioText:
+              "第四題。一箱雞蛋有一百七十顆，在搬運過程中，不小心打破八顆，剩下的每六顆裝成一盒，一共可以裝成幾盒？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "扣掉打破的還剩幾顆", expr: "170 － 8 ＝ 162" },
+              split2: { label: "每 6 顆裝成一盒，共裝幾盒", expr: "162 ÷ 6 ＝ 27" },
+              combined: { firstPart: "( 170 － 8 )", keepRight: "÷ 6", firstVal: "162" },
+              ans: "27",
+              unit: "盒",
+              noteHtml: "減法就算在最左邊，後面有 ÷ 仍必留紅括號！",
+            },
+            extraToggle: {
+              btnLabel: "🔥 在最左邊也要括號嗎？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "❌ 漏括號 170 － 8 ÷ 6 ＝ ？？",
+                  body: "同時有減和除時「除法先算」，不加括號會變成先算 8 ÷ 6 除不盡！",
+                },
+                {
+                  tone: "ok",
+                  title: "✅ 想先算減法再除，就算在最左邊也要括號！",
+                  math: "( 170 － 8 ) ÷ 6 ＝ 162 ÷ 6 ＝ 27 盒",
+                },
+              ],
+            },
+          },
         };
 
         const P106_WORD_DIAGRAM_TABS = new Set(["a2b_q3", "a2b_try", "a2b_q4", "a2b_q5"]);
         const P108_WORD_DIAGRAM_TABS = new Set(["a3_q1_1", "a3_q1_2", "a3_try", "a3_q1_3", "a3_q1_4"]);
+        const P110_WORD_DIAGRAM_TABS = new Set(["a4_q1", "a4_q2", "a4_try", "a4_q3", "a4_q4"]);
 
         function renderA2Lesson(tabId) {
           const cfg = A2_LESSONS[tabId];
@@ -3302,6 +3597,8 @@
               ? window.P106Diagrams
               : P108_WORD_DIAGRAM_TABS.has(tabId) && window.P108Diagrams
               ? window.P108Diagrams
+              : P110_WORD_DIAGRAM_TABS.has(tabId) && window.P110Diagrams
+              ? window.P110Diagrams
               : null;
           const hasWordDiag = Boolean(wordDiagLib);
           const diagOpen = Boolean(state.a2DiagramOpen[tabId]);
@@ -4329,6 +4626,348 @@
         }
 
         /* =========================================================
+         * 12C. 活動 5（課本活動 4 P.110–111 加減與除）：算式比一比 & 挑戰
+         * ======================================================= */
+        const A4_Q5_GROUPS = [
+          {
+            id: "tb_a4_q5_1",
+            label: "課本 ①",
+            bonus: false,
+            fallback: "第五題第一小題。六十加，括號一百二十除以四，和六十加一百二十除以四，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "60 ＋ ",
+              first: "(120 ÷ 4)",
+              post: "",
+              step1: "60 ＋ 30",
+              step2: "90",
+              story: "有括號先算 (120÷4)＝30 → 60＋30＝90（除法本來先算，括號可省）",
+            },
+            right: {
+              pre: "60 ＋ ",
+              first: "120 ÷ 4",
+              post: "",
+              step1: "60 ＋ 30",
+              step2: "90",
+              story: "沒括號也要先算 120÷4＝30 → 60＋30＝90",
+            },
+            same: true,
+          },
+          {
+            id: "tb_a4_q5_2",
+            label: "課本 ②",
+            bonus: false,
+            fallback: "第五題第二小題。四十八除以，括號三加五，和四十八除以三加五，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "48 ÷ ",
+              first: "(3 ＋ 5)",
+              post: "",
+              step1: "48 ÷ 8",
+              step2: "6",
+              story: "有括號先算 3＋5＝8 → 48÷8＝6",
+            },
+            right: {
+              pre: "",
+              first: "48 ÷ 3",
+              post: " ＋ 5",
+              step1: "16 ＋ 5",
+              step2: "21",
+              story: "沒括號先算除法 48÷3＝16 → 16＋5＝21",
+            },
+            same: false,
+          },
+          {
+            id: "tb_a4_q5_3",
+            label: "課本 ③",
+            bonus: false,
+            fallback: "第五題第三小題。括號五十二減十六，除以四，和五十二減十六除以四，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "",
+              first: "(52 － 16)",
+              post: " ÷ 4",
+              step1: "36 ÷ 4",
+              step2: "9",
+              story: "有括號先算 52－16＝36 → 36÷4＝9",
+            },
+            right: {
+              pre: "52 － ",
+              first: "16 ÷ 4",
+              post: "",
+              step1: "52 － 4",
+              step2: "48",
+              story: "沒括號先算除法 16÷4＝4 → 52－4＝48（減在左遇除仍要括號！）",
+            },
+            same: false,
+          },
+          {
+            id: "tb_a4_q5_4",
+            label: "★ 類似題",
+            bonus: true,
+            fallback: "補充類似題。六百三十除以三十減九，和六百三十除以，括號三十減九，這兩個算式的答案會相同嗎？",
+            left: {
+              pre: "",
+              first: "630 ÷ 30",
+              post: " － 9",
+              step1: "21 － 9",
+              step2: "12",
+              story: "沒括號先算除法 630÷30＝21 → 21－9＝12",
+            },
+            right: {
+              pre: "630 ÷ ",
+              first: "(30 － 9)",
+              post: "",
+              step1: "630 ÷ 21",
+              step2: "30",
+              story: "有括號先算 30－9＝21 → 630÷21＝30",
+            },
+            same: false,
+          },
+        ];
+
+        function renderA4Q5() {
+          renderCompareStage({
+            panelId: "panel-a4_q5",
+            badge: "5",
+            groups: A4_Q5_GROUPS,
+            groupIdx: state.a4Q5GroupIdx,
+            underline: state.a4Q5Underline,
+            solved: state.a4Q5Solved,
+            story: state.a4Q5Story,
+            attrPrefix: "a4q5",
+          });
+        }
+
+        const A4_QUIZ_GENERAL = [
+          {
+            id: "a4_c1",
+            type: "word",
+            prompt:
+              "印刷廠每 <span class='kw'>25 本</span>雜誌裝成一箱，今天印了 <span class='kw'>500 本</span>雜誌，昨天印了 <span class='kw'>6 箱</span>，昨天和今天總共印了幾箱雜誌？",
+            audioId: "a4_c1_q",
+            audioText:
+              "活動四挑戰第一題。印刷廠每二十五本雜誌裝成一箱，今天印了五百本雜誌，昨天印了六箱，昨天和今天總共印了幾箱雜誌？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 直接相加 6 ＋ 500（單位不同！「箱」不能直接加「本」，要先把 500 本÷25 換成箱！）",
+              "💡 寫成 6 ＋ (500 ÷ 25) 或 500 ÷ 25 ＋ 6 ＝ 26 箱也完全正確！",
+            ],
+            dual: {
+              split1: { label: "今天 500 本裝成幾箱", expr: "500 ÷ 25 ＝ 20" },
+              split2: { label: "昨天和今天共印幾箱", expr: "6 ＋ 20 ＝ 26" },
+              combined: { keepLeft: "6 ＋", firstPart: "500 ÷ 25", firstVal: "20" },
+              ans: "26",
+              unit: "箱",
+              noteHtml: "先除後加，括號可省（也可寫 6＋(500÷25)）",
+            },
+          },
+          {
+            id: "a4_c2",
+            type: "word",
+            prompt:
+              "參加科學營的男生有 <span class='kw'>35 人</span>，女生有 <span class='kw'>26 人</span>，老師要將手上 <span class='kw'>122 顆</span>的電池平分給所有小朋友，每個小朋友會拿到幾顆電池？",
+            audioId: "a4_c2_q",
+            audioText:
+              "活動四挑戰第二題。參加科學營的男生有三十五人，女生有二十六人，老師要將手上一百二十二顆的電池平分給所有小朋友，每個小朋友會拿到幾顆電池？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 漏括號 122 ÷ 35 ＋ 26（除不盡！想先算總人數必須加括號！）",
+              "❌ 寫反順序 (35 ＋ 26) ÷ 122（被平分的 122 顆電池一定要站最左邊！）",
+            ],
+            dual: {
+              split1: { label: "男女生共有幾人", expr: "35 ＋ 26 ＝ 61" },
+              split2: { label: "每人拿到幾顆電池", expr: "122 ÷ 61 ＝ 2" },
+              combined: { keepLeft: "122 ÷", firstPart: "( 35 ＋ 26 )", firstVal: "61" },
+              ans: "2",
+              unit: "顆",
+              noteHtml: "被分的 122 放最左邊，總人數必加紅括號",
+            },
+          },
+          {
+            id: "a4_c3",
+            type: "word",
+            prompt:
+              "一批剛做好的燈泡有 <span class='kw'>470 顆</span>，其中有 <span class='kw'>2 顆</span>是不良品，剩下的每 <span class='kw'>12 顆</span>裝成一盒，一共可以裝成幾盒？",
+            audioId: "a4_c3_q",
+            audioText:
+              "活動四挑戰第三題。一批剛做好的燈泡有四百七十顆，其中有兩顆是不良品，剩下的每十二顆燈泡裝成一盒，一共可以裝成幾盒？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 漏括號寫成 470 － 2 ÷ 12（後面有 ÷ 會先算 2÷12 除不盡！）",
+              "💡 想先算減法再除，就算在最左邊也要用 ( 470 － 2 ) 框起來！",
+            ],
+            dual: {
+              split1: { label: "扣掉不良品剩幾顆好燈泡", expr: "470 － 2 ＝ 468" },
+              split2: { label: "每 12 顆一盒共裝幾盒", expr: "468 ÷ 12 ＝ 39" },
+              combined: { firstPart: "( 470 － 2 )", keepRight: "÷ 12", firstVal: "468" },
+              ans: "39",
+              unit: "盒",
+              noteHtml: "減法就算在最左邊，遇 ÷ 仍必留括號！",
+            },
+          },
+          {
+            id: "a4_c4",
+            type: "compare",
+            prompt: "下面兩個算式的答案會相同嗎？先算算看再對答案！",
+            audioId: "a4_c4_q",
+            audioText:
+              "活動四挑戰第四題。想想看，三百加，括號五百除以二，和三百加五百除以二，這兩個算式的答案會相同嗎？",
+            left: { pre: "300 ＋ ", first: "(500 ÷ 2)", post: "", step1: "300 ＋ 250", step2: "550" },
+            right: { pre: "300 ＋ ", first: "500 ÷ 2", post: "", step1: "300 ＋ 250", step2: "550" },
+            same: true,
+          },
+        ];
+
+        const A4_QUIZ_B = [
+          {
+            id: "a4_s1",
+            lines: [
+              "看算式：<span class='kw'>10 ＋ 20 ÷ 2</span>",
+              "沒有括號時，要先算哪裡？",
+              "答案是多少？",
+            ],
+            ruleCard: "同時有加和除、沒有括號 → 先算除！　<b>10 ＋ <span class='underline-red'>20 ÷ 2</span></b>",
+            hint: "同時有加法和除法、沒有括號時，要先算除法：20 ÷ 2 ＝ 10，再算 10 ＋ 10。",
+            audioId: "a4_s1_q",
+            audioText: "第一題。看算式，十加二十除以二。沒有括號的時候，要先算哪裡？答案是多少？",
+            hintAudioId: "a4_s1_h",
+            hintAudioText: "小提示。同時有加法和除法，沒有括號時，要先算除法：二十除以二，等於十。再算十加十。",
+            correctIdx: 0,
+            options: [
+              {
+                text: "先算 20 ÷ 2，答案是 20",
+                audioId: "a4_s1_o0",
+                audioText: "先算二十除以二，答案是二十",
+                fb: "完全正確！有加和除時先算除法 20÷2＝10，再算 10＋10＝20！",
+              },
+              {
+                text: "先算 10 ＋ 20，答案是 15",
+                audioId: "a4_s1_o1",
+                audioText: "先算十加二十，答案是十五",
+                fb: "沒有括號時要先算除法 20÷2，不能先加喔！",
+              },
+            ],
+          },
+          {
+            id: "a4_s2",
+            lines: [
+              "小美有 <span class='kw'>100 元</span>，和弟弟合買一個 <span class='kw'>40 元</span>的蛋糕。",
+              "<span class='kw'>兩人</span>出的錢一樣多。",
+              "小美還剩下幾元？",
+            ],
+            dual: {
+              split1: { label: "1 人出幾元（兩人＝÷2）", expr: "40 ÷ 2 ＝ [ ？ ]" },
+              split2: { label: "小美還剩幾元", expr: "100 － [ ？ ]" },
+              combined: { keepLeft: "100 －", firstPart: "40 ÷ 2" },
+              ans: "80",
+              unit: "元",
+            },
+            hint: "兩個人平分就是除以 2！先算 40 ÷ 2 ＝ 20 元，再用 100 － 20。",
+            audioId: "a4_s2_q",
+            audioText: "第二題。小美有一百元，和弟弟合買一個四十元的蛋糕。兩人出的錢一樣多。小美還剩下幾元？",
+            hintAudioId: "a4_s2_h",
+            hintAudioText: "小提示。兩個人平分，就是除以二！先算四十除以二，等於二十元。再用一百減二十。",
+            correctIdx: 0,
+            options: [
+              { text: "80 元", audioId: "a4_s2_o0", audioText: "八十元", fb: "答對了！40÷2＝20 元，100－20＝80 元！" },
+              { text: "60 元", audioId: "a4_s2_o1", audioText: "六十元", fb: "蛋糕 40 元是兩人一起平分，一個人只付一半 40÷2＝20 元喔！" },
+            ],
+          },
+          {
+            id: "a4_s3",
+            lines: [
+              "有 <span class='kw'>30 顆</span>糖果，吃掉 <span class='kw'>6 顆</span>。",
+              "剩下的每 <span class='kw'>4 顆</span>裝成一袋。",
+              "可以裝幾袋？",
+            ],
+            dual: {
+              split1: { label: "吃掉後還剩幾顆糖", expr: "30 － 6 ＝ [ ？ ]" },
+              split2: { label: "每 4 顆一袋可裝幾袋", expr: "[ ？ ] ÷ 4" },
+              combined: { firstPart: "( 30 － 6 )", keepRight: "÷ 4" },
+              ans: "6",
+              unit: "袋",
+            },
+            hint: "先算吃掉後剩下幾顆糖：30 － 6 ＝ 24 顆，再每 4 顆裝一袋：24 ÷ 4。",
+            audioId: "a4_s3_q",
+            audioText: "第三題。有三十顆糖果，吃掉六顆。剩下的每四顆裝成一袋，可以裝幾袋？",
+            hintAudioId: "a4_s3_h",
+            hintAudioText: "小提示。先算吃掉後剩下幾顆糖：三十減六，等於二十四顆。再每四顆裝一袋：二十四除以四。",
+            correctIdx: 0,
+            options: [
+              { text: "6 袋", audioId: "a4_s3_o0", audioText: "六袋", fb: "太棒了！先算 (30－6)＝24 顆，再 24÷4＝6 袋！" },
+              { text: "24 袋", audioId: "a4_s3_o1", audioText: "二十四袋", fb: "24 是剩下的顆數，還要每 4 顆裝一袋：24÷4＝6 袋喔！" },
+            ],
+          },
+        ];
+
+        function isA4QuizDone(item, i) {
+          if (item.type === "word") return (state.a4QuizSteps[i] || 0) >= 4;
+          return Boolean(state.a4QuizCmp[i] && state.a4QuizCmp[i].solved);
+        }
+
+        function renderA4QuizB() {
+          renderRouteBQuiz({
+            dotsId: "a4QuizDots",
+            scoreId: "a4QuizScorePill",
+            bodyId: "a4QuizBody",
+            list: A4_QUIZ_B,
+            idxKey: "a4BIdx",
+            hintKey: "a4BHintOpen",
+            ansKey: "a4BAnswers",
+            prefix: "b5",
+          });
+        }
+
+        function renderA4Quiz() {
+          if (state.modeB) {
+            renderA4QuizB();
+            return;
+          }
+          const list = A4_QUIZ_GENERAL;
+          const idx = state.a4QuizIdx;
+          const q = list[idx];
+          const doneCount = list.reduce((acc, item, i) => acc + (isA4QuizDone(item, i) ? 1 : 0), 0);
+
+          document.getElementById("a4QuizScorePill").textContent = `已對完 ${doneCount} / ${list.length} 題`;
+          document.getElementById("a4QuizDots").innerHTML = list
+            .map((item, i) => {
+              let cls = i === idx ? "cur" : "";
+              if (isA4QuizDone(item, i)) cls += " right";
+              return `<button class="q-dot ${cls}" type="button" data-a4qdot="${i}">${i + 1}</button>`;
+            })
+            .join("");
+
+          let bodyContentHtml = "";
+          if (q.type === "word") {
+            const step = state.a4QuizSteps[idx] || 0;
+            bodyContentHtml = renderGeneralWordQuizBody("a4quiz", q, step, state.a4QuizTrapOpen);
+          } else {
+            const cmp = state.a4QuizCmp[idx] || { underline: false, solved: false };
+            bodyContentHtml = renderGeneralCompareQuizBody("data-a4qcmp", q, cmp);
+          }
+
+          const summaryHtml =
+            doneCount === list.length
+              ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                   <span>🎉 4 題全部對完答案！</span>
+                   <button id="btnResetA4Quiz" class="act-btn" type="button">↺ 全部隱藏重來</button>
+                 </div>`
+              : "";
+
+          document.getElementById("a4QuizBody").innerHTML = `
+            <div class="q-row">
+              <div class="q-title-wrap">
+                <span class="q-num-badge">${idx + 1}</span>
+                <p class="q-text">${q.prompt}</p>
+              </div>
+              <button class="speak-btn" type="button" data-audio-id="${q.audioId}" data-fallback="${q.audioText}">🔊 念題目</button>
+            </div>
+            ${bodyContentHtml}
+            ${summaryHtml}
+            <div class="quiz-footer">
+              <button id="btnA4QuizPrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${list.length} 題</span>
+              <button id="btnA4QuizNext" class="act-btn primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+            </div>
+          `;
+        }
+
+        /* =========================================================
          * 13. 事件綁定與活動切換
          * ======================================================= */
         const TAB_ACTIVITY = {
@@ -4356,6 +4995,13 @@
           a3_q1_4: 4,
           a3_q2: 4,
           a3_quiz: 4,
+          a4_q1: 5,
+          a4_q2: 5,
+          a4_try: 5,
+          a4_q3: 5,
+          a4_q4: 5,
+          a4_q5: 5,
+          a4_quiz: 5,
         };
 
         const VISUAL_CASE_TABS = new Set([
@@ -4378,6 +5024,12 @@
           "a3_q1_3",
           "a3_q1_4",
           "a3_q2",
+          "a4_q1",
+          "a4_q2",
+          "a4_try",
+          "a4_q3",
+          "a4_q4",
+          "a4_q5",
         ]);
 
         function syncVisualGuideHref(tab) {
@@ -4414,12 +5066,13 @@
           if (tab === "a2_quiz") renderA2Quiz();
           if (tab === "a2b_quiz") renderA2bQuiz();
           if (tab === "a3_quiz") renderA3Quiz();
+          if (tab === "a4_quiz") renderA4Quiz();
           syncVisualGuideHref(tab);
         }
 
         function switchActivity(act) {
           if (state.activity === act) return;
-          const fallbackTabs = { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1" };
+          const fallbackTabs = { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1", 5: "a4_q1" };
           const targetTab = state.lastTabByAct[act] || fallbackTabs[act] || "q5";
           switchTab(targetTab);
         }
@@ -4655,9 +5308,10 @@
               } else if (cmd === "story") {
                 playSfx("click");
                 state[storyKey] = !state[storyKey];
-              } else if (cmd === "diagram" && (attrPrefix === "a2bq6" || attrPrefix === "a3q2")) {
+              } else if (cmd === "diagram" && (attrPrefix === "a2bq6" || attrPrefix === "a3q2" || attrPrefix === "a4q5")) {
                 playSfx("click");
-                const key = attrPrefix === "a2bq6" ? "a2b_q6" : "a3_q2";
+                const diagMap = { a2bq6: "a2b_q6", a3q2: "a3_q2", a4q5: "a4_q5" };
+                const key = diagMap[attrPrefix];
                 state.a2DiagramOpen[key] = !state.a2DiagramOpen[key];
               } else if (cmd === "reset") {
                 playSfx("click");
@@ -4698,6 +5352,16 @@
           solKey: "a3Q2Solved",
           storyKey: "a3Q2Story",
           renderFn: renderA3Q2,
+        });
+
+        bindCompareStageEvents({
+          panelId: "panel-a4_q5",
+          attrPrefix: "a4q5",
+          grpKey: "a4Q5GroupIdx",
+          ulKey: "a4Q5Underline",
+          solKey: "a4Q5Solved",
+          storyKey: "a4Q5Story",
+          renderFn: renderA4Q5,
         });
 
         // 共用 B 路線互動處理
@@ -5184,6 +5848,112 @@
           }
         });
 
+        // 活動 5（課本活動 4 P.110–111 加減與除）挑戰區事件委託
+        document.getElementById("panel-a4_quiz").addEventListener("click", (e) => {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          if (
+            handleRouteBClick(e, {
+              list: A4_QUIZ_B,
+              idxKey: "a4BIdx",
+              hintKey: "a4BHintOpen",
+              ansKey: "a4BAnswers",
+              prefix: "b5",
+              renderFn: renderA4Quiz,
+            })
+          ) {
+            return;
+          }
+
+          const qdot = e.target.closest("[data-a4qdot]");
+          if (qdot) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a4QuizIdx = Number(qdot.getAttribute("data-a4qdot"));
+            state.a4QuizTrapOpen = false;
+            renderA4Quiz();
+            return;
+          }
+          const qstep = e.target.closest('[data-pstep^="a4quiz:"]');
+          if (qstep) {
+            const val = Number(qstep.getAttribute("data-pstep").split(":")[1]);
+            state.a4QuizSteps[state.a4QuizIdx] = val;
+            playSfx(val === 4 ? "ok" : "click");
+            renderA4Quiz();
+            return;
+          }
+          const qnav = e.target.closest('[data-pnav^="a4quiz:"]');
+          if (qnav) {
+            const act = qnav.getAttribute("data-pnav").split(":")[1];
+            const cur = state.a4QuizSteps[state.a4QuizIdx] || 0;
+            if (act === "prev" && cur > 0) {
+              playSfx("click");
+              state.a4QuizSteps[state.a4QuizIdx] = cur - 1;
+            } else if (act === "next" && cur < 4) {
+              const nextVal = cur + 1;
+              state.a4QuizSteps[state.a4QuizIdx] = nextVal;
+              playSfx(nextVal === 4 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state.a4QuizSteps[state.a4QuizIdx] = 4;
+            } else if (act === "reset") {
+              playSfx("click");
+              state.a4QuizSteps[state.a4QuizIdx] = 0;
+              state.a4QuizTrapOpen = false;
+            }
+            renderA4Quiz();
+            return;
+          }
+          if (e.target.closest('[data-qtrap="a4quiz"]')) {
+            playSfx("click");
+            state.a4QuizTrapOpen = !state.a4QuizTrapOpen;
+            renderA4Quiz();
+            return;
+          }
+          const qcmp = e.target.closest("[data-a4qcmp]");
+          if (qcmp) {
+            const cmd = qcmp.getAttribute("data-a4qcmp");
+            const cur = state.a4QuizCmp[state.a4QuizIdx] || { underline: false, solved: false };
+            if (cmd === "underline") {
+              playSfx("click");
+              state.a4QuizCmp[state.a4QuizIdx] = { underline: !cur.underline, solved: cur.solved };
+            } else if (cmd === "solve") {
+              playSfx("ok");
+              state.a4QuizCmp[state.a4QuizIdx] = { underline: true, solved: true };
+            } else if (cmd === "reset") {
+              playSfx("click");
+              state.a4QuizCmp[state.a4QuizIdx] = { underline: false, solved: false };
+            }
+            renderA4Quiz();
+            return;
+          }
+          if (e.target.id === "btnA4QuizPrev" && state.a4QuizIdx > 0) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a4QuizIdx--;
+            state.a4QuizTrapOpen = false;
+            renderA4Quiz();
+            return;
+          }
+          if (e.target.id === "btnA4QuizNext" && state.a4QuizIdx < A4_QUIZ_GENERAL.length - 1) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a4QuizIdx++;
+            state.a4QuizTrapOpen = false;
+            renderA4Quiz();
+            return;
+          }
+          if (e.target.id === "btnResetA4Quiz") {
+            playSfx("click");
+            SupportAudio.stop();
+            state.a4QuizIdx = 0;
+            state.a4QuizSteps = {};
+            state.a4QuizCmp = {};
+            state.a4QuizTrapOpen = false;
+            renderA4Quiz();
+          }
+        });
+
         // 重點規則彈窗控制（依活動動態切換加減／乘除文案）
         const RULE_TEXTS = {
           addsub:
@@ -5192,6 +5962,8 @@
             '在乘除混合的算式中，如果<span style="color:#86198f;">有括號時，就先算括號</span>的部分，<br />如果<span style="color:#86198f;">沒有括號，就由左而右</span>一步一步算。',
           addsubmul:
             '當算式中<span style="color:#86198f;">同時有加、減和乘</span>時，要<span style="color:#86198f;">先算乘的部分，再算加、減</span>。<br /><span style="font-size:0.78em; color:#64748b;">（如果有括號 (　)，一樣要最先算括號裡面！）</span>',
+          addsubdiv:
+            '當算式中<span style="color:#86198f;">同時有加、減和除</span>時，要<span style="color:#86198f;">先算除的部分，再算加、減</span>。<br /><span style="font-size:0.78em; color:#64748b;">（如果有括號 (　)，一樣要最先算括號裡面！）</span>',
         };
         const ruleModal = document.getElementById("ruleModal");
         const ruleModalText = document.getElementById("ruleModalText");
@@ -5210,6 +5982,7 @@
           if (state.tab === "q5") renderQ5();
           if (state.tab === "a2b_q3") renderA2Lesson("a2b_q3");
           if (state.tab === "a3_q1_1") renderA2Lesson("a3_q1_1");
+          if (state.tab === "a4_q1") renderA2Lesson("a4_q1");
         }
         document.getElementById("btnCloseRule").addEventListener("click", closeRuleModal);
         ruleModal.addEventListener("click", (e) => {
@@ -5229,7 +6002,13 @@
           SupportAudio.stop();
           state.modeB = !state.modeB;
           syncVerDot();
-          if (state.activity === 4) {
+          if (state.activity === 5) {
+            if (state.tab !== "a4_quiz") {
+              switchTab("a4_quiz");
+            } else {
+              renderA4Quiz();
+            }
+          } else if (state.activity === 4) {
             if (state.tab !== "a3_quiz") {
               switchTab("a3_quiz");
             } else {
@@ -5270,6 +6049,8 @@
         renderA2bQuiz();
         renderA3Q2();
         renderA3Quiz();
+        renderA4Q5();
+        renderA4Quiz();
 
         const initTab = params.get("tab");
         if (initTab && Object.prototype.hasOwnProperty.call(TAB_ACTIVITY, initTab)) {
