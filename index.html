@@ -1304,6 +1304,7 @@
             <button id="actBtn4" class="act-switch-btn" type="button" data-act-btn="4" aria-selected="false">活動 3｜P.108–109</button>
             <button id="actBtn5" class="act-switch-btn" type="button" data-act-btn="5" aria-selected="false">活動 4｜P.110–111</button>
             <button id="actBtn6" class="act-switch-btn" type="button" data-act-btn="6" aria-selected="false">活動 5｜P.112</button>
+            <button id="actBtn7" class="act-switch-btn" type="button" data-act-btn="7" aria-selected="false">📝 應用題圖解</button>
           </div>
 
           <div class="hdr-actions">
@@ -1355,6 +1356,13 @@
           <button class="tab-btn hidden-act" data-act="6" data-tab="a5_q1">① 算算看 6 題</button>
           <button class="tab-btn hidden-act" data-act="6" data-tab="a5_brain">🧠 動動腦 3□2□1</button>
           <button class="tab-btn hidden-act" data-act="6" data-tab="a5_quiz">🏆 活動5 挑戰</button>
+
+          <button class="tab-btn hidden-act" data-act="7" data-tab="ex_q1">① 圖畫紙進貨</button>
+          <button class="tab-btn hidden-act" data-act="7" data-tab="ex_q2">② 成衣裝袋</button>
+          <button class="tab-btn hidden-act" data-act="7" data-tab="ex_q3">③ 兄妹合買禮物</button>
+          <button class="tab-btn hidden-act" data-act="7" data-tab="ex_q4">④ 酪梨油與橄欖油</button>
+          <button class="tab-btn hidden-act" data-act="7" data-tab="ex_q5">⑤ 存錢買果汁機</button>
+          <button class="tab-btn hidden-act" data-act="7" data-tab="ex_quiz">🏆 類題挑戰</button>
         </nav>
       </header>
 
@@ -1471,6 +1479,24 @@
             <div id="a5QuizBody"></div>
           </div>
         </section>
+
+        <!-- 活動 7 分頁（📝 應用題圖解專區 5 題） -->
+        <section id="panel-ex_q1" class="panel"></section>
+        <section id="panel-ex_q2" class="panel"></section>
+        <section id="panel-ex_q3" class="panel"></section>
+        <section id="panel-ex_q4" class="panel"></section>
+        <section id="panel-ex_q5" class="panel"></section>
+
+        <!-- 活動 7 🏆：應用題類題挑戰 -->
+        <section id="panel-ex_quiz" class="panel">
+          <div class="card">
+            <div class="quiz-top">
+              <div id="exQuizDots" class="q-dots"></div>
+              <div id="exQuizScorePill" class="score-pill">已對完 0 / 3 題</div>
+            </div>
+            <div id="exQuizBody"></div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -1490,6 +1516,7 @@
     <script src="p108-diagrams.js"></script>
     <script src="p110-diagrams.js"></script>
     <script src="p112-diagrams.js"></script>
+    <script src="ex-diagrams.js"></script>
     <script>
       (() => {
         "use strict";
@@ -1500,7 +1527,7 @@
         const params = new URLSearchParams(window.location.search);
         const state = {
           activity: 1,
-          lastTabByAct: { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1", 5: "a4_q1", 6: "a5_tree" },
+          lastTabByAct: { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1", 5: "a4_q1", 6: "a5_tree", 7: "ex_q1" },
           tab: "q5",
           sfxOn: true,
           cheatOpen: false,
@@ -1549,6 +1576,11 @@
             a4_try: 0,
             a4_q3: 0,
             a4_q4: 0,
+            ex_q1: 0,
+            ex_q2: 0,
+            ex_q3: 0,
+            ex_q4: 0,
+            ex_q5: 0,
           },
           a2Variants: {
             a2_q1_1: "doudou",
@@ -1600,6 +1632,11 @@
             a4_q3: false,
             a4_q4: false,
             a4_q5: false,
+            ex_q1: true,
+            ex_q2: true,
+            ex_q3: true,
+            ex_q4: true,
+            ex_q5: true,
           },
           // 活動 4（P.108–109 加減與乘）：算式比一比 & 挑戰
           a3Q2GroupIdx: 0,
@@ -1644,6 +1681,13 @@
           a5BIdx: 0,
           a5BHintOpen: false,
           a5BAnswers: {},
+          // 活動 7（📝 應用題圖解專區）：類題挑戰
+          exQuizIdx: 0,
+          exQuizSteps: {},
+          exQuizTrapOpen: false,
+          exBIdx: 0,
+          exBHintOpen: false,
+          exBAnswers: {},
         };
 
         /* =========================================================
@@ -2147,6 +2191,59 @@
               title: "🏆 活動5 挑戰帶班流程",
               items: [
                 "題 1 取自 P.112 類似題 90÷(240÷8)＝3；題 2、3 練先乘後減與有括號先算；題 4 比一比 480÷8×6 vs 480÷(8×6) 複習只有乘除無括號由左而右。",
+              ],
+            },
+          ],
+          ex_q1: [
+            {
+              title: "🎯 單位歸一法引導（應用題 1）",
+              items: [
+                "先看上方實物圖解：1000 張是 25 包合起來的，進貨 6 包前一定要先求「1 包有幾張」＝1000÷25＝40 張。",
+                "只有乘和除、沒括號時由左而右算：1000÷25×6＝40×6＝240 張（不需要加括號）。",
+              ],
+            },
+          ],
+          ex_q2: [
+            {
+              title: "🎯 單位統一＆字眼抓漏（應用題 2）",
+              items: [
+                "問：「33 袋能直接加 17 件嗎？」不行！先把 33 袋算成總件數 25×33＝825 件。",
+                "特別圈出「還多出 17 件」：裝完袋子後原本工廠生產的還剩 17 件在桌上，所以總件數要用「＋ 17」不能用減！",
+              ],
+            },
+          ],
+          ex_q3: [
+            {
+              title: "🚨 隱藏數字＋最左必留括號（應用題 3）",
+              items: [
+                "先請學生圈出「兄妹共三人」→ 題幹沒寫阿拉伯數字 3，一定要記得除以 3！",
+                "想先算總價 (754＋35)＝789 再 ÷3，就算加法在最左邊，後面有 ÷ 時紅括號絕不能省！",
+              ],
+            },
+          ],
+          ex_q4: [
+            {
+              title: "🚨 同數重複使用＋做一半陷阱（應用題 4）",
+              items: [
+                "題目只寫一次 580，但實際算式會用到兩次：先用 580－130 算出橄欖油 450 元，再加回一瓶酪梨油 580 元。",
+                "最常見失分：算出橄欖油 450 元就寫答！盯緊問題最後一句「各買一瓶共要付多少元」。",
+              ],
+            },
+          ],
+          ex_q5: [
+            {
+              title: "🚨 隱藏時間換算＋不寫反（應用題 5）",
+              items: [
+                "第一步先指上方換算卡：1 年＝12 個月、半年＝6 個月 → 「一年半 ＝ 18 個月」（最常有人只乘 12 或乘 1.5）。",
+                "算出已存 250×18＝4500 元後，緊盯「6000 －」留在最左邊，防止寫反成 4500－6000！",
+              ],
+            },
+          ],
+          ex_quiz: [
+            {
+              title: "🏆 應用題類題帶班節奏",
+              items: [
+                "類題 1–3 分別對應剛才的單位歸一、隱藏人數＋最左括號、與半年＝6 個月照抄左邊。",
               ],
             },
           ],
@@ -3768,11 +3865,182 @@
               ],
             },
           },
+          ex_q1: {
+            badge: "1",
+            badgePill: false,
+            chipBar: "1000 張平分裝成 25 包｜誠誠書局進貨 6 包",
+            prompt:
+              "工廠將 <span class='kw'>1000 張</span>圖畫紙平分裝成 <span class='kw'>25 包</span>，誠誠書局進貨 <span class='kw'>6 包</span>，共是進貨幾張圖畫紙？",
+            audioId: "tb_ex_q1",
+            audioText:
+              "第一題。工廠將一千張圖畫紙平分裝成二十五包，誠誠書局進貨六包，共是進貨幾張圖畫紙？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "先算 1 包有幾張", expr: "1000 ÷ 25 ＝ 40" },
+              split2: { label: "進貨 6 包共有幾張", expr: "40 × 6 ＝ 240" },
+              combined: { firstPart: "1000 ÷ 25", keepRight: "× 6", firstVal: "40" },
+              ans: "240",
+              unit: "張",
+              noteHtml: "只有乘和除、沒括號 → 由左而右算，不需括號",
+            },
+            extraToggle: {
+              btnLabel: "🔥 誤先算 25 × 6 會怎樣？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "❌ 錯加括號：1000 ÷ ( 25 × 6 )",
+                  body: "25 包是原本全部的包數，6 包是書局買的，兩者不能相乘，而且 1000÷150 除不盡！",
+                },
+                {
+                  tone: "ok",
+                  title: "✅ 正確想法：先除成「1 包幾張」再乘以 6 包",
+                  math: "1000 ÷ 25 × 6 ＝ 40 × 6 ＝ 240 張",
+                },
+              ],
+            },
+          },
+          ex_q2: {
+            badge: "2",
+            badgePill: false,
+            chipBar: "每 25 件裝成一袋｜裝了 33 袋｜還多出 17 件",
+            prompt:
+              "製衣廠生產了一批成衣，每 <span class='kw'>25 件</span>裝成一袋，裝了 <span class='kw'>33 袋</span>後，還多出 <span class='kw'>17 件</span>，這批成衣共有多少件？",
+            audioId: "tb_ex_q2",
+            audioText:
+              "第二題。製衣廠生產了一批成衣，每二十五件裝成一袋，裝了三十三袋後，還多出十七件，這批成衣共有多少件？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "33 袋共有幾件", expr: "25 × 33 ＝ 825" },
+              split2: { label: "加上多出的 17 件", expr: "825 ＋ 17 ＝ 842" },
+              combined: { firstPart: "25 × 33", keepRight: "＋ 17", firstVal: "825" },
+              ans: "842",
+              unit: "件",
+              noteHtml: "先把「袋」乘成「件」，看清楚「還多出」要用加法",
+            },
+            extraToggle: {
+              btnLabel: "🔥 「還多出 17 件」要用加還是減？",
+              btnStyle: "amber",
+              cards: [
+                {
+                  tone: "ok",
+                  title: "✅ 裝好 33 袋後，桌上還有多的 17 件！",
+                  body: "這 17 件也是工廠生產出來的成衣，所以全部共生產多少件要「＋ 17」！",
+                },
+                {
+                  tone: "bad",
+                  title: "❌ 常見失分：誤寫成 25 × 33 － 17",
+                  body: "看到「多出」不是比大小，也不是壞掉或拿走，千萬別扣掉 17！",
+                },
+              ],
+            },
+          },
+          ex_q3: {
+            badge: "3",
+            badgePill: false,
+            chipBar: "兄妹共 3 人｜生日禮物 754 元｜卡片 35 元",
+            prompt:
+              "<span class='kw'>兄妹共三人</span>合買一份 <span class='kw'>754 元</span>的生日禮物，和一張 <span class='kw'>35 元</span>的卡片，送給爸爸，平均一人要分攤多少元？",
+            audioId: "tb_ex_q3",
+            audioText:
+              "第三題。兄妹共三人合買一份七百五十四元的生日禮物，和一張三十五元的卡片，送給爸爸，平均一人要分攤多少元？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "禮物＋卡片共花幾元", expr: "754 ＋ 35 ＝ 789" },
+              split2: { label: "平均 3 人分攤幾元（三人＝÷3）", expr: "789 ÷ 3 ＝ 263" },
+              combined: { firstPart: "( 754 ＋ 35 )", keepRight: "÷ 3", firstVal: "789" },
+              ans: "263",
+              unit: "元",
+              noteHtml: "「三人」＝÷3；加法在最左邊遇 ÷ 仍必留紅括號！",
+            },
+            extraToggle: {
+              btnLabel: "🔥 漏括號／漏看「三人」會怎樣？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "❌ 漏括號 754 ＋ 35 ÷ 3",
+                  body: "同時有加和除會變成先算 35÷3（除不盡！），加法就算在最左邊也要用 ( 754＋35 ) 鎖住！",
+                },
+                {
+                  tone: "ok",
+                  title: "👀 隱藏數字線索：「兄妹共三人」＝ 除以 3！",
+                  body: "題目故意用國字「三人」沒寫阿拉伯數字，讀題時記得直接圈起來標「÷ 3」！",
+                },
+              ],
+            },
+          },
+          ex_q4: {
+            badge: "4",
+            badgePill: false,
+            chipBar: "酪梨油 580 元｜橄欖油比酪梨油便宜 130 元",
+            prompt:
+              "一瓶酪梨油 <span class='kw'>580 元</span>，一瓶橄欖油比一瓶酪梨油<span class='kw'>便宜 130 元</span>，各買一瓶共要付多少元？",
+            audioId: "tb_ex_q4",
+            audioText:
+              "第四題。一瓶酪梨油五百八十元，一瓶橄欖油比一瓶酪梨油便宜一百三十元，各買一瓶共要付多少元？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "先算 1 瓶橄欖油幾元", expr: "580 － 130 ＝ 450" },
+              split2: { label: "各買一瓶共付幾元", expr: "580 ＋ 450 ＝ 1030" },
+              combined: { keepLeft: "580 ＋", firstPart: "( 580 － 130 )", firstVal: "450" },
+              ans: "1030",
+              unit: "元",
+              noteHtml: "580 會用到兩次！用括號清楚代表「一瓶橄欖油的錢」",
+            },
+            extraToggle: {
+              btnLabel: "🔥 常見錯法：只寫 580 － 130 就停？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "bad",
+                  title: "❌ 寫到 450 元就停下來！",
+                  body: "450 元只是「1 瓶橄欖油」的價錢，題目問的是「各買一瓶」共要付幾元，一定要再加一瓶酪梨油 580 元！",
+                },
+                {
+                  tone: "ok",
+                  title: "💡 580 會用到兩次！",
+                  math: "580（酪梨油）＋ (580 － 130)（橄欖油）＝ 1030 元",
+                },
+              ],
+            },
+          },
+          ex_q5: {
+            badge: "5",
+            badgePill: false,
+            chipBar: "果汁機 6000 元｜每月存 250 元｜已存一年半（18 個月）",
+            prompt:
+              "智興想買一臺 <span class='kw'>6000 元</span>的果汁機，他每個月存 <span class='kw'>250 元</span>，已經存了<span class='kw'>一年半</span>，還差多少元？",
+            audioId: "tb_ex_q5",
+            audioText:
+              "第五題。智興想買一臺六千元的果汁機，他每個月存兩百五十元，已經存了一年半，還差多少元？把問題用一個算式記下來，再算算看。",
+            dual: {
+              split1: { label: "先算一年半(18 個月)共存幾元", expr: "250 × 18 ＝ 4500" },
+              split2: { label: "目標 6000 元還差多少元", expr: "6000 － 4500 ＝ 1500" },
+              combined: { keepLeft: "6000 －", firstPart: "250 × 18", firstVal: "4500" },
+              ans: "1500",
+              unit: "元",
+              noteHtml: "先算一年半＝18 個月！沒算到的 6000 － 原位照抄左邊",
+            },
+            extraToggle: {
+              btnLabel: "🔥 一年半幾個月？／寫反會怎樣？",
+              btnStyle: "danger",
+              cards: [
+                {
+                  tone: "ok",
+                  title: "🗓️ 隱藏時間換算：一年半 ＝ 12 ＋ 6 ＝ 18 個月",
+                  body: "題目沒有寫數字 18！先算 1 年 12 個月加上半年 6 個月＝18 個月。",
+                },
+                {
+                  tone: "bad",
+                  title: "❌ 寫反順序：＝ 4500 － 6000",
+                  body: "先算完 250×18＝4500 後，沒算到的「6000 －」要直接搭電梯照抄在左邊！",
+                },
+              ],
+            },
+          },
         };
 
         const P106_WORD_DIAGRAM_TABS = new Set(["a2b_q3", "a2b_try", "a2b_q4", "a2b_q5"]);
         const P108_WORD_DIAGRAM_TABS = new Set(["a3_q1_1", "a3_q1_2", "a3_try", "a3_q1_3", "a3_q1_4"]);
         const P110_WORD_DIAGRAM_TABS = new Set(["a4_q1", "a4_q2", "a4_try", "a4_q3", "a4_q4"]);
+        const EX_WORD_DIAGRAM_TABS = new Set(["ex_q1", "ex_q2", "ex_q3", "ex_q4", "ex_q5"]);
 
         function renderA2Lesson(tabId) {
           const cfg = A2_LESSONS[tabId];
@@ -3806,6 +4074,8 @@
               ? window.P108Diagrams
               : P110_WORD_DIAGRAM_TABS.has(tabId) && window.P110Diagrams
               ? window.P110Diagrams
+              : EX_WORD_DIAGRAM_TABS.has(tabId) && window.ExDiagrams
+              ? window.ExDiagrams
               : null;
           const hasWordDiag = Boolean(wordDiagLib);
           const diagOpen = Boolean(state.a2DiagramOpen[tabId]);
@@ -3828,7 +4098,7 @@
           }
           const extraBtnHtml = extraBtns.join("");
 
-          const diagPhase = step === 0 ? 0 : step === 1 ? 2 : 3;
+          const diagPhase = EX_WORD_DIAGRAM_TABS.has(tabId) ? step : step === 0 ? 0 : step === 1 ? 2 : 3;
           const diagHtml =
             hasWordDiag && diagOpen
               ? `<div class="card" style="margin-bottom:14px;">${wordDiagLib.renderWordDiagram({
@@ -6061,6 +6331,217 @@
         }
 
         /* =========================================================
+         * 12E. 活動 7（📝 應用題圖解專區）：類題挑戰 & B 組練習
+         * ======================================================= */
+        const EX_QUIZ_GENERAL = [
+          {
+            id: "ex_c1",
+            type: "word",
+            prompt:
+              "工廠將 <span class='kw'>600 張</span>色紙平分裝成 <span class='kw'>15 包</span>，美術教室進貨 <span class='kw'>8 包</span>，一共進貨幾張色紙？",
+            audioId: "ex_c1_q",
+            audioText:
+              "類題挑戰第一題。工廠將六百張色紙平分裝成十五包，美術教室進貨八包，一共進貨幾張色紙？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 誤加括號 600 ÷ (15 × 8)（除不盡！要先算「1 包幾張」再乘以 8 包）",
+            ],
+            dual: {
+              split1: { label: "先算 1 包有幾張", expr: "600 ÷ 15 ＝ 40" },
+              split2: { label: "進貨 8 包共幾張", expr: "40 × 8 ＝ 320" },
+              combined: { firstPart: "600 ÷ 15", keepRight: "× 8", firstVal: "40" },
+              ans: "320",
+              unit: "張",
+              noteHtml: "只有乘除由左而右算，不需括號",
+            },
+          },
+          {
+            id: "ex_c2",
+            type: "word",
+            prompt:
+              "<span class='kw'>四位好朋友</span>合買一個 <span class='kw'>420 元</span>的生日蛋糕，和一包 <span class='kw'>60 元</span>的蠟燭，平均每人要出多少元？",
+            audioId: "ex_c2_q",
+            audioText:
+              "類題挑戰第二題。四位好朋友合買一個四百二十元的生日蛋糕，和一包六十元的蠟燭，平均每人要出多少元？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 漏括號 420 ＋ 60 ÷ 4（變成只把蠟燭 60 元平分給 4 人！）",
+              "💡 加法在最左邊遇 ÷ 仍必留紅括號：(420 ＋ 60) ÷ 4",
+            ],
+            dual: {
+              split1: { label: "蛋糕＋蠟燭共幾元", expr: "420 ＋ 60 ＝ 480" },
+              split2: { label: "平均 4 人出幾元", expr: "480 ÷ 4 ＝ 120" },
+              combined: { firstPart: "( 420 ＋ 60 )", keepRight: "÷ 4", firstVal: "480" },
+              ans: "120",
+              unit: "元",
+              noteHtml: "想先算總價再除，紅括號絕不能省！",
+            },
+          },
+          {
+            id: "ex_c3",
+            type: "word",
+            prompt:
+              "小杰想買一輛 <span class='kw'>3000 元</span>的腳踏車，他每個月存 <span class='kw'>400 元</span>，已經存了<span class='kw'>半年</span>，還差多少元？",
+            audioId: "ex_c3_q",
+            audioText:
+              "類題挑戰第三題。小杰想買一輛三千元的腳踏車，他每個月存四百元，已經存了半年，還差多少元？把問題用一個算式記下來，再算算看。",
+            traps: [
+              "❌ 忘了「半年 ＝ 6 個月」把 400 直接用 3000 去減",
+              "❌ 算出 400×6＝2400 後寫反成 ＝ 2400 － 3000（3000 － 照抄左邊！）",
+            ],
+            dual: {
+              split1: { label: "半年 (6 個月) 共存幾元", expr: "400 × 6 ＝ 2400" },
+              split2: { label: "目標 3000 元還差多少元", expr: "3000 － 2400 ＝ 600" },
+              combined: { keepLeft: "3000 －", firstPart: "400 × 6", firstVal: "2400" },
+              ans: "600",
+              unit: "元",
+              noteHtml: "半年 ＝ 6 個月；先算乘法，3000 － 原位照抄左邊",
+            },
+          },
+        ];
+
+        const EX_QUIZ_B = [
+          {
+            id: "ex_s1",
+            lines: [
+              "每 <span class='kw'>10 件</span>衣服裝成一袋。",
+              "裝了 <span class='kw'>4 袋</span>後，還多出 <span class='kw'>5 件</span>。",
+              "全部共有幾件衣服？",
+            ],
+            dual: {
+              split1: { label: "4 袋有幾件", expr: "10 × 4 ＝ [ ？ ]" },
+              split2: { label: "加上多出的 5 件", expr: "[ ？ ] ＋ 5" },
+              combined: { firstPart: "10 × 4", keepRight: "＋ 5" },
+              ans: "45",
+              unit: "件",
+            },
+            hint: "先算裝成 4 袋有幾件：10 × 4 ＝ 40 件，再加上多出來的 5 件。",
+            audioId: "ex_s1_q",
+            audioText: "第一題。每十件衣服裝成一袋。裝了四袋後，還多出五件。全部共有幾件衣服？",
+            hintAudioId: "ex_s1_h",
+            hintAudioText: "小提示。先算裝成四袋有幾件：十乘以四，等於四十件。再加上多出來的五件。",
+            correctIdx: 0,
+            options: [
+              { text: "45 件", audioId: "ex_s1_o0", audioText: "四十五件", fb: "答對了！10×4＝40 件，40＋5＝45 件！" },
+              { text: "19 件", audioId: "ex_s1_o1", audioText: "十九件", fb: "4 袋每袋有 10 件要用 10×4＝40，不是 10＋4 喔！" },
+            ],
+          },
+          {
+            id: "ex_s2",
+            lines: [
+              "買一個 <span class='kw'>70 元</span>的禮物，和一張 <span class='kw'>20 元</span>的卡片。",
+              "<span class='kw'>3 個人</span>平均分攤。",
+              "每人要付幾元？",
+            ],
+            dual: {
+              split1: { label: "禮物＋卡片共幾元", expr: "70 ＋ 20 ＝ [ ？ ]" },
+              split2: { label: "3 個人平分", expr: "[ ？ ] ÷ 3" },
+              combined: { firstPart: "( 70 ＋ 20 )", keepRight: "÷ 3" },
+              ans: "30",
+              unit: "元",
+            },
+            hint: "先算禮物和卡片一共幾元：70 ＋ 20 ＝ 90 元，再平分給 3 個人：90 ÷ 3。",
+            audioId: "ex_s2_q",
+            audioText: "第二題。買一個七十元的禮物，和一張二十元的卡片。三個人平均分攤。每人要付幾元？",
+            hintAudioId: "ex_s2_h",
+            hintAudioText: "小提示。先算禮物和卡片一共幾元：七十加二十，等於九十元。再平分給三個人：九十除以三。",
+            correctIdx: 0,
+            options: [
+              { text: "30 元", audioId: "ex_s2_o0", audioText: "三十元", fb: "太棒了！(70＋20)＝90 元，90÷3＝30 元！" },
+              { text: "90 元", audioId: "ex_s2_o1", audioText: "九十元", fb: "90 元是禮物加卡片總價，還要平均分攤給 3 個人：90÷3＝30 元喔！" },
+            ],
+          },
+          {
+            id: "ex_s3",
+            lines: [
+              "一瓶紅茶 <span class='kw'>50 元</span>。",
+              "一瓶綠茶比紅茶<span class='kw'>便宜 10 元</span>。",
+              "各買一瓶共要付幾元？",
+            ],
+            dual: {
+              split1: { label: "1 瓶綠茶幾元", expr: "50 － 10 ＝ [ ？ ]" },
+              split2: { label: "各買 1 瓶共幾元", expr: "50 ＋ [ ？ ]" },
+              combined: { keepLeft: "50 ＋", firstPart: "( 50 － 10 )" },
+              ans: "90",
+              unit: "元",
+            },
+            hint: "先算一瓶綠茶多少元：50 － 10 ＝ 40 元，再把紅茶 50 元和綠茶 40 元加起來。",
+            audioId: "ex_s3_q",
+            audioText: "第三題。一瓶紅茶五十元，一瓶綠茶比紅茶便宜十元。各買一瓶共要付幾元？",
+            hintAudioId: "ex_s3_h",
+            hintAudioText: "小提示。先算一瓶綠茶多少元：五十減十，等於四十元。再把紅茶五十元和綠茶四十元加起來。",
+            correctIdx: 0,
+            options: [
+              { text: "90 元", audioId: "ex_s3_o0", audioText: "九十元", fb: "完全正確！綠茶 50－10＝40 元，50＋40＝90 元！" },
+              { text: "40 元", audioId: "ex_s3_o1", audioText: "四十元", fb: "40 元只是一瓶綠茶的錢，還要再加一瓶紅茶 50 元喔！" },
+            ],
+          },
+        ];
+
+        function isExQuizDone(item, i) {
+          return (state.exQuizSteps[i] || 0) >= 4;
+        }
+
+        function renderExQuizB() {
+          renderRouteBQuiz({
+            dotsId: "exQuizDots",
+            scoreId: "exQuizScorePill",
+            bodyId: "exQuizBody",
+            list: EX_QUIZ_B,
+            idxKey: "exBIdx",
+            hintKey: "exBHintOpen",
+            ansKey: "exBAnswers",
+            prefix: "b7",
+          });
+        }
+
+        function renderExQuiz() {
+          if (state.modeB) {
+            renderExQuizB();
+            return;
+          }
+          const list = EX_QUIZ_GENERAL;
+          const idx = state.exQuizIdx;
+          const q = list[idx];
+          const doneCount = list.reduce((acc, item, i) => acc + (isExQuizDone(item, i) ? 1 : 0), 0);
+
+          document.getElementById("exQuizScorePill").textContent = `已對完 ${doneCount} / ${list.length} 題`;
+          document.getElementById("exQuizDots").innerHTML = list
+            .map((item, i) => {
+              let cls = i === idx ? "cur" : "";
+              if (isExQuizDone(item, i)) cls += " right";
+              return `<button class="q-dot ${cls}" type="button" data-exqdot="${i}">${i + 1}</button>`;
+            })
+            .join("");
+
+          const step = state.exQuizSteps[idx] || 0;
+          const bodyContentHtml = renderGeneralWordQuizBody("exquiz", q, step, state.exQuizTrapOpen);
+
+          const summaryHtml =
+            doneCount === list.length
+              ? `<div class="strip-card ok" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                   <span>🎉 3 題全部對完答案！</span>
+                   <button id="btnResetExQuiz" class="act-btn" type="button">↺ 全部隱藏重來</button>
+                 </div>`
+              : "";
+
+          document.getElementById("exQuizBody").innerHTML = `
+            <div class="q-row">
+              <div class="q-title-wrap">
+                <span class="q-num-badge">${idx + 1}</span>
+                <p class="q-text">${q.prompt}</p>
+              </div>
+              <button class="speak-btn" type="button" data-audio-id="${q.audioId}" data-fallback="${q.audioText}">🔊 念題目</button>
+            </div>
+            ${bodyContentHtml}
+            ${summaryHtml}
+            <div class="quiz-footer">
+              <button id="btnExQuizPrev" class="act-btn" type="button" ${idx === 0 ? "disabled" : ""}>⬅ 上一題</button>
+              <span style="font-size:16px; font-weight:800; color:var(--muted);">第 ${idx + 1} / ${list.length} 題</span>
+              <button id="btnExQuizNext" class="act-btn primary" type="button" ${idx === list.length - 1 ? "disabled" : ""}>下一題 ➡</button>
+            </div>
+          `;
+        }
+
+        /* =========================================================
          * 13. 事件綁定與活動切換
          * ======================================================= */
         const TAB_ACTIVITY = {
@@ -6099,6 +6580,12 @@
           a5_q1: 6,
           a5_brain: 6,
           a5_quiz: 6,
+          ex_q1: 7,
+          ex_q2: 7,
+          ex_q3: 7,
+          ex_q4: 7,
+          ex_q5: 7,
+          ex_quiz: 7,
         };
 
         const VISUAL_CASE_TABS = new Set([
@@ -6127,6 +6614,11 @@
           "a4_q3",
           "a4_q4",
           "a4_q5",
+          "ex_q1",
+          "ex_q2",
+          "ex_q3",
+          "ex_q4",
+          "ex_q5",
         ]);
 
         function syncVisualGuideHref(tab) {
@@ -6173,12 +6665,13 @@
           if (tab === "a3_quiz") renderA3Quiz();
           if (tab === "a4_quiz") renderA4Quiz();
           if (tab === "a5_quiz") renderA5Quiz();
+          if (tab === "ex_quiz") renderExQuiz();
           syncVisualGuideHref(tab);
         }
 
         function switchActivity(act) {
           if (state.activity === act) return;
-          const fallbackTabs = { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1", 5: "a4_q1", 6: "a5_tree" };
+          const fallbackTabs = { 1: "q5", 2: "a2_q1_1", 3: "a2b_q3", 4: "a3_q1_1", 5: "a4_q1", 6: "a5_tree", 7: "ex_q1" };
           const targetTab = state.lastTabByAct[act] || fallbackTabs[act] || "q5";
           switchTab(targetTab);
         }
@@ -7317,6 +7810,94 @@
           }
         });
 
+        // 活動 7（📝 應用題圖解專區）挑戰區事件委託
+        document.getElementById("panel-ex_quiz").addEventListener("click", (e) => {
+          if (e.target.closest("[data-audio-id], [data-fallback]")) return;
+
+          if (
+            handleRouteBClick(e, {
+              list: EX_QUIZ_B,
+              idxKey: "exBIdx",
+              hintKey: "exBHintOpen",
+              ansKey: "exBAnswers",
+              prefix: "b7",
+              renderFn: renderExQuiz,
+            })
+          ) {
+            return;
+          }
+
+          const qdot = e.target.closest("[data-exqdot]");
+          if (qdot) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.exQuizIdx = Number(qdot.getAttribute("data-exqdot"));
+            state.exQuizTrapOpen = false;
+            renderExQuiz();
+            return;
+          }
+          const qstep = e.target.closest('[data-pstep^="exquiz:"]');
+          if (qstep) {
+            const val = Number(qstep.getAttribute("data-pstep").split(":")[1]);
+            state.exQuizSteps[state.exQuizIdx] = val;
+            playSfx(val === 4 ? "ok" : "click");
+            renderExQuiz();
+            return;
+          }
+          const qnav = e.target.closest('[data-pnav^="exquiz:"]');
+          if (qnav) {
+            const act = qnav.getAttribute("data-pnav").split(":")[1];
+            const cur = state.exQuizSteps[state.exQuizIdx] || 0;
+            if (act === "prev" && cur > 0) {
+              playSfx("click");
+              state.exQuizSteps[state.exQuizIdx] = cur - 1;
+            } else if (act === "next" && cur < 4) {
+              const nextVal = cur + 1;
+              state.exQuizSteps[state.exQuizIdx] = nextVal;
+              playSfx(nextVal === 4 ? "ok" : "click");
+            } else if (act === "all") {
+              playSfx("ok");
+              state.exQuizSteps[state.exQuizIdx] = 4;
+            } else if (act === "reset") {
+              playSfx("click");
+              state.exQuizSteps[state.exQuizIdx] = 0;
+              state.exQuizTrapOpen = false;
+            }
+            renderExQuiz();
+            return;
+          }
+          if (e.target.closest('[data-qtrap="exquiz"]')) {
+            playSfx("click");
+            state.exQuizTrapOpen = !state.exQuizTrapOpen;
+            renderExQuiz();
+            return;
+          }
+          if (e.target.id === "btnExQuizPrev" && state.exQuizIdx > 0) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.exQuizIdx--;
+            state.exQuizTrapOpen = false;
+            renderExQuiz();
+            return;
+          }
+          if (e.target.id === "btnExQuizNext" && state.exQuizIdx < EX_QUIZ_GENERAL.length - 1) {
+            playSfx("click");
+            SupportAudio.stop();
+            state.exQuizIdx++;
+            state.exQuizTrapOpen = false;
+            renderExQuiz();
+            return;
+          }
+          if (e.target.id === "btnResetExQuiz") {
+            playSfx("click");
+            SupportAudio.stop();
+            state.exQuizIdx = 0;
+            state.exQuizSteps = {};
+            state.exQuizTrapOpen = false;
+            renderExQuiz();
+          }
+        });
+
         // 重點規則彈窗控制（依活動動態切換加減／乘除文案）
         const RULE_TEXTS = {
           addsub:
@@ -7368,7 +7949,13 @@
           SupportAudio.stop();
           state.modeB = !state.modeB;
           syncVerDot();
-          if (state.activity === 6) {
+          if (state.activity === 7) {
+            if (state.tab !== "ex_quiz") {
+              switchTab("ex_quiz");
+            } else {
+              renderExQuiz();
+            }
+          } else if (state.activity === 6) {
             if (state.tab !== "a5_quiz") {
               switchTab("a5_quiz");
             } else {
@@ -7427,6 +8014,7 @@
         renderA5Q1();
         renderA5Brain();
         renderA5Quiz();
+        renderExQuiz();
 
         const initTab = params.get("tab");
         if (initTab && Object.prototype.hasOwnProperty.call(TAB_ACTIVITY, initTab)) {

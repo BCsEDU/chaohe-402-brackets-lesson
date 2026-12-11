@@ -956,6 +956,7 @@
     <script src="p106-diagrams.js"></script>
     <script src="p108-diagrams.js"></script>
     <script src="p110-diagrams.js"></script>
+    <script src="ex-diagrams.js"></script>
     <script>
       (() => {
         "use strict";
@@ -963,9 +964,9 @@
         const state = {
           tab: "box",
           sfxOn: true,
-          // 分頁 1：神秘紙箱（預設進入活動 4 P.110–111 圖解）
-          boxGroup: "a4",
-          boxId: "a4_q1",
+          // 分頁 1：神秘紙箱（預設進入應用題圖解專區）
+          boxGroup: "ex",
+          boxId: "ex_q1",
           boxVariants: {},
           boxStep: 1, // 1=神秘紙箱, 2=打開變括號, 3=搭電梯算完
           boxOmitParen: false,
@@ -1028,6 +1029,7 @@
          * 分頁 1：📦 神秘紙箱（納入活動二全 9 題 ＋ 活動一 3 題）
          * ======================================================= */
         const BOX_GROUPS = [
+          { key: "ex", label: "📝 應用題圖解 🖼️" },
           { key: "a4", label: "活動 4｜P.110–111 🖼️" },
           { key: "a3", label: "活動 3｜P.108–109 🖼️" },
           { key: "a2b", label: "活動 2｜P.106–107 🖼️" },
@@ -1036,6 +1038,107 @@
         ];
 
         const BOX_CASES = [
+          {
+            id: "ex_q1",
+            group: "ex",
+            btnLabel: "① 圖畫紙進貨",
+            chipBar: "1000 張平分裝成 25 包｜誠誠書局進貨 6 包",
+            story: "工廠將 1000 張圖畫紙平分裝成 25 包，誠誠書局進貨 6 包，共是進貨幾張圖畫紙？",
+            boxPos: "left",
+            boxName: "📦 1 包有幾張",
+            op: "×",
+            otherIcon: "📦 進貨 6 包",
+            keepOther: "× 6",
+            innerExpr: "1000 ÷ 25",
+            innerVal: "40",
+            ans: "240",
+            unit: "張",
+            canOmitParen: true,
+            noParenExpr: "1000 ÷ 25 × 6",
+            step1Note: "💡 先算出「1 包圖畫紙有幾張」（放左邊紙箱），進貨 6 包再乘以 6！",
+            step2Note: "📦 只有乘和除、在最左邊原本就先算！拆掉括號寫成 1000 ÷ 25 × 6 完全正確！",
+          },
+          {
+            id: "ex_q2",
+            group: "ex",
+            btnLabel: "② 成衣裝袋",
+            chipBar: "每 25 件裝成一袋｜裝了 33 袋｜還多出 17 件",
+            story: "製衣廠生產了一批成衣，每 25 件裝成一袋，裝了 33 袋後，還多出 17 件，這批成衣共有多少件？",
+            boxPos: "left",
+            boxName: "📦 33 袋共有幾件",
+            op: "＋",
+            otherIcon: "👕 多出 17 件",
+            keepOther: "＋ 17",
+            innerExpr: "25 × 33",
+            innerVal: "825",
+            ans: "842",
+            unit: "件",
+            canOmitParen: true,
+            mulPriority: true,
+            noParenExpr: "25 × 33 ＋ 17",
+            step1Note: "💡 「33 袋」不能直接加「17 件」！先把 33 袋共幾件算出來放左邊紙箱，再加上還多出的 17 件！",
+            step2Note: "📦 乘法本來就先算又在最左邊，直接寫成 25 × 33 ＋ 17 不用括號！",
+          },
+          {
+            id: "ex_q3",
+            group: "ex",
+            btnLabel: "③ 兄妹合買禮物",
+            chipBar: "兄妹共 3 人｜生日禮物 754 元｜卡片 35 元",
+            story: "兄妹共三人合買一份 754 元的生日禮物，和一張 35 元的卡片，送給爸爸，平均一人要分攤多少元？",
+            boxPos: "left",
+            boxName: "📦 禮物＋卡片共幾元",
+            op: "÷",
+            otherIcon: "👧👦 兄妹 3 人（÷ 3）",
+            keepOther: "÷ 3",
+            innerExpr: "754 ＋ 35",
+            innerVal: "789",
+            ans: "263",
+            unit: "元",
+            canOmitParen: false,
+            divPriority: true,
+            step1Note: "💡 「兄妹共三人」代表除以 3！先把「禮物＋卡片總價」裝進左邊紙箱算出來！",
+            step2Note: "🚨 小心！雖然加法在最左邊，但後面跟著「÷ 3」，不加紅括號 ( 754 ＋ 35 ) 會變成先算 35 ÷ 3 喔！",
+          },
+          {
+            id: "ex_q4",
+            group: "ex",
+            btnLabel: "④ 酪梨油與橄欖油",
+            chipBar: "酪梨油 580 元｜橄欖油比酪梨油便宜 130 元",
+            story: "一瓶酪梨油 580 元，一瓶橄欖油比一瓶酪梨油便宜 130 元，各買一瓶共要付多少元？",
+            boxPos: "right",
+            otherIcon: "🍾 酪梨油 580 元",
+            keepOther: "580 ＋",
+            op: "＋",
+            boxName: "📦 橄欖油 1 瓶幾元",
+            innerExpr: "580 － 130",
+            innerVal: "450",
+            ans: "1030",
+            unit: "元",
+            canOmitParen: false,
+            step1Note: "💡 580 元要用到兩次！左邊放 1 瓶酪梨油 580 元，右邊紙箱裝著「便宜 130 元的橄欖油」！",
+            step2Note: "📦 紙箱打開變 ( 580 － 130 ) 代表「一瓶橄欖油的錢」，再把原本酪梨油 580 元加在一起（別算到 450 就停喔！）。",
+          },
+          {
+            id: "ex_q5",
+            group: "ex",
+            btnLabel: "⑤ 存錢買果汁機",
+            chipBar: "果汁機 6000 元｜每月存 250 元｜一年半＝18 個月",
+            story: "智興想買一臺 6000 元的果汁機，他每個月存 250 元，已經存了一年半，還差多少元？",
+            boxPos: "right",
+            otherIcon: "🥤 果汁機 6000 元",
+            keepOther: "6000 －",
+            op: "－",
+            boxName: "📦 18 個月共存幾元",
+            innerExpr: "250 × 18",
+            innerVal: "4500",
+            ans: "1500",
+            unit: "元",
+            canOmitParen: true,
+            mulPriority: true,
+            noParenExpr: "6000 － 250 × 18",
+            step1Note: "💡 一年半＝12＋6＝18 個月！目標 6000 元站最左邊，減掉右邊「18 個月已經存了幾元」的紙箱！",
+            step2Note: "📦 紙箱打開變 ( 250 × 18 )！因為同時有減和乘時「先算乘法」，可直接寫成 6000 － 250 × 18！",
+          },
           {
             id: "a4_q1",
             group: "a4",
@@ -1801,6 +1904,8 @@
               ? window.P108Diagrams
               : activeCase.group === "a4" && window.P110Diagrams
               ? window.P110Diagrams
+              : activeCase.group === "ex" && window.ExDiagrams
+              ? window.ExDiagrams
               : null;
           const diagramHtml = diagLib
             ? diagLib.renderWordDiagram({
@@ -1822,6 +1927,8 @@
             }</span>`;
           } else if (bc.boxPos === "left" && bc.canOmitParen && bc.divPriority) {
             posBadgeHtml = `<span class="pos-badge left">✨ 除法天生自帶先算（又在最左邊），括號可以省略！</span>`;
+          } else if (bc.boxPos === "left" && bc.canOmitParen && bc.mulPriority) {
+            posBadgeHtml = `<span class="pos-badge left">✨ 乘法天生自帶先算（又在最左邊），括號可以省略！</span>`;
           } else if (bc.boxPos === "left" && !bc.canOmitParen) {
             posBadgeHtml = `<span class="pos-badge right">${
               bc.divPriority
